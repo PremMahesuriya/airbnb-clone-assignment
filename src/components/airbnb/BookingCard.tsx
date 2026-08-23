@@ -1,0 +1,106 @@
+import { useState } from "react";
+import { StarIcon } from "./icons";
+import { listing } from "@/data/listing";
+
+export function BookingCard() {
+  const [guests, setGuests] = useState(2);
+
+  return (
+    <div className="sticky top-[112px] space-y-4">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-[1.375rem] font-semibold underline underline-offset-4">
+            {listing.priceTotal}
+          </span>
+          <span className="text-[1.0625rem] text-muted-foreground">for {listing.nights} nights</span>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-border-strong">
+          <div className="grid grid-cols-2">
+            <label className="cursor-pointer rounded-tl-xl border-r border-border px-3 py-2.5 transition-colors hover:bg-secondary">
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Check-in</span>
+              <input
+                type="date"
+                defaultValue="2026-09-12"
+                className="w-full bg-transparent text-sm outline-none"
+                aria-label="Check-in date"
+              />
+            </label>
+            <label className="cursor-pointer rounded-tr-xl px-3 py-2.5 transition-colors hover:bg-secondary">
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Checkout</span>
+              <input
+                type="date"
+                defaultValue="2026-09-17"
+                className="w-full bg-transparent text-sm outline-none"
+                aria-label="Checkout date"
+              />
+            </label>
+          </div>
+          <label className="flex items-center justify-between border-t border-border px-3 py-2.5">
+            <span>
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Guests</span>
+              <span className="text-sm">
+                {guests} guest{guests > 1 ? "s" : ""}
+              </span>
+            </span>
+            <span className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Decrease guests"
+                disabled={guests <= 1}
+                onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                aria-label="Increase guests"
+                disabled={guests >= 3}
+                onClick={() => setGuests((g) => Math.min(3, g + 1))}
+                className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
+              >
+                +
+              </button>
+            </span>
+          </label>
+        </div>
+
+        <button
+          type="button"
+          className="mt-4 w-full rounded-lg bg-rausch py-3.5 text-base font-semibold text-primary-foreground transition-all duration-200 hover:bg-rausch-dark active:scale-[0.99]"
+        >
+          Reserve
+        </button>
+        <p className="mt-3 text-center text-sm text-muted-foreground">You won't be charged yet</p>
+
+        <dl className="mt-6 space-y-3 text-[0.9375rem]">
+          <div className="flex justify-between">
+            <dt className="underline underline-offset-2">
+              {listing.nightly} × {listing.nights} nights
+            </dt>
+            <dd>₹23,480</dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="underline underline-offset-2">Cleaning fee</dt>
+            <dd>{listing.cleaningFee}</dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="underline underline-offset-2">Airbnb service fee</dt>
+            <dd>{listing.serviceFee}</dd>
+          </div>
+          <div className="flex justify-between border-t border-border pt-4 font-semibold">
+            <dt>Total before taxes</dt>
+            <dd>{listing.priceTotal}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="flex items-center justify-center gap-2 text-sm">
+        <StarIcon className="size-3" />
+        <span className="font-medium">Rare find.</span>
+        <span className="text-muted-foreground">This place is usually booked.</span>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,153 @@
+import { useEffect, useRef } from "react";
+import { ChevronLeft, HeartIcon, ShareIcon } from "./icons";
+import { allPhotos, photoCategories } from "@/data/listing";
+
+type Props = {
+  onClose: () => void;
+  onOpenPhoto: (index: number) => void;
+  saved: boolean;
+  onToggleSave: () => void;
+};
+
+export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "Tab" && panelRef.current) {
+        const items = panelRef.current.querySelectorAll<HTMLElement>(
+          'button, a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (!items.length) return;
+        const first = items[0]!;
+        const last = items[items.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  const indexOf = (id: string) => allPhotos.findIndex((p) => p.id === id);
+  const scrollTo = (id: string) => {
+    document.getElementById(`tour-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo tour"
+      className="animate-fade-in fixed inset-0 z-50 overflow-y-auto bg-background"
+    >
+      <header className="sticky top-0 z-10 flex h-[88px] items-center justify-between bg-background px-6">
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close photo tour"
+          className="icon-button size-10 hover:bg-secondary"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
+        <h2 className="text-base font-semibold">Photo tour</h2>
+        <div className="flex items-center gap-1">
+          <button type="button" aria-label="Share this listing" className="icon-button size-10 hover:bg-secondary">
+            <ShareIcon className="size-5" />
+          </button>
+          <button
+            type="button"
+            aria-label={saved ? "Remove from saved" : "Save this listing"}
+            aria-pressed={saved}
+            onClick={onToggleSave}
+            className="icon-button size-10 hover:bg-secondary"
+          >
+            <HeartIcon className={saved ? "size-5 text-rausch" : "size-5"} filled={saved} />
+          </button>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-[1024px] px-6 pb-24">
+        <nav aria-label="Photo categories">
+          <ul className="flex flex-wrap gap-4">
+            {photoCategories.map((c) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo(c.id)}
+                  className="group w-[112px] text-left"
+                >
+                  <span className="block overflow-hidden rounded-md">
+                    <img
+                      src={c.photos[0]!.src}
+                      alt=""
+                      width={1440}
+                      height={960}
+                      loading="lazy"
+                      className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground">
+                    {c.name}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-16 space-y-20">
+          {photoCategories.map((c) => (
+            <section key={c.id} id={`tour-${c.id}`} aria-labelledby={`tour-h-${c.id}`} className="scroll-mt-28">
+              <div className="grid grid-cols-[1fr_1.6fr] gap-8">
+                <div>
+                  <h3 id={`tour-h-${c.id}`} className="text-[1.75rem] font-semibold tracking-[-0.02em]">
+                    {c.name}
+                  </h3>
+                  {c.amenities.length > 0 && (
+                    <p className="mt-1 text-[0.9375rem] text-muted-foreground">{c.amenities.join(" · ")}</p>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {c.photos.map((p, i) => (
+                    <button
+                      key={p.id + i}
+                      type="button"
+                      onClick={() => onOpenPhoto(indexOf(p.id))}
+                      aria-label={`Open photo: ${p.alt}`}
+                      className={`group overflow-hidden rounded-md ${i === 0 ? "col-span-2" : ""}`}
+                    >
+                      <img
+                        src={p.src}
+                        alt={p.alt}
+                        width={1440}
+                        height={960}
+                        loading="lazy"
+                        className="hover-tile aspect-[3/2] w-full object-cover group-hover:brightness-90"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
