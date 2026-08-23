@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/airbnb/Header";
+import { StickySubNav } from "@/components/airbnb/StickySubNav";
 import { PhotoGrid } from "@/components/airbnb/PhotoGrid";
 import { ListingDetailsTop, ListingDetailsBottom } from "@/components/airbnb/ListingDetails";
 import { BookingCard } from "@/components/airbnb/BookingCard";
@@ -35,6 +36,7 @@ function ListingPage() {
   return (
     <>
       <Header />
+      <StickySubNav />
 
       <main className="container-ab pb-24">
         <PhotoGrid

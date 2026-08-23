@@ -1,41 +1,49 @@
+import { useState } from "react";
 import {
   Car,
-  Dumbbell,
-  Shield,
-  Shirt,
-  Sun,
-  Tv,
-  Utensils,
   Waves,
   Wifi,
-  Wind,
+  Bath,
+  Laptop,
+  PawPrint,
+  Video,
+  CircleSlash,
+  UtensilsCrossed,
   Home,
   Sparkles,
   CalendarCheck,
   MapPin,
-  DoorOpen,
   Key,
   Bed,
   Sofa,
   GraduationCap,
   MessageCircle,
+  Shield,
+  ClipboardCheck,
+  MapPinned,
+  Tag,
+  Shirt,
+  Briefcase,
+  BookOpen,
+  Image as ImageIcon,
+  CalendarX,
 } from "lucide-react";
-import { LaurelIcon, StarIcon } from "./icons";
+import { LaurelIcon, StarIcon, ChevronLeft, ChevronRight } from "./icons";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
+import { AmenitiesModal } from "./AmenitiesModal";
 import { listing } from "@/data/listing";
 import { avatarColor } from "@/lib/avatar-color";
 
 const amenityIcons = {
+  utensils: UtensilsCrossed,
   wifi: Wifi,
-  waves: Waves,
+  laptop: Laptop,
   car: Car,
-  tv: Tv,
-  wind: Wind,
-  utensils: Utensils,
-  dumbbell: Dumbbell,
-  shirt: Shirt,
-  shield: Shield,
-  sun: Sun,
+  waves: Waves,
+  bath: Bath,
+  paw: PawPrint,
+  video: Video,
+  alarmOff: CircleSlash,
 } as const;
 
 const sleepIcons = {
@@ -49,11 +57,39 @@ const highlightIcons = {
   calendar: CalendarCheck,
 } as const;
 
+const ratingIcons = {
+  cleanliness: Sparkles,
+  accuracy: ClipboardCheck,
+  checkin: Key,
+  communication: MessageCircle,
+  location: MapPinned,
+  value: Tag,
+} as const;
+
+const tagIcons = {
+  bed: Bed,
+  check: ClipboardCheck,
+  bath: Bath,
+  shirt: Shirt,
+  briefcase: Briefcase,
+  book: BookOpen,
+  image: ImageIcon,
+} as const;
+
+const DESCRIPTION_PREVIEW_LENGTH = 180;
+const REVIEW_PREVIEW_LENGTH = 160;
+const NEARBY_PAGE_SIZE = 5;
+const NEARBY_STEP = 3;
+
 function Divider() {
   return <hr className="my-8 border-t border-border" />;
 }
 
 export function ListingDetailsTop() {
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
+  const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
+  const [amenitiesOpen, setAmenitiesOpen] = useState(false);
+
   return (
     <div>
       <section aria-labelledby="overview-heading">
@@ -81,7 +117,10 @@ export function ListingDetailsTop() {
         </p>
         <div className="text-center">
           <div className="text-[1.375rem] font-semibold">{listing.rating}</div>
-          <div className="flex justify-center gap-0.5" aria-label={`${listing.rating} out of 5 stars`}>
+          <div
+            className="flex justify-center gap-0.5"
+            aria-label={`${listing.rating} out of 5 stars`}
+          >
             {Array.from({ length: 5 }).map((_, i) => (
               <StarIcon key={i} className="size-2.5" />
             ))}
@@ -134,10 +173,27 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section aria-labelledby="about-heading">
-        <h2 id="about-heading" className="text-[1.375rem] font-semibold">
+        <p className="text-sm italic text-muted-foreground">
+          {listing.translatedNote}{" "}
+          <span className="underline underline-offset-2">Show original</span>
+        </p>
+        <h2 id="about-heading" className="mt-4 text-[1.375rem] font-semibold">
           About this place
         </h2>
-        <p className="mt-4 whitespace-pre-line text-[1.0625rem] leading-relaxed">{listing.description}</p>
+        <p className="mt-4 whitespace-pre-line text-[1.0625rem] leading-relaxed">
+          {descriptionExpanded || listing.description.length <= DESCRIPTION_PREVIEW_LENGTH
+            ? listing.description
+            : `${listing.description.slice(0, DESCRIPTION_PREVIEW_LENGTH)}…`}
+        </p>
+        {listing.description.length > DESCRIPTION_PREVIEW_LENGTH && (
+          <button
+            type="button"
+            onClick={() => setDescriptionExpanded((v) => !v)}
+            className="mt-2 flex items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-2"
+          >
+            {descriptionExpanded ? "Show less" : "Show more"}
+          </button>
+        )}
       </section>
 
       <Divider />
@@ -162,15 +218,20 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section aria-labelledby="amenities-heading">
+      <section id="amenities" aria-labelledby="amenities-heading" className="scroll-mt-28">
         <h2 id="amenities-heading" className="text-[1.375rem] font-semibold">
           What this place offers
         </h2>
         <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
           {listing.amenities.map((a) => {
-            const Icon = amenityIcons[a.icon];
+            const Icon = a.unavailable ? CircleSlash : amenityIcons[a.icon];
             return (
-              <li key={a.label} className="flex items-center gap-4 text-[1.0625rem]">
+              <li
+                key={a.label}
+                className={`flex items-center gap-4 text-[1.0625rem] ${
+                  a.unavailable ? "text-muted-foreground line-through" : ""
+                }`}
+              >
                 <Icon className="size-6 shrink-0" strokeWidth={1.4} aria-hidden="true" />
                 {a.label}
               </li>
@@ -179,15 +240,20 @@ export function ListingDetailsTop() {
         </ul>
         <button
           type="button"
+          onClick={() => setAmenitiesOpen(true)}
           className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-semibold transition-colors hover:bg-secondary"
         >
-          Show all 34 amenities
+          Show all 50 amenities
         </button>
+        <AmenitiesModal open={amenitiesOpen} onOpenChange={setAmenitiesOpen} />
       </section>
 
       <Divider />
 
-      <section aria-label="Guest favourite detail" className="flex flex-col items-center text-center">
+      <section
+        aria-label="Guest favourite detail"
+        className="flex flex-col items-center text-center"
+      >
         <div className="flex items-center gap-2">
           <LaurelIcon className="h-16 w-9" />
           <span className="text-5xl font-semibold">{listing.rating}</span>
@@ -197,25 +263,52 @@ export function ListingDetailsTop() {
         <p className="mt-2 max-w-md text-[0.9375rem] text-muted-foreground">
           This home is a guest favourite based on ratings, reviews and reliability
         </p>
+        <button type="button" className="mt-2 text-sm font-semibold underline underline-offset-2">
+          How reviews work
+        </button>
 
-        <dl className="mt-10 grid w-full grid-cols-3 gap-x-8 gap-y-6 text-left sm:grid-cols-4">
-          {listing.ratingBreakdown.map((r) => (
-            <div key={r.label}>
-              <dt className="text-sm text-muted-foreground">{r.label}</dt>
-              <dd className="text-lg font-semibold">{r.value.toFixed(1)}</dd>
-            </div>
-          ))}
+        <dl className="mt-10 grid w-full grid-cols-3 gap-x-8 gap-y-8 text-left sm:grid-cols-4">
+          <div>
+            <dt className="text-sm text-muted-foreground">Overall rating</dt>
+            <dd className="mt-2 space-y-1">
+              {listing.overallRatingDistribution.map((row) => (
+                <div key={row.stars} className="flex items-center gap-2">
+                  <span className="w-2 text-[0.6875rem] text-muted-foreground">{row.stars}</span>
+                  <span className="h-1 w-16 overflow-hidden rounded-full bg-border">
+                    <span
+                      className="block h-full rounded-full bg-foreground"
+                      style={{ width: `${row.pct}%` }}
+                    />
+                  </span>
+                </div>
+              ))}
+            </dd>
+          </div>
+          {listing.ratingBreakdown.map((r) => {
+            const Icon = ratingIcons[r.icon];
+            return (
+              <div key={r.label}>
+                <dt className="text-sm text-muted-foreground">{r.label}</dt>
+                <dd className="mt-2 text-lg font-semibold">{r.value.toFixed(1)}</dd>
+                <Icon className="mt-2 size-5" strokeWidth={1.5} aria-hidden="true" />
+              </div>
+            );
+          })}
         </dl>
 
         <ul className="mt-10 flex flex-wrap justify-center gap-3">
-          {listing.ratingTags.map((t) => (
-            <li
-              key={t.label}
-              className="rounded-full border border-border px-4 py-2 text-sm"
-            >
-              {t.label} <span className="text-muted-foreground">{t.count}</span>
-            </li>
-          ))}
+          {listing.ratingTags.map((t) => {
+            const Icon = tagIcons[t.icon];
+            return (
+              <li
+                key={t.label}
+                className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"
+              >
+                <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                {t.label} <span className="text-muted-foreground">{t.count}</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -245,27 +338,61 @@ export function ListingDetailsTop() {
         </dl>
 
         <ul className="mt-8 grid grid-cols-2 gap-x-12 gap-y-8">
-          {listing.reviews.map((review) => (
-            <li key={review.id}>
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid size-10 place-items-center rounded-full font-semibold text-avatar-foreground ${avatarColor(
-                    review.name,
-                  )}`}
-                  aria-hidden="true"
-                >
-                  {review.name[0]}
-                </span>
-                <div>
-                  <p className="font-medium">{review.name}</p>
-                  <p className="text-sm text-muted-foreground">{review.location}</p>
+          {listing.reviews.map((review) => {
+            const expanded = expandedReviews[review.id];
+            const truncated = review.body.length > REVIEW_PREVIEW_LENGTH;
+            return (
+              <li key={review.id}>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`grid size-10 place-items-center rounded-full font-semibold text-avatar-foreground ${avatarColor(
+                      review.name,
+                    )}`}
+                    aria-hidden="true"
+                  >
+                    {review.name[0]}
+                  </span>
+                  <div>
+                    <p className="font-medium">{review.name}</p>
+                    <p className="text-sm text-muted-foreground">{review.joinedOn}</p>
+                  </div>
                 </div>
-              </div>
-              <p className="mt-3 text-sm text-muted-foreground">{review.date}</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed">{review.body}</p>
-            </li>
-          ))}
+                <div className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
+                  <div className="flex gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <StarIcon key={i} className="size-2" />
+                    ))}
+                  </div>
+                  <span aria-hidden="true">·</span>
+                  {review.date}
+                </div>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed">
+                  {expanded || !truncated
+                    ? review.body
+                    : `${review.body.slice(0, REVIEW_PREVIEW_LENGTH)}…`}
+                </p>
+                {truncated && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedReviews((prev) => ({ ...prev, [review.id]: !expanded }))
+                    }
+                    className="mt-1 text-sm font-semibold underline underline-offset-2"
+                  >
+                    {expanded ? "Show less" : "Show more"}
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
+
+        <button
+          type="button"
+          className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-semibold transition-colors hover:bg-secondary"
+        >
+          Show all {listing.reviewCount} reviews
+        </button>
       </section>
 
       <Divider />
@@ -276,9 +403,14 @@ export function ListingDetailsTop() {
 }
 
 export function ListingDetailsBottom() {
+  const [nearbyIndex, setNearbyIndex] = useState(0);
+  const nearbyPage = nearbyIndex === 0 ? 1 : 2;
+  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
+  const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
+
   return (
     <div>
-      <section aria-labelledby="location-heading">
+      <section id="location" aria-labelledby="location-heading" className="scroll-mt-28">
         <h2 id="location-heading" className="text-[1.375rem] font-semibold">
           Where you'll be
         </h2>
@@ -297,11 +429,25 @@ export function ListingDetailsBottom() {
         <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
           {listing.location.blurb}
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
+
+        <div className="mt-8">
+          <h3 className="text-lg font-semibold">Neighbourhood highlights</h3>
+          <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
+            {listing.location.neighbourhoodHighlights}
+          </p>
+          <button type="button" className="mt-2 text-sm font-semibold underline underline-offset-2">
+            Show more
+          </button>
+        </div>
       </section>
 
       <Divider />
 
-      <section aria-labelledby="meet-host-heading" className="grid grid-cols-[minmax(0,260px)_1fr] gap-8">
+      <section
+        aria-labelledby="meet-host-heading"
+        className="grid grid-cols-[minmax(0,260px)_1fr] gap-8"
+      >
         <div>
           <h2 id="meet-host-heading" className="text-[1.375rem] font-semibold">
             Meet your host
@@ -331,7 +477,9 @@ export function ListingDetailsBottom() {
               </div>
             </dl>
           </div>
-          <p className="mt-4 flex items-center gap-2 text-sm">Born in the {listing.hostDetail.bornDecade}</p>
+          <p className="mt-4 flex items-center gap-2 text-sm">
+            Born in the {listing.hostDetail.bornDecade}
+          </p>
           <p className="mt-2 flex items-center gap-2 text-sm">
             <GraduationCap className="size-5" strokeWidth={1.5} aria-hidden="true" />
             Where I went to school: {listing.hostDetail.school}
@@ -370,7 +518,8 @@ export function ListingDetailsBottom() {
 
           <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
             <Shield className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            To help protect your payment, always use Airbnb to send money and communicate with hosts.
+            To help protect your payment, always use Airbnb to send money and communicate with
+            hosts.
           </p>
         </div>
       </section>
@@ -384,6 +533,25 @@ export function ListingDetailsBottom() {
         <div className="mt-6 grid grid-cols-3 gap-8 text-[0.9375rem]">
           <div>
             <p className="flex items-center gap-2 font-medium">
+              <CalendarX className="size-5" strokeWidth={1.5} aria-hidden="true" />
+              Cancellation policy
+            </p>
+            <ul className="mt-3 space-y-2 text-muted-foreground">
+              <li>
+                Free cancellation before 17 October. Cancel before check-in on 18 October for a
+                partial refund.
+              </li>
+              <li>Review this host's full policy for details.</li>
+            </ul>
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold underline underline-offset-2"
+            >
+              Learn more
+            </button>
+          </div>
+          <div>
+            <p className="flex items-center gap-2 font-medium">
               <Key className="size-5" strokeWidth={1.5} aria-hidden="true" />
               House rules
             </p>
@@ -392,6 +560,12 @@ export function ListingDetailsBottom() {
               <li>Checkout before 11:00 am</li>
               <li>3 guests maximum</li>
             </ul>
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold underline underline-offset-2"
+            >
+              Learn more
+            </button>
           </div>
           <div>
             <p className="flex items-center gap-2 font-medium">
@@ -399,20 +573,16 @@ export function ListingDetailsBottom() {
               Safety &amp; property
             </p>
             <ul className="mt-3 space-y-2 text-muted-foreground">
-              <li>Smoke alarm installed</li>
-              <li>Carbon monoxide alarm</li>
-              <li>Pool without a gate or lock</li>
+              <li>Carbon monoxide alarm not reported</li>
+              <li>Smoke alarm not reported</li>
+              <li>Exterior security cameras on property</li>
             </ul>
-          </div>
-          <div>
-            <p className="flex items-center gap-2 font-medium">
-              <DoorOpen className="size-5" strokeWidth={1.5} aria-hidden="true" />
-              Cancellation policy
-            </p>
-            <ul className="mt-3 space-y-2 text-muted-foreground">
-              <li>Free cancellation for 48 hours</li>
-              <li>Review the full policy before booking</li>
-            </ul>
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold underline underline-offset-2"
+            >
+              Learn more
+            </button>
           </div>
         </div>
       </section>
@@ -420,11 +590,34 @@ export function ListingDetailsBottom() {
       <Divider />
 
       <section aria-labelledby="nearby-heading">
-        <h2 id="nearby-heading" className="text-[1.375rem] font-semibold">
-          More stays nearby
-        </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
-          {listing.nearbyStays.map((stay) => (
+        <div className="flex items-center justify-between">
+          <h2 id="nearby-heading" className="text-[1.375rem] font-semibold">
+            More stays nearby
+          </h2>
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-muted-foreground">{nearbyPage} / 2</span>
+            <button
+              type="button"
+              aria-label="Previous stays"
+              disabled={nearbyIndex === 0}
+              onClick={() => setNearbyIndex((i) => Math.max(0, i - NEARBY_STEP))}
+              className="icon-button size-8 border border-border-strong disabled:opacity-40 hover:enabled:border-foreground"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next stays"
+              disabled={nearbyIndex >= maxIndex}
+              onClick={() => setNearbyIndex((i) => Math.min(maxIndex, i + NEARBY_STEP))}
+              className="icon-button size-8 border border-border-strong disabled:opacity-40 hover:enabled:border-foreground"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        </div>
+        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+          {visibleStays.map((stay) => (
             <li key={stay.title}>
               <p className="text-[0.9375rem] font-medium leading-snug">{stay.title}</p>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">

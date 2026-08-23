@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Flag, Tag } from "lucide-react";
 import { StarIcon } from "./icons";
 import { listing } from "@/data/listing";
 
@@ -7,18 +8,40 @@ export function BookingCard() {
 
   return (
     <div className="sticky top-[112px] space-y-4">
+      <div className="flex items-center gap-4 rounded-2xl border border-border p-5">
+        <Tag
+          className="size-6 shrink-0 fill-green-600 text-green-600"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <p className="flex-1 text-[0.9375rem]">
+          Get 10% off your next stay.{" "}
+          <span className="underline underline-offset-2">Terms apply.</span>
+        </p>
+        <button
+          type="button"
+          className="rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
+        >
+          Claim
+        </button>
+      </div>
+
       <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
         <div className="flex items-baseline gap-1.5">
           <span className="text-[1.375rem] font-semibold underline underline-offset-4">
             {listing.priceTotal}
           </span>
-          <span className="text-[1.0625rem] text-muted-foreground">for {listing.nights} nights</span>
+          <span className="text-[1.0625rem] text-muted-foreground">
+            for {listing.nights} nights
+          </span>
         </div>
 
         <div className="mt-4 rounded-xl border border-border-strong">
           <div className="grid grid-cols-2">
             <label className="cursor-pointer rounded-tl-xl border-r border-border px-3 py-2.5 transition-colors hover:bg-secondary">
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Check-in</span>
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
+                Check-in
+              </span>
               <input
                 type="date"
                 defaultValue="2026-09-12"
@@ -27,7 +50,9 @@ export function BookingCard() {
               />
             </label>
             <label className="cursor-pointer rounded-tr-xl px-3 py-2.5 transition-colors hover:bg-secondary">
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Checkout</span>
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
+                Checkout
+              </span>
               <input
                 type="date"
                 defaultValue="2026-09-17"
@@ -38,7 +63,9 @@ export function BookingCard() {
           </div>
           <label className="flex items-center justify-between border-t border-border px-3 py-2.5">
             <span>
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">Guests</span>
+              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
+                Guests
+              </span>
               <span className="text-sm">
                 {guests} guest{guests > 1 ? "s" : ""}
               </span>
@@ -65,6 +92,10 @@ export function BookingCard() {
             </span>
           </label>
         </div>
+
+        <p className="mt-4 rounded-lg bg-secondary px-4 py-3 text-center text-sm text-muted-foreground">
+          Free cancellation before <span className="font-medium text-foreground">17 October</span>
+        </p>
 
         <button
           type="button"
@@ -95,6 +126,14 @@ export function BookingCard() {
           </div>
         </dl>
       </div>
+
+      <button
+        type="button"
+        className="flex items-center gap-2 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+      >
+        <Flag className="size-4" strokeWidth={1.5} aria-hidden="true" />
+        Report this listing
+      </button>
 
       <div className="flex items-center justify-center gap-2 text-sm">
         <StarIcon className="size-3" />

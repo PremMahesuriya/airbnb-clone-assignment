@@ -32,7 +32,11 @@ function getMonthWeeks(year: number, month: number) {
 }
 
 function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
 }
 
 type MonthGridProps = {
@@ -45,7 +49,15 @@ type MonthGridProps = {
   showNext?: boolean;
 };
 
-function MonthGrid({ year, month, checkIn, checkOut, disabledDays = [], showPrev, showNext }: MonthGridProps) {
+function MonthGrid({
+  year,
+  month,
+  checkIn,
+  checkOut,
+  disabledDays = [],
+  showPrev,
+  showNext,
+}: MonthGridProps) {
   const weeks = getMonthWeeks(year, month);
 
   return (
@@ -130,14 +142,7 @@ export function AvailabilityCalendar() {
 
       <div className="mt-8 grid grid-cols-2 gap-x-16">
         <MonthGrid year={2026} month={9} checkIn={checkIn} checkOut={checkOut} showPrev />
-        <MonthGrid
-          year={2026}
-          month={10}
-          checkIn={checkIn}
-          checkOut={checkOut}
-          disabledDays={[18, 19, 20, 21, 29, 30]}
-          showNext
-        />
+        <MonthGrid year={2026} month={10} checkIn={checkIn} checkOut={checkOut} showNext />
       </div>
 
       <div className="mt-6 flex items-center justify-between">

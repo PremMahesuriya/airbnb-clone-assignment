@@ -12,7 +12,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
   const indexOf = (id: string) => allPhotos.findIndex((p) => p.id === id);
 
   return (
-    <section className="pt-6" aria-labelledby="listing-title">
+    <section id="photos" className="pt-6" aria-labelledby="listing-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 id="listing-title" className="text-[1.75rem] font-semibold tracking-[-0.02em]">
           {listing.title}
@@ -37,7 +37,9 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
             className="icon-button gap-2 px-3 py-2 text-sm hover:bg-secondary"
           >
             <HeartIcon className={saved ? "size-4 text-rausch" : "size-4"} filled={saved} />
-            <span className="font-medium underline underline-offset-2">{saved ? "Saved" : "Save"}</span>
+            <span className="font-medium underline underline-offset-2">
+              {saved ? "Saved" : "Save"}
+            </span>
           </button>
         </div>
       </div>
