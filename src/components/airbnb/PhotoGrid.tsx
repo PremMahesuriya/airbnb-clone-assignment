@@ -25,7 +25,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
   };
 
   return (
-    <section id="photos" className="pt-6" aria-labelledby="listing-title">
+    <section id="photos" className="pt-8 pb-4.5" aria-labelledby="listing-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1
           id="listing-title"
@@ -56,7 +56,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
         </div>
       </div>
 
-      <div className="mt-4 hidden grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl min-[1129px]:grid">
+      <div className="mt-4 hidden aspect-[1120/494] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl min-[1129px]:grid">
         {heroPhotos.map((p, i) => (
           <button
             key={p.id}
