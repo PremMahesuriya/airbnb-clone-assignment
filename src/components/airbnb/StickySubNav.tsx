@@ -56,7 +56,7 @@ export function StickySubNav() {
 
   return (
     <div
-      className={`sticky top-[88px] z-20 hidden border-b border-border bg-background transition-transform duration-200 min-[1129px]:block ${
+      className={`fixed inset-x-0 top-0 z-40 hidden border-b border-border bg-background transition-transform duration-200 min-[1129px]:block ${
         visible ? "translate-y-0" : "-translate-y-full"
       }`}
       aria-hidden={!visible}

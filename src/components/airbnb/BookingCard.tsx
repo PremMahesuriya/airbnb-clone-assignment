@@ -28,7 +28,7 @@ export function BookingCard() {
   };
 
   return (
-    <div className="sticky top-[112px]">
+    <div className="sticky top-[100px]">
       <div className="mb-6 flex items-center gap-3 rounded-xl border border-border bg-card p-4">
         <img src={discountIcon} alt="" className="size-6 shrink-0" aria-hidden="true" />
         <p className="flex-1 text-[0.875rem]">

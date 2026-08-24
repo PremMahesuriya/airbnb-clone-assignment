@@ -3,7 +3,7 @@ import searchbarHouse from "@/assets/ref/searchbar-house.png";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background">
+    <header className="relative z-30 border-b border-border bg-background">
       <div className="mx-auto flex h-16 w-full max-w-[1760px] items-center justify-between gap-4 px-4 min-[1129px]:h-[88px] min-[1129px]:px-10">
         <a
           href="/"
