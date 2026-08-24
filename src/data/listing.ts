@@ -139,34 +139,31 @@ export const listing = {
   cleaningFee: "₹1,200",
   serviceFee: "₹3,819",
   host: {
-    name: "Mirashya",
+    name: "Mirashya Homes",
     role: "Superhost",
-    hostingYears: 4,
+    hostingYears: 2,
     initial: "M",
   },
   highlights: [
     {
-      icon: "home" as const,
-      title: "Entire home",
-      description: "You'll have the apartment to yourself.",
+      icon: "outdoor" as const,
+      title: "Outdoor entertainment",
+      description: "The pool and alfresco dining are great for summer trips.",
     },
     {
-      icon: "sparkles" as const,
-      title: "Enhanced Clean",
-      description: "This host committed to Airbnb's 5-step enhanced cleaning process.",
+      icon: "cool" as const,
+      title: "Designed for staying cool",
+      description: "Beat the heat with the A/C and ceiling fan.",
     },
     {
-      icon: "calendar" as const,
-      title: "Free cancellation for 48 hours",
-      description: "Get a full refund if you change your mind.",
+      icon: "selfCheckin" as const,
+      title: "Self check-in",
+      description: "You can check in with the building staff.",
     },
   ],
   description:
-    "🌴 Plan Your Relaxing Holiday at Amor De Goa by Mirashya Homes! 🏡 Stay in this cozy 1BHK in the heart of Candolim, featuring a private jacuzzi 🛁 for the perfect unwind. Enjoy high-speed WiFi 📶, Smart TV 📺, pet-friendly comfort 🐾, and stylish interiors. Just minutes from Candolim Beach 🏖️, popular cafes, restaurants, and nightlife 🍹, it's ideal for couples seeking romance, relaxation, and a touch of luxury in North Goa. 💑",
+    "🌴 Plan Your Relaxing Holiday at Amor De Goa by Mirashya Homes! ✨ Stay in this cozy 1BHK in the heart of Candolim, featuring a private jacuzzi 🛁 for the perfect unwind. Enjoy high-speed WiFi 💻, Smart TV 📺, pet-friendly comfort 🐾, and stylish interiors. Just minutes from Candolim Beach 🏖️, popular cafés, restaurants, and nightlife 🍹, it's ideal for couples seeking romance, relaxation, and a touch of luxury in North Goa. ❤️🌴",
   translatedNote: "Some info has been automatically translated.",
-  guestAccess:
-    "Guests have exclusive access to the entire 1BHK apartment — the living room, bedroom, and private balcony with jacuzzi. The kitchen is fully stocked for simple meals, and the building's shared pool and gym are open to guests throughout the stay. Free on-site parking is available.",
-  thingsToNote: ["Pool and gym timings: 7 AM to 9 PM", "Swimwear is required to use the pool"],
   amenities: [
     { icon: "utensils" as const, label: "Kitchen" },
     { icon: "wifi" as const, label: "Wifi" },
@@ -230,11 +227,11 @@ export const listing = {
   ],
   ratingBreakdown: [
     { icon: "cleanliness" as const, label: "Cleanliness", value: 5.0 },
-    { icon: "accuracy" as const, label: "Accuracy", value: 4.9 },
+    { icon: "accuracy" as const, label: "Accuracy", value: 5.0 },
     { icon: "checkin" as const, label: "Check-in", value: 5.0 },
     { icon: "communication" as const, label: "Communication", value: 5.0 },
     { icon: "location" as const, label: "Location", value: 4.8 },
-    { icon: "value" as const, label: "Value", value: 4.9 },
+    { icon: "value" as const, label: "Value", value: 4.8 },
   ],
   reviews: [
     {
@@ -267,7 +264,7 @@ export const listing = {
       joinedOn: "4 years on Airbnb",
       rating: 5,
       date: "May 2026",
-      body: "We had an amazing stay at this property in Goa! The entire home was spotless and exceptionally well-maintained, making us feel comfortable from the moment we arrived. The cleanliness standards were truly impressive, with every corner of the house looking fresh and pristine. The highlight of our stay was definitely the jacuzzi. It was clean, well-kept, and the perfect place to relax after a day of exploring Goa.",
+      body: "We had an amazing stay at this property in Goa! The entire home was spotless and exceptionally well-maintained, making us feel comfortable from the moment we arrived. The cleanliness standards were truly impressive, with every corner of the house looking fresh and pristine.\n\nThe highlight of our stay was definitely the jacuzzi. It was clean, well-kept, and the perfect place to relax after a day of exploring Goa. It added a luxurious touch to our vacation and made our experience even more memorable.\n\nThe property was exactly as described, well-equipped, and offered a peaceful atmosphere. We would highly recommend this place to anyone looking for a comfortable, clean, and relaxing stay in Goa. Looking forward to visiting again!",
     },
     {
       id: "r5",
@@ -311,6 +308,9 @@ export const listing = {
     { icon: "briefcase" as const, label: "Hospitality", count: 8 },
     { icon: "book" as const, label: "Cleanliness", count: 4 },
     { icon: "image" as const, label: "Amenities", count: 2 },
+    { icon: "palette" as const, label: "Decor", count: 2 },
+    { icon: "sofa" as const, label: "Indoor spaces", count: 2 },
+    { icon: "location" as const, label: "Location", count: 2 },
   ],
   hostDetail: {
     companyName: "Mirashya Homes",
@@ -338,8 +338,8 @@ export const listing = {
     { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: 4.94 },
     { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: 4.96 },
     { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: 4.95 },
-    { title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool", price: "₹19,648", rating: 5.0 },
-    { title: "Luxury Apt | Private Pool | 6 Mins from Beach", price: "₹58,786", rating: 4.93 },
-    { title: "Serendipity Cottage - Calm Stay in Calangute-Baga", price: "₹22,824", rating: 4.92 },
+    { title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool", price: "₹45,648", rating: 5.0 },
+    { title: "Luxury Apt | Private Pool | 6 Mins from Beach", price: "₹48,786", rating: 4.93 },
+    { title: "Serendipity Cottage - Calm Stay in Calangute-Baga.", price: "₹22,824", rating: 4.92 },
   ],
 };

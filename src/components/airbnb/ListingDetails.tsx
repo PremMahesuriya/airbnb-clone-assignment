@@ -27,6 +27,10 @@ import {
   BookOpen,
   Image as ImageIcon,
   CalendarX,
+  Umbrella,
+  Fan,
+  Smartphone,
+  Palette,
 } from "lucide-react";
 import { LaurelIcon, StarIcon, ChevronLeft, ChevronRight } from "./icons";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
@@ -55,6 +59,9 @@ const highlightIcons = {
   home: Home,
   sparkles: Sparkles,
   calendar: CalendarCheck,
+  outdoor: Umbrella,
+  cool: Fan,
+  selfCheckin: Smartphone,
 } as const;
 
 const ratingIcons = {
@@ -74,12 +81,15 @@ const tagIcons = {
   briefcase: Briefcase,
   book: BookOpen,
   image: ImageIcon,
+  palette: Palette,
+  sofa: Sofa,
+  location: MapPinned,
 } as const;
 
 const DESCRIPTION_PREVIEW_LENGTH = 180;
-const REVIEW_PREVIEW_LENGTH = 160;
+const REVIEW_PREVIEW_LENGTH = 260;
 const NEARBY_PAGE_SIZE = 5;
-const NEARBY_STEP = 3;
+const NEARBY_STEP = 2;
 
 function Divider() {
   return <hr className="my-8 border-t border-border" />;
@@ -147,9 +157,7 @@ export function ListingDetailsTop() {
         </span>
         <div>
           <p className="font-semibold">Hosted by {listing.host.name}</p>
-          <p className="text-sm text-muted-foreground">
-            {listing.host.role} · {listing.host.hostingYears} years hosting
-          </p>
+          <p className="text-sm text-muted-foreground">{listing.host.hostingYears} years hosting</p>
         </div>
       </section>
 
@@ -194,28 +202,6 @@ export function ListingDetailsTop() {
             {descriptionExpanded ? "Show less" : "Show more"}
           </button>
         )}
-      </section>
-
-      <Divider />
-
-      <section aria-labelledby="guest-access-heading">
-        <h2 id="guest-access-heading" className="text-[1.375rem] font-semibold">
-          Guest access
-        </h2>
-        <p className="mt-4 text-[1.0625rem] leading-relaxed">{listing.guestAccess}</p>
-      </section>
-
-      <Divider />
-
-      <section aria-labelledby="things-to-note-heading">
-        <h2 id="things-to-note-heading" className="text-[1.375rem] font-semibold">
-          Other things to note
-        </h2>
-        <ul className="mt-4 space-y-2 text-[1.0625rem] leading-relaxed">
-          {listing.thingsToNote.map((note) => (
-            <li key={note}>* {note}</li>
-          ))}
-        </ul>
       </section>
 
       <Divider />
@@ -269,6 +255,10 @@ export function ListingDetailsTop() {
         </button>
         <AmenitiesModal open={amenitiesOpen} onOpenChange={setAmenitiesOpen} />
       </section>
+
+      <Divider />
+
+      <AvailabilityCalendar />
 
       <Divider />
 
@@ -388,7 +378,7 @@ export function ListingDetailsTop() {
                   <span aria-hidden="true">·</span>
                   {review.date}
                 </div>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed">
+                <p className="mt-2 whitespace-pre-line text-[0.9375rem] leading-relaxed">
                   {expanded || !truncated
                     ? review.body
                     : `${review.body.slice(0, REVIEW_PREVIEW_LENGTH)}…`}
@@ -416,10 +406,6 @@ export function ListingDetailsTop() {
           Show all {listing.reviewCount} reviews
         </button>
       </section>
-
-      <Divider />
-
-      <AvailabilityCalendar />
 
       <Divider />
 
@@ -459,9 +445,10 @@ export function ListingDetailsTop() {
 
 export function ListingDetailsBottom() {
   const [nearbyIndex, setNearbyIndex] = useState(0);
-  const nearbyPage = nearbyIndex === 0 ? 1 : 2;
-  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
   const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
+  const totalPages = Math.round(maxIndex / NEARBY_STEP) + 1;
+  const nearbyPage = Math.round(nearbyIndex / NEARBY_STEP) + 1;
+  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
 
   return (
     <div>
@@ -616,7 +603,9 @@ export function ListingDetailsBottom() {
             More stays nearby
           </h2>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-muted-foreground">{nearbyPage} / 2</span>
+            <span className="text-sm text-muted-foreground">
+              {nearbyPage} / {totalPages}
+            </span>
             <button
               type="button"
               aria-label="Previous stays"
