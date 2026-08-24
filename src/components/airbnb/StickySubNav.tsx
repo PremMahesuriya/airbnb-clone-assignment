@@ -61,34 +61,40 @@ export function StickySubNav() {
       }`}
       aria-hidden={!visible}
     >
-      <div className="container-ab flex items-center justify-between py-5">
-        <nav className="flex items-center gap-8" aria-label="Listing sections">
+      <div className="container-ab flex h-16.5 items-center justify-between">
+        <nav className="flex gap-1" aria-label="Listing sections">
           {TABS.map((tab) => (
-            <button
+            <a
               key={tab.id}
-              type="button"
-              onClick={() => scrollTo(tab.id)}
-              className={`border-b-2 pb-1 text-[0.9375rem] font-medium transition-colors ${
-                active === tab.id
-                  ? "border-foreground text-foreground"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
+              href={`#${tab.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo(tab.id);
+              }}
+              aria-current={active === tab.id ? "location" : undefined}
+              className="relative px-2 py-5.5 text-sm font-medium"
             >
               {tab.label}
-            </button>
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-2 bottom-3 h-0.5 origin-center bg-foreground transition-[transform,opacity] duration-200 ${
+                  active === tab.id ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                }`}
+              />
+            </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-6">
-          <div className="text-right text-[0.9375rem]">
-            <p className="font-medium">
-              {formatINR(total)}{" "}
-              <span className="font-normal text-muted-foreground">for {nights} nights</span>
-            </p>
-            <p className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
+        <div className="flex items-center gap-5">
+          <div className="text-right text-[13px]">
+            <div>
+              <span className="text-[15px] font-medium">{formatINR(total)}</span>{" "}
+              <span>for {nights} nights</span>
+            </div>
+            <div className="mt-0.5 flex items-center justify-end gap-1">
               <StarIcon className="size-2.5" />
               {listing.rating} · {listing.reviewCount} reviews
-            </p>
+            </div>
           </div>
           <button
             type="button"
@@ -97,7 +103,7 @@ export function StickySubNav() {
                 description: "This is a demo listing — no payment was taken.",
               })
             }
-            className="rounded-full bg-[image:var(--rausch-gradient)] px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:brightness-95"
+            className="h-10 rounded-full bg-[image:var(--rausch-gradient)] px-5 text-sm font-medium text-primary-foreground transition-all duration-150 hover:brightness-95 active:scale-[.985]"
           >
             Reserve
           </button>
