@@ -198,6 +198,28 @@ export function ListingDetailsTop() {
 
       <Divider />
 
+      <section aria-labelledby="guest-access-heading">
+        <h2 id="guest-access-heading" className="text-[1.375rem] font-semibold">
+          Guest access
+        </h2>
+        <p className="mt-4 text-[1.0625rem] leading-relaxed">{listing.guestAccess}</p>
+      </section>
+
+      <Divider />
+
+      <section aria-labelledby="things-to-note-heading">
+        <h2 id="things-to-note-heading" className="text-[1.375rem] font-semibold">
+          Other things to note
+        </h2>
+        <ul className="mt-4 space-y-2 text-[1.0625rem] leading-relaxed">
+          {listing.thingsToNote.map((note) => (
+            <li key={note}>* {note}</li>
+          ))}
+        </ul>
+      </section>
+
+      <Divider />
+
       <section aria-labelledby="sleep-heading">
         <h2 id="sleep-heading" className="text-[1.375rem] font-semibold">
           Where you'll sleep

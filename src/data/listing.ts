@@ -164,6 +164,9 @@ export const listing = {
   description:
     "🌴 Plan Your Relaxing Holiday at Amor De Goa by Mirashya Homes! 🏡 Stay in this cozy 1BHK in the heart of Candolim, featuring a private jacuzzi 🛁 for the perfect unwind. Enjoy high-speed WiFi 📶, Smart TV 📺, pet-friendly comfort 🐾, and stylish interiors. Just minutes from Candolim Beach 🏖️, popular cafes, restaurants, and nightlife 🍹, it's ideal for couples seeking romance, relaxation, and a touch of luxury in North Goa. 💑",
   translatedNote: "Some info has been automatically translated.",
+  guestAccess:
+    "Guests have exclusive access to the entire 1BHK apartment — the living room, bedroom, and private balcony with jacuzzi. The kitchen is fully stocked for simple meals, and the building's shared pool and gym are open to guests throughout the stay. Free on-site parking is available.",
+  thingsToNote: ["Pool and gym timings: 7 AM to 9 PM", "Swimwear is required to use the pool"],
   amenities: [
     { icon: "utensils" as const, label: "Kitchen" },
     { icon: "wifi" as const, label: "Wifi" },
