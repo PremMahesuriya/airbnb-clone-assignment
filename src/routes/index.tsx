@@ -55,10 +55,7 @@ function ListingPage() {
           </aside>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-24 min-[1129px]:grid-cols-[minmax(0,1fr)_372px]">
-          <ListingDetailsBottom />
-          <div aria-hidden="true" className="hidden min-[1129px]:block" />
-        </div>
+        <ListingDetailsBottom />
       </main>
 
       <MobileReserveBar />
