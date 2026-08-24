@@ -305,7 +305,7 @@ export function ListingDetailsBottom() {
           How reviews work
         </button>
 
-        <dl className="mt-10 grid w-full grid-cols-3 gap-x-8 gap-y-8 text-left sm:grid-cols-4">
+        <dl className="mt-10 grid w-full grid-cols-[1.4fr_repeat(6,1fr)] gap-y-8 py-2 pb-10 text-left max-[1128px]:grid-cols-2 max-[743px]:grid-cols-1">
           <div>
             <dt className="text-sm text-muted-foreground">Overall rating</dt>
             <dd className="mt-2 space-y-1">
