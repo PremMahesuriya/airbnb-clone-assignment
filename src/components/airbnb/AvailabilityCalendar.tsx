@@ -116,8 +116,16 @@ function MonthGrid({
             const inRange = current > checkIn && current < checkOut;
             const isPast = current < today;
 
+            const rangeBg = isCheckIn
+              ? "bg-[linear-gradient(to_right,transparent_50%,var(--color-secondary)_50%)]"
+              : isCheckOut
+                ? "bg-[linear-gradient(to_right,var(--color-secondary)_50%,transparent_50%)]"
+                : inRange
+                  ? "bg-secondary"
+                  : "";
+
             return (
-              <span key={`${wi}-${di}`} className={inRange ? "bg-secondary" : ""}>
+              <span key={`${wi}-${di}`} className={rangeBg}>
                 <button
                   type="button"
                   disabled={isPast}

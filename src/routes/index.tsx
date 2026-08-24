@@ -60,26 +60,6 @@ function ListingPage() {
 
       <MobileReserveBar />
 
-      <footer className="border-t border-border bg-surface pb-20 min-[1129px]:pb-0">
-        <div className="container-ab flex items-center justify-between py-8 text-sm text-muted-foreground">
-          <p>© 2026 Airbnb clone · Built as a take-home exercise</p>
-          <nav aria-label="Footer">
-            <ul className="flex gap-6">
-              <li>
-                <a href="#reviews" className="link-ab">
-                  Reviews
-                </a>
-              </li>
-              <li>
-                <button type="button" className="link-ab" onClick={() => setTourOpen(true)}>
-                  Photo tour
-                </button>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </footer>
-
       {tourOpen && (
         <PhotoTour
           onClose={() => setTourOpen(false)}
