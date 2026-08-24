@@ -1,0 +1,193 @@
+<svg viewBox="0 0 1400 1180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production-scale vacation-rental marketplace architecture: clients hit a CDN and API gateway, which fan out to independently-scaled Listing, Search, Booking, and Payments services; Postgres is sharded by region with read replicas and a Redis cache; a Kafka event bus propagates booking and listing changes asynchronously to the Elasticsearch search cluster and notification workers; host-uploaded photos go straight from S3 through the CDN to clients, bypassing the app tier; everything runs as autoscaled containers across multiple regions behind a CI/CD pipeline." font-family="-apple-system, Segoe UI, sans-serif">
+  <rect x="0" y="0" width="1400" height="1180" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e0562f"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { fill: none; stroke: #222222; stroke-width: 1.5; }
+    .boxfill { fill: #222222; fill-opacity: 0.05; stroke: #222222; stroke-width: 1.5; }
+    .accent { stroke: #e0562f; }
+    .accentfill { fill: #e0562f; fill-opacity: 0.08; stroke: #e0562f; stroke-width: 1.5; }
+    .lbl { font-size: 13px; fill: #222222; }
+    .lblb { font-size: 13px; font-weight: 600; fill: #222222; }
+    .sub { font-size: 10.5px; fill: #222222; opacity: 0.72; }
+    .edge { stroke: #222222; stroke-width: 1.3; fill: none; marker-end: url(#arrow); }
+    .edgeAccent { stroke: #e0562f; stroke-width: 1.6; fill: none; marker-end: url(#arrowAccent); }
+    .edgeDash { stroke: #222222; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrow); }
+    .elbl { font-size: 10.5px; fill: #222222; }
+    .elblAccent { font-size: 10.5px; fill: #e0562f; font-weight: 600; }
+    .section { font-size: 11px; fill: #222222; opacity: 0.55; letter-spacing: 0.06em; }
+  </style>
+
+  <!-- ===================== ROW 1: CLIENTS ===================== -->
+  <text x="40" y="28" class="section">CLIENT LAYER</text>
+  <rect x="40" y="36" width="150" height="52" rx="8" class="box"/>
+  <text x="115" y="58" text-anchor="middle" class="lblb">Web (Next.js)</text>
+  <text x="115" y="74" text-anchor="middle" class="sub">SSR + CSR, edge-rendered</text>
+
+  <rect x="220" y="36" width="150" height="52" rx="8" class="box"/>
+  <text x="295" y="58" text-anchor="middle" class="lblb">Mobile Apps</text>
+  <text x="295" y="74" text-anchor="middle" class="sub">iOS / Android</text>
+
+  <!-- ===================== ROW 2: EDGE ===================== -->
+  <rect x="40" y="130" width="330" height="52" rx="8" class="boxfill"/>
+  <text x="205" y="152" text-anchor="middle" class="lblb">Global CDN / Edge</text>
+  <text x="205" y="168" text-anchor="middle" class="sub">TLS, static + image caching, 40+ PoPs</text>
+
+  <line x1="115" y1="88" x2="150" y2="130" class="edge"/>
+  <line x1="295" y1="88" x2="260" y2="130" class="edge"/>
+
+  <!-- ===================== ROW 3: API GATEWAY ===================== -->
+  <rect x="40" y="224" width="330" height="52" rx="8" class="box"/>
+  <text x="205" y="246" text-anchor="middle" class="lblb">API Gateway / BFF</text>
+  <text x="205" y="262" text-anchor="middle" class="sub">authN/authZ, rate limit, routing</text>
+
+  <line x1="205" y1="182" x2="205" y2="224" class="edge"/>
+  <text x="212" y="207" class="elbl">HTML / JSON</text>
+
+  <!-- autoscale annotation -->
+  <text x="380" y="255" class="sub" fill="#222222">⇕ stateless, horizontally autoscaled (K8s HPA)</text>
+
+  <!-- ===================== ROW 4: SERVICES ===================== -->
+  <text x="40" y="322" class="section">APPLICATION SERVICES — each its own deployable, own scaling policy</text>
+
+  <rect x="40" y="332" width="190" height="58" rx="8" class="box"/>
+  <text x="135" y="356" text-anchor="middle" class="lblb">Listing / Search</text>
+  <text x="135" y="372" text-anchor="middle" class="sub">read-heavy, cache-first</text>
+
+  <rect x="255" y="332" width="190" height="58" rx="8" class="box"/>
+  <text x="350" y="356" text-anchor="middle" class="lblb">Booking</text>
+  <text x="350" y="372" text-anchor="middle" class="sub">availability, holds, writes</text>
+
+  <rect x="470" y="332" width="190" height="58" rx="8" class="box"/>
+  <text x="565" y="356" text-anchor="middle" class="lblb">Payments</text>
+  <text x="565" y="372" text-anchor="middle" class="sub">isolated, PCI-scoped</text>
+
+  <rect x="685" y="332" width="190" height="58" rx="8" class="box"/>
+  <text x="780" y="356" text-anchor="middle" class="lblb">Messaging / Notify</text>
+  <text x="780" y="372" text-anchor="middle" class="sub">email, SMS, push workers</text>
+
+  <line x1="135" y1="276" x2="135" y2="332" class="edge"/>
+  <line x1="350" y1="276" x2="350" y2="332" class="edge"/>
+  <line x1="565" y1="276" x2="565" y2="332" class="edge"/>
+  <line x1="780" y1="276" x2="780" y2="332" class="edge"/>
+
+  <!-- payments to external gateway -->
+  <rect x="960" y="332" width="180" height="58" rx="8" class="box" stroke-dasharray="3 3"/>
+  <text x="1050" y="356" text-anchor="middle" class="lblb">Payment Gateway</text>
+  <text x="1050" y="372" text-anchor="middle" class="sub">Stripe / Razorpay (external)</text>
+  <path d="M 565 332 C 565 305, 1050 305, 1050 332" class="edge"/>
+  <text x="1050" y="318" text-anchor="middle" class="elbl">charge</text>
+
+  <!-- ===================== ROW 5: EVENT BUS (the mechanism) ===================== -->
+  <rect x="255" y="470" width="620" height="46" rx="8" class="accentfill"/>
+  <text x="565" y="498" text-anchor="middle" class="lblb" fill="#e0562f">Event Bus (Kafka)</text>
+
+  <line x1="350" y1="390" x2="400" y2="470" class="edgeAccent"/>
+  <text x="365" y="435" class="elblAccent">booking.confirmed</text>
+
+  <line x1="780" y1="390" x2="730" y2="470" class="edge"/>
+  <text x="700" y="435" class="elbl">consumes</text>
+
+  <!-- ===================== ROW 6: DATA LAYER ===================== -->
+  <text x="40" y="600" class="section">DATA LAYER</text>
+
+  <rect x="40" y="612" width="190" height="66" rx="8" class="boxfill"/>
+  <text x="135" y="636" text-anchor="middle" class="lblb">Redis Cache</text>
+  <text x="135" y="652" text-anchor="middle" class="sub">cache-aside, hot listings</text>
+  <text x="135" y="666" text-anchor="middle" class="sub">clustered, TTL-based</text>
+
+  <rect x="255" y="612" width="230" height="66" rx="8" class="box"/>
+  <text x="370" y="636" text-anchor="middle" class="lblb">Postgres (primary)</text>
+  <text x="370" y="652" text-anchor="middle" class="sub">sharded by region</text>
+  <text x="370" y="666" text-anchor="middle" class="sub">+ read replicas per shard</text>
+
+  <rect x="510" y="612" width="180" height="66" rx="8" class="box"/>
+  <text x="600" y="636" text-anchor="middle" class="lblb">Payments DB</text>
+  <text x="600" y="652" text-anchor="middle" class="sub">isolated store</text>
+  <text x="600" y="666" text-anchor="middle" class="sub">encrypted at rest</text>
+
+  <rect x="960" y="612" width="180" height="66" rx="8" class="box"/>
+  <text x="1050" y="636" text-anchor="middle" class="lblb">Object Storage</text>
+  <text x="1050" y="652" text-anchor="middle" class="sub">S3, listing photos</text>
+  <text x="1050" y="666" text-anchor="middle" class="sub">versioned, lifecycle rules</text>
+
+  <line x1="135" y1="390" x2="135" y2="612" class="edge"/>
+  <text x="143" y="500" class="elbl">reads</text>
+
+  <line x1="230" y1="645" x2="255" y2="645" class="edge"/>
+  <text x="215" y="638" class="elbl" text-anchor="end">miss</text>
+
+  <line x1="350" y1="390" x2="370" y2="612" class="edge"/>
+  <text x="378" y="500" class="elbl">writes (sharded)</text>
+
+  <line x1="565" y1="390" x2="600" y2="612" class="edge"/>
+
+  <!-- ===================== SEARCH CLUSTER — key mechanism: CDC sync ===================== -->
+  <rect x="730" y="612" width="190" height="66" rx="8" class="accentfill"/>
+  <text x="825" y="636" text-anchor="middle" class="lblb" fill="#e0562f">Elasticsearch</text>
+  <text x="825" y="652" text-anchor="middle" class="sub">geo + facet search</text>
+  <text x="825" y="666" text-anchor="middle" class="sub">scaled independently of Postgres</text>
+
+  <line x1="135" y1="358" x2="825" y2="612" class="edge" stroke-dasharray="0"/>
+  <path d="M 230 355 C 500 400, 700 500, 825 612" class="edge" fill="none"/>
+  <text x="480" y="410" class="elbl">query</text>
+
+  <path d="M 485 645 C 600 620, 680 600, 730 630" class="edgeAccent"/>
+  <text x="565" y="600" class="elblAccent" text-anchor="middle">CDC stream → reindex (async, eventually consistent)</text>
+
+  <!-- kafka to elasticsearch -->
+  <line x1="700" y1="493" x2="825" y2="612" class="edgeAccent"/>
+  <text x="740" y="560" class="elblAccent">listing.updated</text>
+
+  <!-- ===================== MEDIA PATH: direct serve, bypass app tier ===================== -->
+  <path d="M 1050 612 C 1050 400, 1050 250, 370 160" class="edgeAccent" fill="none"/>
+  <text x="900" y="300" class="elblAccent" text-anchor="middle">served directly by CDN — bypasses API/app tier</text>
+  <path d="M 780 390 C 900 420, 1000 500, 1050 612" class="edge"/>
+  <text x="900" y="470" class="elbl" text-anchor="middle">host upload</text>
+
+  <!-- ===================== ROW 7: DEPLOYMENT ===================== -->
+  <text x="40" y="750" class="section">DEPLOYMENT &amp; SCALING</text>
+  <rect x="40" y="762" width="1100" height="120" rx="8" class="box"/>
+
+  <text x="65" y="792" class="lblb">Multi-region Kubernetes</text>
+  <text x="65" y="810" class="sub">every service above runs as a Deployment</text>
+  <text x="65" y="826" class="sub">with its own HPA (CPU / queue-depth based)</text>
+
+  <text x="345" y="792" class="lblb">CI/CD</text>
+  <text x="345" y="810" class="sub">GitHub Actions → build → canary</text>
+  <text x="345" y="826" class="sub">→ progressive rollout, auto-rollback</text>
+
+  <text x="600" y="792" class="lblb">Region failover</text>
+  <text x="600" y="810" class="sub">active-active regions, Postgres</text>
+  <text x="600" y="826" class="sub">logical replication cross-region</text>
+
+  <text x="875" y="792" class="lblb">Observability</text>
+  <text x="875" y="810" class="sub">Prometheus/Grafana metrics,</text>
+  <text x="875" y="826" class="sub">OpenTelemetry tracing, ELK logs</text>
+
+  <line x1="60" y1="844" x2="1120" y2="844" stroke="#222222" stroke-width="0.75" opacity="0.3"/>
+  <text x="65" y="864" class="sub">Bottleneck this design targets: search and booking-writes scale independently of each other —</text>
+  <text x="65" y="880" class="sub">a search traffic spike never contends with booking-write capacity, and vice versa.</text>
+
+  <!-- legend -->
+  <g transform="translate(40, 920)">
+    <line x1="0" y1="0" x2="30" y2="0" class="edge"/>
+    <text x="38" y="4" class="sub">synchronous request/response</text>
+    <line x1="260" y1="0" x2="290" y2="0" class="edgeAccent"/>
+    <text x="298" y="4" class="sub" fill="#e0562f">async event / eventually-consistent path</text>
+  </g>
+
+  <text x="40" y="960" class="lbl" font-weight="600">Scaling strategy summary</text>
+  <text x="40" y="982" class="sub">Frontend — CDN-first: pages and images served from edge; origin only hit on cache miss.</text>
+  <text x="40" y="1000" class="sub">Backend — stateless services behind the gateway, each autoscaled and deployed independently; payments isolated for compliance.</text>
+  <text x="40" y="1018" class="sub">Storage — Postgres sharded by region with read replicas absorbing read load; Redis cache-aside in front of the hottest reads.</text>
+  <text x="40" y="1036" class="sub">Search — Elasticsearch is a separate cluster fed asynchronously via CDC + Kafka, so search load and index rebuilds never block bookings.</text>
+  <text x="40" y="1054" class="sub">Deployment — multi-region active-active Kubernetes with canary releases; blast radius of a bad deploy limited to one region/service.</text>
+</svg>
