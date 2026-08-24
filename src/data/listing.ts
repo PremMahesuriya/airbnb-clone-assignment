@@ -297,8 +297,18 @@ export const listing = {
     exactLocationNote: "Exact location will be provided after booking.",
   },
   sleepingArrangements: [
-    { icon: "bed" as const, room: "Bedroom", detail: "1 double bed" },
-    { icon: "sofa" as const, room: "Living room", detail: "1 sofa" },
+    {
+      room: "Bedroom",
+      detail: "1 double bed",
+      photo: bedroom,
+      alt: "Bedroom with double bed and wooden wardrobe",
+    },
+    {
+      room: "Living room",
+      detail: "1 sofa",
+      photo: livingRoom1,
+      alt: "Living room with tan leather sofa and dining table",
+    },
   ],
   stayDates: {
     checkIn: "18 Oct 2026",

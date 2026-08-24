@@ -50,11 +50,6 @@ const amenityIcons = {
   alarmOff: CircleSlash,
 } as const;
 
-const sleepIcons = {
-  bed: Bed,
-  sofa: Sofa,
-} as const;
-
 const highlightIcons = {
   home: Home,
   sparkles: Sparkles,
@@ -212,16 +207,22 @@ export function ListingDetailsTop() {
           Where you'll sleep
         </h2>
         <ul className="mt-6 grid grid-cols-2 gap-4">
-          {listing.sleepingArrangements.map((s) => {
-            const Icon = sleepIcons[s.icon];
-            return (
-              <li key={s.room} className="rounded-xl border border-border p-5">
-                <Icon className="size-6" strokeWidth={1.4} aria-hidden="true" />
-                <p className="mt-6 font-medium">{s.room}</p>
+          {listing.sleepingArrangements.map((s) => (
+            <li key={s.room} className="overflow-hidden rounded-xl border border-border">
+              <img
+                src={s.photo}
+                alt={s.alt}
+                width={640}
+                height={480}
+                loading="lazy"
+                className="aspect-4/3 w-full object-cover"
+              />
+              <div className="p-4">
+                <p className="font-medium">{s.room}</p>
                 <p className="text-sm text-muted-foreground">{s.detail}</p>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
 
