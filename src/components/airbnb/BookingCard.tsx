@@ -1,31 +1,13 @@
-import { Flag } from "lucide-react";
+import { ChevronDown, Flag } from "lucide-react";
 import { toast } from "sonner";
 import { StarIcon } from "./icons";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { listing } from "@/data/listing";
 import { useBooking, formatINR } from "@/lib/booking-context";
 import discountIcon from "@/assets/ref/discount.svg";
 
-function toISODate(d: Date) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
 export function BookingCard() {
-  const { checkIn, checkOut, guests, nights, total, setDates, setGuests } = useBooking();
-
-  const handleCheckIn = (value: string) => {
-    if (!value) return;
-    const next = new Date(`${value}T00:00:00`);
-    if (next < checkOut) setDates(next, checkOut);
-  };
-
-  const handleCheckOut = (value: string) => {
-    if (!value) return;
-    const next = new Date(`${value}T00:00:00`);
-    if (next > checkIn) setDates(checkIn, next);
-  };
+  const { checkIn, checkOut, guests, nights, total, setGuests } = useBooking();
 
   return (
     <div className="sticky top-[100px]">
@@ -53,61 +35,63 @@ export function BookingCard() {
 
         <div className="mt-4 rounded-xl border border-border-strong">
           <div className="grid grid-cols-2">
-            <label className="cursor-pointer rounded-tl-xl border-r border-border px-3 py-2.5 transition-colors hover:bg-secondary">
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
+            <div className="rounded-tl-xl border-r border-border px-3 py-2.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-wide">
                 Check-in
               </span>
-              <input
-                type="date"
-                value={toISODate(checkIn)}
-                onChange={(e) => handleCheckIn(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none"
-                aria-label="Check-in date"
-              />
-            </label>
-            <label className="cursor-pointer rounded-tr-xl px-3 py-2.5 transition-colors hover:bg-secondary">
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
+              <span className="block text-sm">{checkIn.toLocaleDateString("en-US")}</span>
+            </div>
+            <div className="rounded-tr-xl px-3 py-2.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-wide">
                 Checkout
               </span>
-              <input
-                type="date"
-                value={toISODate(checkOut)}
-                onChange={(e) => handleCheckOut(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none"
-                aria-label="Checkout date"
-              />
-            </label>
+              <span className="block text-sm">{checkOut.toLocaleDateString("en-US")}</span>
+            </div>
           </div>
-          <label className="flex items-center justify-between border-t border-border px-3 py-2.5">
-            <span>
-              <span className="block text-[0.625rem] font-bold uppercase tracking-wide">
-                Guests
-              </span>
-              <span className="text-sm">
-                {guests} guest{guests > 1 ? "s" : ""}
-              </span>
-            </span>
-            <span className="flex items-center gap-2">
+          <Popover>
+            <PopoverTrigger asChild>
               <button
                 type="button"
-                aria-label="Decrease guests"
-                disabled={guests <= 1}
-                onClick={() => setGuests(Math.max(1, guests - 1))}
-                className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
+                className="flex w-full items-center justify-between border-t border-border px-3 py-2.5 text-left transition-colors hover:bg-secondary"
               >
-                −
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wide">
+                    Guests
+                  </span>
+                  <span className="text-sm">
+                    {guests} guest{guests > 1 ? "s" : ""}
+                  </span>
+                </span>
+                <ChevronDown className="size-3 text-muted-foreground" strokeWidth={2} />
               </button>
-              <button
-                type="button"
-                aria-label="Increase guests"
-                disabled={guests >= listing.pricing.maxGuests}
-                onClick={() => setGuests(Math.min(listing.pricing.maxGuests, guests + 1))}
-                className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
-              >
-                +
-              </button>
-            </span>
-          </label>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-60 p-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">Guests</span>
+                <span className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    aria-label="Decrease guests"
+                    disabled={guests <= 1}
+                    onClick={() => setGuests(Math.max(1, guests - 1))}
+                    className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
+                  >
+                    −
+                  </button>
+                  <span className="w-4 text-center text-sm">{guests}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase guests"
+                    disabled={guests >= listing.pricing.maxGuests}
+                    onClick={() => setGuests(Math.min(listing.pricing.maxGuests, guests + 1))}
+                    className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
+                  >
+                    +
+                  </button>
+                </span>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <p className="mt-4 rounded-lg bg-secondary px-4 py-3 text-center text-sm text-muted-foreground">
