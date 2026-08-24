@@ -16,13 +16,11 @@ export function Header() {
             onSubmit={(e) => e.preventDefault()}
             className="group flex h-12 items-center rounded-full border border-border bg-background pl-2 pr-2 shadow-pill transition-shadow duration-200 hover:shadow-pill-hover"
           >
-            <span className="grid size-11 place-items-center text-rausch" aria-hidden="true">
-              <img src={searchbarHouse} alt="" className="size-6" />
-            </span>
             <button
               type="button"
-              className="rounded-full px-4 py-3 text-sm font-medium transition-colors hover:bg-secondary"
+              className="flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium transition-colors hover:bg-secondary"
             >
+              <img src={searchbarHouse} alt="" className="-ml-1.5 size-12 object-fill" />
               Anywhere
             </button>
             <span className="h-6 w-px bg-border" aria-hidden="true" />
