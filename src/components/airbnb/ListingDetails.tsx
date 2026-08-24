@@ -443,10 +443,12 @@ export function ListingDetailsBottom() {
                   <span aria-hidden="true">·</span>
                   {review.date}
                 </div>
-                <p className="mt-2 whitespace-pre-line text-[0.9375rem] leading-relaxed">
-                  {expanded || !truncated
-                    ? review.body
-                    : `${review.body.slice(0, REVIEW_PREVIEW_LENGTH)}…`}
+                <p
+                  className={`mt-2 whitespace-pre-line text-[0.9375rem] leading-relaxed ${
+                    expanded ? "" : "line-clamp-4"
+                  }`}
+                >
+                  {review.body}
                 </p>
                 {truncated && (
                   <button

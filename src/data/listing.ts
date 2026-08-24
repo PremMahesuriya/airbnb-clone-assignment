@@ -233,15 +233,10 @@ export const listing = {
   specs: ["3 guests", "1 bedroom", "1 bed", "1 bathroom"],
   rating: 4.95,
   reviewCount: 19,
-  priceTotal: "₹28,499",
-  nights: 5,
-  nightly: "₹5,700",
-  cleaningFee: "₹1,200",
-  serviceFee: "₹3,819",
   pricing: {
-    nightlyRate: 4700,
+    nightlyRate: 4696,
     cleaningFee: 1200,
-    serviceFeeRate: 0.1626,
+    serviceFeeRate: 0.16263,
     minNights: 1,
     maxGuests: 3,
   },
@@ -397,7 +392,7 @@ export const listing = {
   location: {
     name: "Candolim, Goa, India",
     neighbourhoodHighlights:
-      "Located in the heart of Candolim, Amor de Goa offers a peaceful stay with easy access to beaches, cafes, and popular attractions.",
+      "Located in the heart of Candolim, Amor de Goa offers a peaceful stay with easy access to beaches, cafés, and popular attractions.",
     exactLocationNote: "Exact location will be provided after booking.",
   },
   sleepingArrangements: [
