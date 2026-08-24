@@ -264,7 +264,7 @@ export const listing = {
       joinedOn: "4 years on Airbnb",
       rating: 5,
       date: "May 2026",
-      body: "We had an amazing stay at this property in Goa! The entire home was spotless and exceptionally well-maintained, making us feel comfortable from the moment we arrived. The cleanliness standards were truly impressive, with every corner of the house looking fresh and pristine.",
+      body: "We had an amazing stay at this property in Goa! The entire home was spotless and exceptionally well-maintained, making us feel comfortable from the moment we arrived. The cleanliness standards were truly impressive, with every corner of the house looking fresh and pristine. The highlight of our stay was definitely the jacuzzi. It was clean, well-kept, and the perfect place to relax after a day of exploring Goa.",
     },
     {
       id: "r5",
@@ -285,8 +285,6 @@ export const listing = {
   ],
   location: {
     name: "Candolim, Goa, India",
-    blurb:
-      "A quiet residential lane five minutes from Candolim beach, with cafés, scooter rentals and a supermarket within walking distance.",
     neighbourhoodHighlights:
       "Located in the heart of Candolim, Amor de Goa offers a peaceful stay with easy access to beaches, cafes, and popular attractions.",
     exactLocationNote: "Exact location will be provided after booking.",

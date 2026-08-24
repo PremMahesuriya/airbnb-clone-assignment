@@ -426,12 +426,11 @@ export function ListingDetailsBottom() {
             className="h-full w-full border-0"
           />
         </div>
-        <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-          {listing.location.blurb}
-        </p>
-        <p className="mt-2 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
+        <p className="mt-4 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
 
-        <div className="mt-8">
+        <Divider />
+
+        <div>
           <h3 className="text-lg font-semibold">Neighbourhood highlights</h3>
           <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             {listing.location.neighbourhoodHighlights}
