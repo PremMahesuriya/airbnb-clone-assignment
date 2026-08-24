@@ -337,9 +337,9 @@ export function ListingDetailsBottom() {
         </button>
 
         <dl className="mt-10 grid w-full grid-cols-[1.4fr_repeat(6,1fr)] gap-y-8 py-2 pb-10 text-left max-[1128px]:grid-cols-2 max-[743px]:grid-cols-1">
-          <div>
-            <dt className="text-sm text-muted-foreground">Overall rating</dt>
-            <dd className="mt-2 space-y-1">
+          <div className="px-6 max-[1128px]:px-0 max-[1128px]:py-2.5">
+            <dt className="mb-3 text-sm font-medium">Overall rating</dt>
+            <dd className="space-y-1">
               {listing.overallRatingDistribution.map((row) => (
                 <div key={row.stars} className="flex items-center gap-2">
                   <span className="w-2 text-[0.6875rem] text-muted-foreground">{row.stars}</span>
@@ -356,20 +356,26 @@ export function ListingDetailsBottom() {
           {listing.ratingBreakdown.map((r) => {
             const Icon = ratingIcons[r.icon];
             return (
-              <div key={r.label}>
-                <dt className="text-sm text-muted-foreground">{r.label}</dt>
-                <dd className="mt-2 text-lg font-medium">{r.value.toFixed(1)}</dd>
-                <Icon className="mt-2 size-5" strokeWidth={1.5} aria-hidden="true" />
+              <div
+                key={r.label}
+                className="flex flex-col border-l border-border px-6 max-[1128px]:border-l-0 max-[1128px]:px-0 max-[1128px]:py-2.5"
+              >
+                <dt className="mb-3 text-sm font-medium">{r.label}</dt>
+                <dd className="mb-2 text-lg font-medium">{r.value.toFixed(1)}</dd>
+                <Icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
               </div>
             );
           })}
         </dl>
 
-        <ul className="mt-10 flex flex-wrap justify-center gap-3">
+        <ul
+          className="mt-10 flex w-full gap-3 overflow-x-auto px-6 [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none" }}
+        >
           {listing.ratingTags.map((t) => (
             <li
               key={t.label}
-              className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"
             >
               <img src={tagChipImages[t.icon]} alt="" width={20} height={20} className="size-5" />
               {t.label} <span className="text-muted-foreground">{t.count}</span>
