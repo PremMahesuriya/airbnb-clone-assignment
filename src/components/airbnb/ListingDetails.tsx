@@ -31,6 +31,8 @@ import {
   Fan,
   Smartphone,
   Palette,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { StarIcon, ChevronLeft, ChevronRight } from "./icons";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
@@ -93,7 +95,6 @@ const tagChipImages = {
   location: chipLocation,
 } as const;
 
-const DESCRIPTION_PREVIEW_LENGTH = 180;
 const REVIEW_PREVIEW_LENGTH = 260;
 const NEARBY_PAGE_SIZE = 5;
 const NEARBY_STEP = 3;
@@ -184,33 +185,35 @@ export function ListingDetailsTop() {
         })}
       </section>
 
-      <Divider />
-
-      <section aria-labelledby="about-heading" className="py-8">
-        <p className="text-sm italic text-muted-foreground">
+      <section aria-label="About this place" className="border-t border-border pt-6.5 pb-8">
+        <div className="mb-2 rounded-xl bg-secondary px-4.5 py-4 text-sm">
           {listing.translatedNote}{" "}
-          <span className="underline underline-offset-2">Show original</span>
+          <a href="#" className="font-medium underline underline-offset-2">
+            Show original
+          </a>
+        </div>
+        <p
+          className={`whitespace-pre-line text-base leading-relaxed ${
+            descriptionExpanded
+              ? ""
+              : "max-h-[6.2em] overflow-hidden [mask-image:linear-gradient(#000_62%,transparent)]"
+          }`}
+        >
+          {listing.description}
         </p>
-        <h2 id="about-heading" className="mt-4 text-[1.375rem] font-medium">
-          About this place
-        </h2>
-        <p className="mt-4 whitespace-pre-line text-base leading-relaxed">
-          {descriptionExpanded || listing.description.length <= DESCRIPTION_PREVIEW_LENGTH
-            ? listing.description
-            : `${listing.description.slice(0, DESCRIPTION_PREVIEW_LENGTH)}…`}
-        </p>
-        {listing.description.length > DESCRIPTION_PREVIEW_LENGTH && (
-          <button
-            type="button"
-            onClick={() => setDescriptionExpanded((v) => !v)}
-            className="mt-2 flex items-center gap-1 text-[0.9375rem] font-medium underline underline-offset-2"
-          >
-            {descriptionExpanded ? "Show less" : "Show more"}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setDescriptionExpanded((v) => !v)}
+          className="mt-3.5 inline-flex items-center gap-1.5 text-base font-medium underline underline-offset-2"
+        >
+          {descriptionExpanded ? "Show less" : "Show more"}
+          {descriptionExpanded ? (
+            <ChevronUp className="size-2.5" />
+          ) : (
+            <ChevronDown className="size-2.5" />
+          )}
+        </button>
       </section>
-
-      <Divider />
 
       <section aria-labelledby="sleep-heading" className="py-8">
         <h2 id="sleep-heading" className="text-[1.375rem] font-medium">
