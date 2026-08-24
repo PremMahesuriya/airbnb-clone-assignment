@@ -78,7 +78,7 @@ export function StickySubNav() {
 
         <div className="flex items-center gap-6">
           <div className="text-right text-[0.9375rem]">
-            <p className="font-semibold">
+            <p className="font-medium">
               {listing.priceTotal}{" "}
               <span className="font-normal text-muted-foreground">for {listing.nights} nights</span>
             </p>
@@ -89,7 +89,7 @@ export function StickySubNav() {
           </div>
           <button
             type="button"
-            className="rounded-lg bg-rausch px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-rausch-dark"
+            className="rounded-full bg-[image:var(--rausch-gradient)] px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:brightness-95"
           >
             Reserve
           </button>

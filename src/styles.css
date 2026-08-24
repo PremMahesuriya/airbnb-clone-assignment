@@ -79,8 +79,9 @@
   --border-strong: oklch(0.769 0 0);
   --input: oklch(0.918 0 0);
   --ring: oklch(0.269 0 0);
-  --rausch: oklch(0.639 0.235 15.5);
-  --rausch-dark: oklch(0.56 0.22 13);
+  --rausch: #ff385c;
+  --rausch-dark: #e31c5f;
+  --rausch-gradient: linear-gradient(to right, #e61e4d 0%, #e31c5f 50%, #d70466 100%);
   --surface: oklch(0.973 0 0);
   --overlay: oklch(1 0 0);
   /* Muted, Airbnb-style avatar tints */
@@ -118,9 +119,9 @@
 
 @utility container-ab {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: 40px;
 }
 
 /* Underlined text link, Airbnb style */

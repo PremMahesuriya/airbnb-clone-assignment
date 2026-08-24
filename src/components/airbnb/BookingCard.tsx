@@ -20,7 +20,7 @@ export function BookingCard() {
         </p>
         <button
           type="button"
-          className="rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-accent"
+          className="rounded-lg bg-secondary px-4 py-2.5 text-sm font-medium transition-colors hover:bg-accent"
         >
           Claim
         </button>
@@ -28,7 +28,7 @@ export function BookingCard() {
 
       <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
         <div className="flex items-baseline gap-1.5">
-          <span className="text-[1.375rem] font-semibold underline underline-offset-4">
+          <span className="text-[1.375rem] font-medium underline underline-offset-4">
             {listing.priceTotal}
           </span>
           <span className="text-[1.0625rem] text-muted-foreground">
@@ -99,7 +99,7 @@ export function BookingCard() {
 
         <button
           type="button"
-          className="mt-4 w-full rounded-lg bg-rausch py-3.5 text-base font-semibold text-primary-foreground transition-all duration-200 hover:bg-rausch-dark active:scale-[0.99]"
+          className="mt-4 w-full rounded-full bg-[image:var(--rausch-gradient)] py-3.5 text-base font-medium text-primary-foreground transition-all duration-200 hover:brightness-95 active:scale-[0.99]"
         >
           Reserve
         </button>
@@ -120,7 +120,7 @@ export function BookingCard() {
             <dt className="underline underline-offset-2">Airbnb service fee</dt>
             <dd>{listing.serviceFee}</dd>
           </div>
-          <div className="flex justify-between border-t border-border pt-4 font-semibold">
+          <div className="flex justify-between border-t border-border pt-4 font-medium">
             <dt>Total before taxes</dt>
             <dd>{listing.priceTotal}</dd>
           </div>

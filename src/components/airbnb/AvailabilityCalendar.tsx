@@ -74,7 +74,7 @@ function MonthGrid({
         ) : (
           <span className="size-8" aria-hidden="true" />
         )}
-        <p className="font-semibold">
+        <p className="font-medium">
           {MONTH_NAMES[month]} {year}
         </p>
         {showNext ? (
@@ -133,7 +133,7 @@ export function AvailabilityCalendar() {
 
   return (
     <section aria-labelledby="dates-heading">
-      <h2 id="dates-heading" className="text-[1.375rem] font-semibold">
+      <h2 id="dates-heading" className="text-[1.375rem] font-medium">
         {listing.nights} nights in {listing.stayDates.location}
       </h2>
       <p className="mt-1 text-[0.9375rem] text-muted-foreground">
@@ -153,7 +153,7 @@ export function AvailabilityCalendar() {
         >
           <Keyboard className="size-4" strokeWidth={1.5} />
         </button>
-        <button type="button" className="text-sm font-semibold underline underline-offset-2">
+        <button type="button" className="text-sm font-medium underline underline-offset-2">
           Clear dates
         </button>
       </div>

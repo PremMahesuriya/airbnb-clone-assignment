@@ -14,7 +14,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
   return (
     <section id="photos" className="pt-6" aria-labelledby="listing-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 id="listing-title" className="text-[1.75rem] font-semibold tracking-[-0.02em]">
+        <h1 id="listing-title" className="text-[26px] font-medium leading-[1.875rem] tracking-normal">
           {listing.title}
         </h1>
         <div className="flex items-center gap-1">

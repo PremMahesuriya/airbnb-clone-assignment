@@ -46,14 +46,14 @@ function ListingPage() {
           onToggleSave={toggleSave}
         />
 
-        <div className="mt-12 grid grid-cols-[1fr_400px] gap-x-24">
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)_372px] gap-x-24">
           <ListingDetailsTop />
           <aside aria-label="Booking">
             <BookingCard />
           </aside>
         </div>
 
-        <div className="grid grid-cols-[1fr_400px] gap-x-24">
+        <div className="grid grid-cols-[minmax(0,1fr)_372px] gap-x-24">
           <ListingDetailsBottom />
           <div aria-hidden="true" />
         </div>

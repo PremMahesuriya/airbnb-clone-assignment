@@ -58,7 +58,7 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
         >
           <GridIcon className="size-4" />
         </button>
-        <h2 className="text-base font-semibold">{photo.category}</h2>
+        <h2 className="text-base font-medium">{photo.category}</h2>
         <div className="flex items-center gap-4">
           <p aria-live="polite" className="text-sm tabular-nums">
             {index + 1} of {total}

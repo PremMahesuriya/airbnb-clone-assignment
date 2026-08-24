@@ -103,7 +103,7 @@ export function ListingDetailsTop() {
   return (
     <div>
       <section aria-labelledby="overview-heading">
-        <h2 id="overview-heading" className="text-[1.375rem] font-semibold tracking-[-0.01em]">
+        <h2 id="overview-heading" className="text-[1.375rem] font-medium tracking-[-0.01em]">
           {listing.subtitle}
         </h2>
         <p className="mt-1 text-base text-foreground/90">{listing.specs.join(" · ")}</p>
@@ -115,7 +115,7 @@ export function ListingDetailsTop() {
       >
         <div className="flex items-center gap-1">
           <LaurelIcon className="h-10 w-6" />
-          <span className="text-center text-[0.9375rem] font-semibold leading-tight">
+          <span className="text-center text-[0.9375rem] font-medium leading-tight">
             Guest
             <br />
             favourite
@@ -126,7 +126,7 @@ export function ListingDetailsTop() {
           One of the most loved homes on Airbnb, according to guests
         </p>
         <div className="text-center">
-          <div className="text-[1.375rem] font-semibold">{listing.rating}</div>
+          <div className="text-[1.375rem] font-medium">{listing.rating}</div>
           <div
             className="flex justify-center gap-0.5"
             aria-label={`${listing.rating} out of 5 stars`}
@@ -138,7 +138,7 @@ export function ListingDetailsTop() {
         </div>
         <div className="h-10 w-px bg-border" aria-hidden="true" />
         <div className="text-center">
-          <div className="text-[1.375rem] font-semibold">{listing.reviewCount}</div>
+          <div className="text-[1.375rem] font-medium">{listing.reviewCount}</div>
           <a href="#reviews" className="text-xs underline underline-offset-2">
             Reviews
           </a>
@@ -149,14 +149,14 @@ export function ListingDetailsTop() {
 
       <section aria-label="Host" className="flex items-center gap-4">
         <span
-          className={`grid size-12 place-items-center rounded-full text-lg font-semibold text-avatar-foreground ${avatarColor(
+          className={`grid size-12 place-items-center rounded-full text-lg font-medium text-avatar-foreground ${avatarColor(
             listing.host.name,
           )}`}
         >
           {listing.host.initial}
         </span>
         <div>
-          <p className="font-semibold">Hosted by {listing.host.name}</p>
+          <p className="font-medium">Hosted by {listing.host.name}</p>
           <p className="text-sm text-muted-foreground">{listing.host.hostingYears} years hosting</p>
         </div>
       </section>
@@ -185,7 +185,7 @@ export function ListingDetailsTop() {
           {listing.translatedNote}{" "}
           <span className="underline underline-offset-2">Show original</span>
         </p>
-        <h2 id="about-heading" className="mt-4 text-[1.375rem] font-semibold">
+        <h2 id="about-heading" className="mt-4 text-[1.375rem] font-medium">
           About this place
         </h2>
         <p className="mt-4 whitespace-pre-line text-[1.0625rem] leading-relaxed">
@@ -197,7 +197,7 @@ export function ListingDetailsTop() {
           <button
             type="button"
             onClick={() => setDescriptionExpanded((v) => !v)}
-            className="mt-2 flex items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-2"
+            className="mt-2 flex items-center gap-1 text-[0.9375rem] font-medium underline underline-offset-2"
           >
             {descriptionExpanded ? "Show less" : "Show more"}
           </button>
@@ -207,7 +207,7 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section aria-labelledby="sleep-heading">
-        <h2 id="sleep-heading" className="text-[1.375rem] font-semibold">
+        <h2 id="sleep-heading" className="text-[1.375rem] font-medium">
           Where you'll sleep
         </h2>
         <ul className="mt-6 grid grid-cols-2 gap-4">
@@ -227,7 +227,7 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section id="amenities" aria-labelledby="amenities-heading" className="scroll-mt-28">
-        <h2 id="amenities-heading" className="text-[1.375rem] font-semibold">
+        <h2 id="amenities-heading" className="text-[1.375rem] font-medium">
           What this place offers
         </h2>
         <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
@@ -249,7 +249,7 @@ export function ListingDetailsTop() {
         <button
           type="button"
           onClick={() => setAmenitiesOpen(true)}
-          className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-semibold transition-colors hover:bg-secondary"
+          className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-medium transition-colors hover:bg-secondary"
         >
           Show all 50 amenities
         </button>
@@ -268,14 +268,14 @@ export function ListingDetailsTop() {
       >
         <div className="flex items-center gap-2">
           <LaurelIcon className="h-16 w-9" />
-          <span className="text-5xl font-semibold">{listing.rating}</span>
+          <span className="text-5xl font-medium">{listing.rating}</span>
           <LaurelIcon className="h-16 w-9" flip />
         </div>
-        <p className="mt-4 text-xl font-semibold">Guest favourite</p>
+        <p className="mt-4 text-xl font-medium">Guest favourite</p>
         <p className="mt-2 max-w-md text-[0.9375rem] text-muted-foreground">
           This home is a guest favourite based on ratings, reviews and reliability
         </p>
-        <button type="button" className="mt-2 text-sm font-semibold underline underline-offset-2">
+        <button type="button" className="mt-2 text-sm font-medium underline underline-offset-2">
           How reviews work
         </button>
 
@@ -301,7 +301,7 @@ export function ListingDetailsTop() {
             return (
               <div key={r.label}>
                 <dt className="text-sm text-muted-foreground">{r.label}</dt>
-                <dd className="mt-2 text-lg font-semibold">{r.value.toFixed(1)}</dd>
+                <dd className="mt-2 text-lg font-medium">{r.value.toFixed(1)}</dd>
                 <Icon className="mt-2 size-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
             );
@@ -327,7 +327,7 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-28">
-        <h2 id="reviews-heading" className="flex items-center gap-2 text-[1.375rem] font-semibold">
+        <h2 id="reviews-heading" className="flex items-center gap-2 text-[1.375rem] font-medium">
           <StarIcon className="size-4" />
           {listing.rating} · {listing.reviewCount} reviews
         </h2>
@@ -357,7 +357,7 @@ export function ListingDetailsTop() {
               <li key={review.id}>
                 <div className="flex items-center gap-3">
                   <span
-                    className={`grid size-10 place-items-center rounded-full font-semibold text-avatar-foreground ${avatarColor(
+                    className={`grid size-10 place-items-center rounded-full font-medium text-avatar-foreground ${avatarColor(
                       review.name,
                     )}`}
                     aria-hidden="true"
@@ -389,7 +389,7 @@ export function ListingDetailsTop() {
                     onClick={() =>
                       setExpandedReviews((prev) => ({ ...prev, [review.id]: !expanded }))
                     }
-                    className="mt-1 text-sm font-semibold underline underline-offset-2"
+                    className="mt-1 text-sm font-medium underline underline-offset-2"
                   >
                     {expanded ? "Show less" : "Show more"}
                   </button>
@@ -401,7 +401,7 @@ export function ListingDetailsTop() {
 
         <button
           type="button"
-          className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-semibold transition-colors hover:bg-secondary"
+          className="mt-8 rounded-lg border border-foreground px-5 py-3 text-base font-medium transition-colors hover:bg-secondary"
         >
           Show all {listing.reviewCount} reviews
         </button>
@@ -410,7 +410,7 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section id="location" aria-labelledby="location-heading" className="scroll-mt-28">
-        <h2 id="location-heading" className="text-[1.375rem] font-semibold">
+        <h2 id="location-heading" className="text-[1.375rem] font-medium">
           Where you'll be
         </h2>
         <p className="mt-2 flex items-center gap-2 text-[1.0625rem]">
@@ -430,11 +430,11 @@ export function ListingDetailsTop() {
         <Divider />
 
         <div>
-          <h3 className="text-lg font-semibold">Neighbourhood highlights</h3>
+          <h3 className="text-lg font-medium">Neighbourhood highlights</h3>
           <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             {listing.location.neighbourhoodHighlights}
           </p>
-          <button type="button" className="mt-2 text-sm font-semibold underline underline-offset-2">
+          <button type="button" className="mt-2 text-sm font-medium underline underline-offset-2">
             Show more
           </button>
         </div>
@@ -457,18 +457,18 @@ export function ListingDetailsBottom() {
         className="grid grid-cols-[minmax(0,260px)_1fr] gap-8"
       >
         <div>
-          <h2 id="meet-host-heading" className="text-[1.375rem] font-semibold">
+          <h2 id="meet-host-heading" className="text-[1.375rem] font-medium">
             Meet your host
           </h2>
           <div className="mt-4 rounded-2xl border border-border p-6">
             <span
-              className={`grid size-16 place-items-center rounded-full text-xl font-semibold text-avatar-foreground ${avatarColor(
+              className={`grid size-16 place-items-center rounded-full text-xl font-medium text-avatar-foreground ${avatarColor(
                 listing.host.name,
               )}`}
             >
               {listing.host.initial}
             </span>
-            <p className="mt-4 text-lg font-semibold">{listing.hostDetail.companyName}</p>
+            <p className="mt-4 text-lg font-medium">{listing.hostDetail.companyName}</p>
             <p className="text-sm text-muted-foreground">Host</p>
             <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
               <div className="flex justify-between">
@@ -500,7 +500,7 @@ export function ListingDetailsBottom() {
             {listing.hostDetail.coHosts.map((name) => (
               <li key={name} className="flex items-center gap-3">
                 <span
-                  className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold text-avatar-foreground ${avatarColor(
+                  className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-avatar-foreground ${avatarColor(
                     name,
                   )}`}
                   aria-hidden="true"
@@ -518,7 +518,7 @@ export function ListingDetailsBottom() {
 
           <button
             type="button"
-            className="mt-6 flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-base font-semibold text-background transition-opacity hover:opacity-90"
+            className="mt-6 flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-base font-medium text-background transition-opacity hover:opacity-90"
           >
             <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden="true" />
             Message host
@@ -535,7 +535,7 @@ export function ListingDetailsBottom() {
       <Divider />
 
       <section aria-labelledby="know-heading">
-        <h2 id="know-heading" className="text-[1.375rem] font-semibold">
+        <h2 id="know-heading" className="text-[1.375rem] font-medium">
           Things to know
         </h2>
         <div className="mt-6 grid grid-cols-3 gap-8 text-[0.9375rem]">
@@ -553,7 +553,7 @@ export function ListingDetailsBottom() {
             </ul>
             <button
               type="button"
-              className="mt-3 text-sm font-semibold underline underline-offset-2"
+              className="mt-3 text-sm font-medium underline underline-offset-2"
             >
               Learn more
             </button>
@@ -570,7 +570,7 @@ export function ListingDetailsBottom() {
             </ul>
             <button
               type="button"
-              className="mt-3 text-sm font-semibold underline underline-offset-2"
+              className="mt-3 text-sm font-medium underline underline-offset-2"
             >
               Learn more
             </button>
@@ -587,7 +587,7 @@ export function ListingDetailsBottom() {
             </ul>
             <button
               type="button"
-              className="mt-3 text-sm font-semibold underline underline-offset-2"
+              className="mt-3 text-sm font-medium underline underline-offset-2"
             >
               Learn more
             </button>
@@ -599,7 +599,7 @@ export function ListingDetailsBottom() {
 
       <section aria-labelledby="nearby-heading">
         <div className="flex items-center justify-between">
-          <h2 id="nearby-heading" className="text-[1.375rem] font-semibold">
+          <h2 id="nearby-heading" className="text-[1.375rem] font-medium">
             More stays nearby
           </h2>
           <div className="flex items-center gap-3">
