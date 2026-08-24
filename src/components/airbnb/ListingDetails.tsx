@@ -96,10 +96,10 @@ const tagChipImages = {
 const DESCRIPTION_PREVIEW_LENGTH = 180;
 const REVIEW_PREVIEW_LENGTH = 260;
 const NEARBY_PAGE_SIZE = 5;
-const NEARBY_STEP = 2;
+const NEARBY_STEP = 3;
 
 function Divider() {
-  return <hr className="my-8 border-t border-border" />;
+  return <hr className="border-t border-border" />;
 }
 
 export function ListingDetailsTop() {
@@ -108,7 +108,7 @@ export function ListingDetailsTop() {
 
   return (
     <div>
-      <section aria-labelledby="overview-heading">
+      <section aria-labelledby="overview-heading" className="pb-8">
         <h2 id="overview-heading" className="text-[1.375rem] font-medium tracking-[-0.01em]">
           {listing.subtitle}
         </h2>
@@ -117,7 +117,7 @@ export function ListingDetailsTop() {
 
       <section
         aria-label="Guest favourite"
-        className="mt-6 flex items-center gap-6 rounded-2xl border border-border px-6 py-5"
+        className="mb-8 flex items-center gap-6 rounded-2xl border border-border px-6 py-5"
       >
         <div className="flex items-center gap-1">
           <img src={laurelLeft} alt="" className="h-10 w-6" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section aria-label="Host" className="flex items-center gap-4">
+      <section aria-label="Host" className="flex items-center gap-4 py-8">
         <img
           src={listing.hostDetail.avatar}
           alt={listing.host.name}
@@ -169,7 +169,7 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section aria-label="Property highlights" className="space-y-6">
+      <section aria-label="Property highlights" className="space-y-6 py-8">
         {listing.highlights.map((h) => {
           const Icon = highlightIcons[h.icon];
           return (
@@ -186,7 +186,7 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section aria-labelledby="about-heading">
+      <section aria-labelledby="about-heading" className="py-8">
         <p className="text-sm italic text-muted-foreground">
           {listing.translatedNote}{" "}
           <span className="underline underline-offset-2">Show original</span>
@@ -212,7 +212,7 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section aria-labelledby="sleep-heading">
+      <section aria-labelledby="sleep-heading" className="py-8">
         <h2 id="sleep-heading" className="text-[1.375rem] font-medium">
           Where you'll sleep
         </h2>
@@ -238,7 +238,7 @@ export function ListingDetailsTop() {
 
       <Divider />
 
-      <section id="amenities" aria-labelledby="amenities-heading" className="scroll-mt-28">
+      <section id="amenities" aria-labelledby="amenities-heading" className="scroll-mt-28 py-8">
         <h2 id="amenities-heading" className="text-[1.375rem] font-medium">
           What this place offers
         </h2>
@@ -292,7 +292,7 @@ export function ListingDetailsBottom() {
 
       <section
         aria-label="Guest favourite detail"
-        className="flex flex-col items-center text-center"
+        className="flex flex-col items-center py-12 text-center"
       >
         <div className="flex items-center gap-2">
           <img
@@ -363,7 +363,7 @@ export function ListingDetailsBottom() {
 
       <Divider />
 
-      <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-28">
+      <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-28 py-12">
         <h2 id="reviews-heading" className="flex items-center gap-2 text-[1.375rem] font-medium">
           <StarIcon className="size-4" />
           {listing.rating} · {listing.reviewCount} reviews
@@ -457,7 +457,7 @@ export function ListingDetailsBottom() {
 
       <Divider />
 
-      <section id="location" aria-labelledby="location-heading" className="scroll-mt-28">
+      <section id="location" aria-labelledby="location-heading" className="scroll-mt-28 py-12">
         <h2 id="location-heading" className="text-[1.375rem] font-medium">
           Where you'll be
         </h2>
@@ -475,7 +475,7 @@ export function ListingDetailsBottom() {
         </div>
         <p className="mt-4 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
 
-        <Divider />
+        <hr className="my-8 border-t border-border" />
 
         <div>
           <h3 className="text-lg font-medium">Neighbourhood highlights</h3>
@@ -498,7 +498,7 @@ export function ListingDetailsBottom() {
 
       <section
         aria-labelledby="meet-host-heading"
-        className="grid grid-cols-[minmax(0,260px)_1fr] gap-8"
+        className="grid grid-cols-[minmax(0,260px)_1fr] gap-8 py-12"
       >
         <div>
           <h2 id="meet-host-heading" className="text-[1.375rem] font-medium">
@@ -589,7 +589,7 @@ export function ListingDetailsBottom() {
 
       <Divider />
 
-      <section aria-labelledby="know-heading">
+      <section aria-labelledby="know-heading" className="py-12">
         <h2 id="know-heading" className="text-[1.375rem] font-medium">
           Things to know
         </h2>
@@ -643,7 +643,7 @@ export function ListingDetailsBottom() {
 
       <Divider />
 
-      <section aria-labelledby="nearby-heading">
+      <section aria-labelledby="nearby-heading" className="pt-12">
         <div className="flex items-center justify-between">
           <h2 id="nearby-heading" className="text-[1.375rem] font-medium">
             More stays nearby

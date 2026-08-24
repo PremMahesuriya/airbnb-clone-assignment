@@ -397,7 +397,7 @@ export const listing = {
   location: {
     name: "Candolim, Goa, India",
     neighbourhoodHighlights:
-      "Located in the heart of Candolim, Amor de Goa offers a peaceful stay with easy access to beaches, cafes, and popular attractions. Candolim Beach is a five-minute walk away, with Calangute and Baga just a short scooter ride further north. The lane is lined with cafés, boutique stores, and casual seafood spots, and the area stays walkable while feeling calmer than the busier stretches of North Goa nightlife.",
+      "Located in the heart of Candolim, Amor de Goa offers a peaceful stay with easy access to beaches, cafes, and popular attractions.",
     exactLocationNote: "Exact location will be provided after booking.",
   },
   sleepingArrangements: [

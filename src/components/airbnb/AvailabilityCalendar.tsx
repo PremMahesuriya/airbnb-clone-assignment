@@ -181,7 +181,7 @@ export function AvailabilityCalendar() {
   const nextMonthDate = new Date(viewYear, viewMonth + 1, 1);
 
   return (
-    <section aria-labelledby="dates-heading">
+    <section aria-labelledby="dates-heading" className="py-8">
       <h2 id="dates-heading" className="text-[1.375rem] font-medium">
         {nights} night{nights > 1 ? "s" : ""} in {listing.stayDates.location}
       </h2>
