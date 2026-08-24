@@ -194,7 +194,7 @@ export function ListingDetailsTop() {
         <h2 id="about-heading" className="mt-4 text-[1.375rem] font-medium">
           About this place
         </h2>
-        <p className="mt-4 whitespace-pre-line text-[1.0625rem] leading-relaxed">
+        <p className="mt-4 whitespace-pre-line text-base leading-relaxed">
           {descriptionExpanded || listing.description.length <= DESCRIPTION_PREVIEW_LENGTH
             ? listing.description
             : `${listing.description.slice(0, DESCRIPTION_PREVIEW_LENGTH)}…`}
@@ -248,7 +248,7 @@ export function ListingDetailsTop() {
             return (
               <li
                 key={a.label}
-                className={`flex items-center gap-4 text-[1.0625rem] ${
+                className={`flex items-center gap-4 text-base ${
                   a.unavailable ? "text-muted-foreground line-through" : ""
                 }`}
               >
@@ -413,8 +413,8 @@ export function ListingDetailsBottom() {
                     </span>
                   )}
                   <div>
-                    <p className="font-medium">{review.name}</p>
-                    <p className="text-sm text-muted-foreground">{review.joinedOn}</p>
+                    <p className="text-[0.9375rem] font-medium">{review.name}</p>
+                    <p className="text-[13px] text-muted-foreground">{review.joinedOn}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
@@ -461,7 +461,7 @@ export function ListingDetailsBottom() {
         <h2 id="location-heading" className="text-[1.375rem] font-medium">
           Where you'll be
         </h2>
-        <p className="mt-2 flex items-center gap-2 text-[1.0625rem]">
+        <p className="mt-2 flex items-center gap-2 text-base">
           <MapPin className="size-5" strokeWidth={1.5} aria-hidden="true" />
           {listing.location.name}
         </p>
@@ -512,7 +512,7 @@ export function ListingDetailsBottom() {
               height={64}
               className="size-16 rounded-full object-cover"
             />
-            <p className="mt-4 text-lg font-medium">{listing.hostDetail.companyName}</p>
+            <p className="mt-4 text-[26px] font-medium">{listing.hostDetail.companyName}</p>
             <p className="text-sm text-muted-foreground">Host</p>
             <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
               <div className="flex justify-between">
@@ -568,8 +568,8 @@ export function ListingDetailsBottom() {
           </ul>
 
           <p className="mt-8 font-medium">Host details</p>
-          <p className="mt-3 text-[0.9375rem]">Response rate: {listing.hostDetail.responseRate}</p>
-          <p className="text-[0.9375rem]">Responds {listing.hostDetail.responseTime}</p>
+          <p className="mt-3 text-sm">Response rate: {listing.hostDetail.responseRate}</p>
+          <p className="text-sm">Responds {listing.hostDetail.responseTime}</p>
 
           <button
             type="button"
@@ -599,7 +599,7 @@ export function ListingDetailsBottom() {
               <CalendarX className="size-5" strokeWidth={1.5} aria-hidden="true" />
               Cancellation policy
             </p>
-            <ul className="mt-3 space-y-2 text-muted-foreground">
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>
                 Free cancellation before 17 October. Cancel before check-in on 18 October for a
                 partial refund.
@@ -615,7 +615,7 @@ export function ListingDetailsBottom() {
               <Key className="size-5" strokeWidth={1.5} aria-hidden="true" />
               House rules
             </p>
-            <ul className="mt-3 space-y-2 text-muted-foreground">
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>Check-in after 2:00 pm</li>
               <li>Checkout before 11:00 am</li>
               <li>3 guests maximum</li>
@@ -629,7 +629,7 @@ export function ListingDetailsBottom() {
               <Shield className="size-5" strokeWidth={1.5} aria-hidden="true" />
               Safety &amp; property
             </p>
-            <ul className="mt-3 space-y-2 text-muted-foreground">
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>Carbon monoxide alarm not reported</li>
               <li>Smoke alarm not reported</li>
               <li>Exterior security cameras on property</li>
@@ -683,7 +683,7 @@ export function ListingDetailsBottom() {
                 loading="lazy"
                 className="aspect-4/3 w-full rounded-xl object-cover"
               />
-              <p className="mt-3 text-[0.9375rem] font-medium leading-snug">{stay.title}</p>
+              <p className="mt-3 text-sm font-medium leading-snug">{stay.title}</p>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
                 {stay.price}
                 <span aria-hidden="true">·</span>

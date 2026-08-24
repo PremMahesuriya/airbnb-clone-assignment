@@ -48,7 +48,7 @@ export function BookingCard() {
           <span className="text-[1.375rem] font-medium underline underline-offset-4">
             {formatINR(total)}
           </span>
-          <span className="text-[1.0625rem] text-muted-foreground">for {nights} nights</span>
+          <span className="text-[13px] text-muted-foreground">for {nights} nights</span>
         </div>
 
         <div className="mt-4 rounded-xl border border-border-strong">

@@ -10,9 +10,11 @@ export function MobileReserveBar() {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background px-4 py-3 min-[1129px]:hidden">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[1.0625rem] font-medium underline underline-offset-2">
+          <p className="text-base font-medium underline underline-offset-2">
             {formatINR(total)}{" "}
-            <span className="font-normal text-muted-foreground">for {nights} nights</span>
+            <span className="text-[13px] font-normal text-muted-foreground">
+              for {nights} nights
+            </span>
           </p>
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
             <StarIcon className="size-2.5" />
