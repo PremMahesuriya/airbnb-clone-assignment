@@ -1,24 +1,20 @@
-import { AirbnbLogo, GlobeIcon, MenuIcon, SearchIcon } from "./icons";
+import { GlobeIcon, MenuIcon, SearchIcon } from "./icons";
 import searchbarHouse from "@/assets/ref/searchbar-house.png";
+import airbnbLogo from "@/assets/ref/airbnb-logo.svg";
 
 export function Header() {
   return (
-    <header className="relative z-30 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-[1760px] items-center justify-between gap-4 px-4 min-[1129px]:h-[88px] min-[1129px]:px-10">
-        <a
-          href="/"
-          aria-label="Airbnb homepage"
-          className="flex shrink-0 items-center gap-1.5 text-rausch"
-        >
-          <AirbnbLogo className="h-7 w-7 min-[1129px]:h-8 min-[1129px]:w-8" />
-          <span className="hidden text-[1.55rem] font-bold tracking-tight lg:inline">airbnb</span>
+    <header className="relative z-30 border-b border-border bg-background px-4 max-[1128px]:px-10 min-[1129px]:px-20">
+      <div className="mx-auto flex h-16 w-full max-w-[1760px] items-center justify-between gap-4 min-[1129px]:h-[88px]">
+        <a href="/" aria-label="Airbnb homepage" className="inline-flex shrink-0 items-center">
+          <img src={airbnbLogo} alt="" className="h-6 w-auto min-[1129px]:h-8" />
         </a>
 
         <search className="hidden flex-1 justify-center min-[1129px]:flex">
           <form
             role="search"
             onSubmit={(e) => e.preventDefault()}
-            className="group flex h-16 items-center rounded-full border border-border bg-background pl-2 pr-2 shadow-pill transition-shadow duration-200 hover:shadow-pill-hover"
+            className="group flex h-12 items-center rounded-full border border-border bg-background pl-2 pr-2 shadow-pill transition-shadow duration-200 hover:shadow-pill-hover"
           >
             <span className="grid size-11 place-items-center text-rausch" aria-hidden="true">
               <img src={searchbarHouse} alt="" className="size-6" />
@@ -72,7 +68,7 @@ export function Header() {
           <button
             type="button"
             aria-label="Choose a language and currency"
-            className="icon-button size-11 bg-secondary hover:bg-accent"
+            className="icon-button size-10 bg-secondary hover:bg-accent"
           >
             <GlobeIcon className="size-4" />
           </button>
@@ -80,7 +76,7 @@ export function Header() {
             type="button"
             aria-label="Main navigation menu"
             aria-haspopup="menu"
-            className="icon-button size-11 bg-secondary hover:bg-accent"
+            className="icon-button size-10 bg-secondary hover:bg-accent"
           >
             <MenuIcon className="size-4" />
           </button>
