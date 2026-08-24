@@ -398,18 +398,9 @@ export function ListingDetailsTop() {
       <Divider />
 
       <AvailabilityCalendar />
-    </div>
-  );
-}
 
-export function ListingDetailsBottom() {
-  const [nearbyIndex, setNearbyIndex] = useState(0);
-  const nearbyPage = nearbyIndex === 0 ? 1 : 2;
-  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
-  const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
+      <Divider />
 
-  return (
-    <div>
       <section id="location" aria-labelledby="location-heading" className="scroll-mt-28">
         <h2 id="location-heading" className="text-[1.375rem] font-semibold">
           Where you'll be
@@ -440,9 +431,18 @@ export function ListingDetailsBottom() {
           </button>
         </div>
       </section>
+    </div>
+  );
+}
 
-      <Divider />
+export function ListingDetailsBottom() {
+  const [nearbyIndex, setNearbyIndex] = useState(0);
+  const nearbyPage = nearbyIndex === 0 ? 1 : 2;
+  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
+  const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
 
+  return (
+    <div>
       <section
         aria-labelledby="meet-host-heading"
         className="grid grid-cols-[minmax(0,260px)_1fr] gap-8"
