@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Header } from "@/components/airbnb/Header";
 import { StickySubNav } from "@/components/airbnb/StickySubNav";
 import { PhotoGrid } from "@/components/airbnb/PhotoGrid";
@@ -33,7 +34,13 @@ function ListingPage() {
   const [tourOpen, setTourOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
-  const toggleSave = () => setSaved((s) => !s);
+  const toggleSave = () => {
+    setSaved((s) => {
+      const next = !s;
+      toast.success(next ? "Added to wishlist" : "Removed from wishlist");
+      return next;
+    });
+  };
 
   return (
     <BookingProvider>
