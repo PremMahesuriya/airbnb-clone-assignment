@@ -12,7 +12,9 @@ import {
   Home,
   Sparkles,
   CalendarCheck,
-  MapPin,
+  Search,
+  Plus,
+  Minus,
   Key,
   Bed,
   Sofa,
@@ -473,28 +475,50 @@ export function ListingDetailsBottom() {
       <Divider />
 
       <section id="location" aria-labelledby="location-heading" className="scroll-mt-28 py-12">
-        <h2 id="location-heading" className="text-[1.375rem] font-medium">
+        <h2 id="location-heading" className="mb-6 text-[1.375rem] font-medium">
           Where you'll be
         </h2>
-        <p className="mt-2 flex items-center gap-2 text-base">
-          <MapPin className="size-5" strokeWidth={1.5} aria-hidden="true" />
-          {listing.location.name}
-        </p>
-        <div className="mt-4 h-[380px] overflow-hidden rounded-2xl border border-border bg-secondary">
-          <iframe
-            title={`Map showing the approximate location in ${listing.location.name}`}
-            src="https://www.openstreetmap.org/export/embed.html?bbox=73.7428%2C15.5035%2C73.7828%2C15.5335&layer=mapnik&marker=15.5185%2C73.7628"
-            loading="lazy"
-            className="h-full w-full border-0"
-          />
+        <p className="mb-6 text-base">{listing.location.name}</p>
+        <div
+          aria-label="Approximate location map"
+          className="relative h-[480px] overflow-hidden rounded-xl [background:radial-gradient(circle_at_30%_40%,#cfe3c8_0_6%,transparent_6%),radial-gradient(circle_at_70%_60%,#cfe3c8_0_8%,transparent_8%),linear-gradient(115deg,#acd3e6_0_34%,#e9f0e4_34%_100%)] max-[743px]:h-[360px]"
+        >
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(180,180,170,.5)_1px,transparent_1px),linear-gradient(0deg,rgba(180,180,170,.35)_1px,transparent_1px)] bg-[length:90px_90px] opacity-50" />
+          <button
+            type="button"
+            aria-label="Search nearby"
+            className="absolute left-3 top-3 flex size-10 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.2)]"
+          >
+            <Search className="size-5" strokeWidth={2} />
+          </button>
+          <div className="absolute right-3 top-3 flex flex-col gap-2">
+            <button
+              type="button"
+              aria-label="Zoom in"
+              className="flex size-10 items-center justify-center rounded-lg bg-white shadow-[0_2px_6px_rgba(0,0,0,0.2)]"
+            >
+              <Plus className="size-5" strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              aria-label="Zoom out"
+              className="flex size-10 items-center justify-center rounded-lg bg-white shadow-[0_2px_6px_rgba(0,0,0,0.2)]"
+            >
+              <Minus className="size-5" strokeWidth={2} />
+            </button>
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-background shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+          >
+            <Home className="size-6" strokeWidth={2} />
+          </div>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
+        <p className="mt-4.5 text-sm text-muted-foreground">{listing.location.exactLocationNote}</p>
 
-        <hr className="my-8 border-t border-border" />
-
-        <div>
-          <h3 className="text-lg font-medium">Neighbourhood highlights</h3>
-          <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
+        <div className="mt-10">
+          <h3 className="mb-3 text-lg font-medium">Neighbourhood highlights</h3>
+          <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">
             {neighbourhoodExpanded
               ? listing.location.neighbourhoodHighlights
               : `${listing.location.neighbourhoodHighlights.slice(0, NEIGHBOURHOOD_PREVIEW_LENGTH)}…`}
@@ -502,9 +526,10 @@ export function ListingDetailsBottom() {
           <button
             type="button"
             onClick={() => setNeighbourhoodExpanded((v) => !v)}
-            className="mt-2 text-sm font-medium underline underline-offset-2"
+            className="mt-3.5 inline-flex items-center gap-1.5 text-base font-medium underline underline-offset-2"
           >
             {neighbourhoodExpanded ? "Show less" : "Show more"}
+            <ChevronRight className="size-3.5" />
           </button>
         </div>
       </section>
