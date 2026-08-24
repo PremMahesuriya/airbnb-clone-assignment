@@ -1,18 +1,16 @@
 import { useState } from "react";
 import { GridIcon, HeartIcon, ShareIcon } from "./icons";
 import { ShareModal } from "./ShareModal";
-import { allPhotos, heroPhotos, listing } from "@/data/listing";
+import { heroPhotos, listing } from "@/data/listing";
 
 type Props = {
   onOpenTour: () => void;
-  onOpenPhoto: (index: number) => void;
   saved: boolean;
   onToggleSave: () => void;
 };
 
-export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Props) {
+export function PhotoGrid({ onOpenTour, saved, onToggleSave }: Props) {
   const [shareOpen, setShareOpen] = useState(false);
-  const indexOf = (id: string) => allPhotos.findIndex((p) => p.id === id);
 
   const handleShare = () => {
     if (typeof navigator !== "undefined" && navigator.share) {
@@ -61,7 +59,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
           <button
             key={p.id}
             type="button"
-            onClick={() => onOpenPhoto(indexOf(p.id))}
+            onClick={onOpenTour}
             aria-label={`View photo: ${p.alt}`}
             className={`group relative overflow-hidden bg-secondary ${
               i === 0 ? "col-span-2 row-span-2" : ""
@@ -100,7 +98,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
             <button
               key={p.id}
               type="button"
-              onClick={() => onOpenPhoto(indexOf(p.id))}
+              onClick={onOpenTour}
               aria-label={`View photo: ${p.alt}`}
               className="aspect-4/3 w-full shrink-0 snap-center overflow-hidden rounded-xl bg-secondary"
             >

@@ -11,14 +11,19 @@ type Props = {
 
 export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const total = allPhotos.length;
   const photo = allPhotos[index]!;
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
 
   const go = useCallback(
     (delta: number) => {
+      const next = index + delta;
+      if (next < 0 || next >= total) return;
       setDirection(delta > 0 ? "next" : "prev");
-      onChangeIndex((index + delta + total) % total);
+      onChangeIndex(next);
     },
     [index, onChangeIndex, total],
   );
@@ -29,9 +34,27 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      else if (e.key === "ArrowRight") go(1);
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "Tab" && panelRef.current) {
+        const items = panelRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (!items.length) return;
+        const first = items[0]!;
+        const last = items[items.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
@@ -44,6 +67,7 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
 
   return (
     <div
+      ref={panelRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${total}: ${photo.alt}`}
@@ -79,8 +103,9 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Previous photo"
-          className="icon-button absolute left-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95"
+          disabled={isFirst}
+          aria-label="Previous"
+          className="icon-button absolute left-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -102,8 +127,9 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
         <button
           type="button"
           onClick={() => go(1)}
-          aria-label="Next photo"
-          className="icon-button absolute right-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95"
+          disabled={isLast}
+          aria-label="Next"
+          className="icon-button absolute right-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100"
         >
           <ChevronRight className="size-4" />
         </button>

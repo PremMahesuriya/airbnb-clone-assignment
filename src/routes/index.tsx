@@ -41,12 +41,7 @@ function ListingPage() {
       <StickySubNav />
 
       <main className="container-ab pb-8 min-[1129px]:pb-24">
-        <PhotoGrid
-          onOpenTour={() => setTourOpen(true)}
-          onOpenPhoto={(i) => setPhotoIndex(i)}
-          saved={saved}
-          onToggleSave={toggleSave}
-        />
+        <PhotoGrid onOpenTour={() => setTourOpen(true)} saved={saved} onToggleSave={toggleSave} />
 
         <div className="mt-12 grid grid-cols-1 gap-x-24 min-[1129px]:grid-cols-[minmax(0,1fr)_372px]">
           <ListingDetailsTop />
@@ -63,7 +58,10 @@ function ListingPage() {
       {tourOpen && (
         <PhotoTour
           onClose={() => setTourOpen(false)}
-          onOpenPhoto={(i) => setPhotoIndex(i)}
+          onOpenPhoto={(i) => {
+            setTourOpen(false);
+            setPhotoIndex(i);
+          }}
           saved={saved}
           onToggleSave={toggleSave}
         />
