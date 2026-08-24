@@ -13,18 +13,7 @@ function toISODate(d: Date) {
 }
 
 export function BookingCard() {
-  const {
-    checkIn,
-    checkOut,
-    guests,
-    nights,
-    subtotal,
-    cleaningFee,
-    serviceFee,
-    total,
-    setDates,
-    setGuests,
-  } = useBooking();
+  const { checkIn, checkOut, guests, nights, total, setDates, setGuests } = useBooking();
 
   const handleCheckIn = (value: string) => {
     if (!value) return;
@@ -39,10 +28,10 @@ export function BookingCard() {
   };
 
   return (
-    <div className="sticky top-[112px] space-y-4">
-      <div className="flex items-center gap-4 rounded-2xl border border-border p-5">
+    <div className="sticky top-[112px]">
+      <div className="mb-6 flex items-center gap-3 rounded-xl border border-border bg-card p-4">
         <img src={discountIcon} alt="" className="size-6 shrink-0" aria-hidden="true" />
-        <p className="flex-1 text-[0.9375rem]">
+        <p className="flex-1 text-[0.875rem]">
           Get 10% off your next stay.{" "}
           <span className="underline underline-offset-2">Terms apply.</span>
         </p>
@@ -54,7 +43,7 @@ export function BookingCard() {
         </button>
       </div>
 
-      <div className="rounded-2xl border border-border-strong bg-card p-6 shadow-card">
+      <div className="rounded-xl border border-border-strong bg-card px-6 pt-5.5 pb-6 shadow-card">
         <div className="flex items-baseline gap-1.5">
           <span className="text-[1.375rem] font-medium underline underline-offset-4">
             {formatINR(total)}
@@ -137,42 +126,15 @@ export function BookingCard() {
           Reserve
         </button>
         <p className="mt-3 text-center text-sm text-muted-foreground">You won't be charged yet</p>
-
-        <dl className="mt-6 space-y-3 text-[0.9375rem]">
-          <div className="flex justify-between">
-            <dt className="underline underline-offset-2">
-              {formatINR(listing.pricing.nightlyRate)} × {nights} night{nights > 1 ? "s" : ""}
-            </dt>
-            <dd>{formatINR(subtotal)}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="underline underline-offset-2">Cleaning fee</dt>
-            <dd>{formatINR(cleaningFee)}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="underline underline-offset-2">Airbnb service fee</dt>
-            <dd>{formatINR(serviceFee)}</dd>
-          </div>
-          <div className="flex justify-between border-t border-border pt-4 font-medium">
-            <dt>Total before taxes</dt>
-            <dd>{formatINR(total)}</dd>
-          </div>
-        </dl>
       </div>
 
-      <button
-        type="button"
-        className="flex items-center gap-2 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
+      <a
+        href="#"
+        className="mt-4 flex items-center justify-center gap-1.5 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
       >
         <Flag className="size-4" strokeWidth={1.5} aria-hidden="true" />
         Report this listing
-      </button>
-
-      <div className="flex items-center justify-center gap-2 text-sm">
-        <StarIcon className="size-3" />
-        <span className="font-medium">Rare find.</span>
-        <span className="text-muted-foreground">This place is usually booked.</span>
-      </div>
+      </a>
     </div>
   );
 }

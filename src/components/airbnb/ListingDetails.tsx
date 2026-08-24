@@ -104,9 +104,7 @@ function Divider() {
 
 export function ListingDetailsTop() {
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
-  const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
   const [amenitiesOpen, setAmenitiesOpen] = useState(false);
-  const [neighbourhoodExpanded, setNeighbourhoodExpanded] = useState(false);
 
   return (
     <div>
@@ -273,9 +271,23 @@ export function ListingDetailsTop() {
       <Divider />
 
       <AvailabilityCalendar />
+    </div>
+  );
+}
 
-      <Divider />
+const NEIGHBOURHOOD_PREVIEW_LENGTH = 140;
 
+export function ListingDetailsBottom() {
+  const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
+  const [neighbourhoodExpanded, setNeighbourhoodExpanded] = useState(false);
+  const [nearbyIndex, setNearbyIndex] = useState(0);
+  const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
+  const totalPages = Math.round(maxIndex / NEARBY_STEP) + 1;
+  const nearbyPage = Math.round(nearbyIndex / NEARBY_STEP) + 1;
+  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
+
+  return (
+    <div>
       <section
         aria-label="Guest favourite detail"
         className="flex flex-col items-center text-center"
@@ -467,21 +479,9 @@ export function ListingDetailsTop() {
           </button>
         </div>
       </section>
-    </div>
-  );
-}
 
-const NEIGHBOURHOOD_PREVIEW_LENGTH = 140;
+      <Divider />
 
-export function ListingDetailsBottom() {
-  const [nearbyIndex, setNearbyIndex] = useState(0);
-  const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
-  const totalPages = Math.round(maxIndex / NEARBY_STEP) + 1;
-  const nearbyPage = Math.round(nearbyIndex / NEARBY_STEP) + 1;
-  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
-
-  return (
-    <div>
       <section
         aria-labelledby="meet-host-heading"
         className="grid grid-cols-[minmax(0,260px)_1fr] gap-8"
