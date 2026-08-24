@@ -1,193 +1,261 @@
-<svg viewBox="0 0 1400 1180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production-scale vacation-rental marketplace architecture: clients hit a CDN and API gateway, which fan out to independently-scaled Listing, Search, Booking, and Payments services; Postgres is sharded by region with read replicas and a Redis cache; a Kafka event bus propagates booking and listing changes asynchronously to the Elasticsearch search cluster and notification workers; host-uploaded photos go straight from S3 through the CDN to clients, bypassing the app tier; everything runs as autoscaled containers across multiple regions behind a CI/CD pipeline." font-family="-apple-system, Segoe UI, sans-serif">
-  <rect x="0" y="0" width="1400" height="1180" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1250" font-family="Arial, Helvetica, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
-    </marker>
-    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#e0562f"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
     </marker>
   </defs>
 
-  <style>
-    .box { fill: none; stroke: #222222; stroke-width: 1.5; }
-    .boxfill { fill: #222222; fill-opacity: 0.05; stroke: #222222; stroke-width: 1.5; }
-    .accent { stroke: #e0562f; }
-    .accentfill { fill: #e0562f; fill-opacity: 0.08; stroke: #e0562f; stroke-width: 1.5; }
-    .lbl { font-size: 13px; fill: #222222; }
-    .lblb { font-size: 13px; font-weight: 600; fill: #222222; }
-    .sub { font-size: 10.5px; fill: #222222; opacity: 0.72; }
-    .edge { stroke: #222222; stroke-width: 1.3; fill: none; marker-end: url(#arrow); }
-    .edgeAccent { stroke: #e0562f; stroke-width: 1.6; fill: none; marker-end: url(#arrowAccent); }
-    .edgeDash { stroke: #222222; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrow); }
-    .elbl { font-size: 10.5px; fill: #222222; }
-    .elblAccent { font-size: 10.5px; fill: #e0562f; font-weight: 600; }
-    .section { font-size: 11px; fill: #222222; opacity: 0.55; letter-spacing: 0.06em; }
-  </style>
+  <rect width="1600" height="1250" fill="#f8fafc"/>
 
-  <!-- ===================== ROW 1: CLIENTS ===================== -->
-  <text x="40" y="28" class="section">CLIENT LAYER</text>
-  <rect x="40" y="36" width="150" height="52" rx="8" class="box"/>
-  <text x="115" y="58" text-anchor="middle" class="lblb">Web (Next.js)</text>
-  <text x="115" y="74" text-anchor="middle" class="sub">SSR + CSR, edge-rendered</text>
+  <text x="800" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">
+    Production Architecture — Vacation Rental Marketplace (Airbnb-scale)
+  </text>
+  <text x="800" y="66" text-anchor="middle" font-size="14" fill="#64748b">
+    Multi-region, horizontally scaled, event-driven services behind a global edge network
+  </text>
 
-  <rect x="220" y="36" width="150" height="52" rx="8" class="box"/>
-  <text x="295" y="58" text-anchor="middle" class="lblb">Mobile Apps</text>
-  <text x="295" y="74" text-anchor="middle" class="sub">iOS / Android</text>
+  <!-- ===================== CLIENTS ===================== -->
+  <g>
+    <rect x="60" y="96" width="200" height="56" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="160" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Web App</text>
+    <text x="160" y="138" text-anchor="middle" font-size="11" fill="#4338ca">Next.js (SSR/ISR)</text>
 
-  <!-- ===================== ROW 2: EDGE ===================== -->
-  <rect x="40" y="130" width="330" height="52" rx="8" class="boxfill"/>
-  <text x="205" y="152" text-anchor="middle" class="lblb">Global CDN / Edge</text>
-  <text x="205" y="168" text-anchor="middle" class="sub">TLS, static + image caching, 40+ PoPs</text>
+    <rect x="290" y="96" width="200" height="56" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="390" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Mobile Apps</text>
+    <text x="390" y="138" text-anchor="middle" font-size="11" fill="#4338ca">iOS / Android</text>
 
-  <line x1="115" y1="88" x2="150" y2="130" class="edge"/>
-  <line x1="295" y1="88" x2="260" y2="130" class="edge"/>
-
-  <!-- ===================== ROW 3: API GATEWAY ===================== -->
-  <rect x="40" y="224" width="330" height="52" rx="8" class="box"/>
-  <text x="205" y="246" text-anchor="middle" class="lblb">API Gateway / BFF</text>
-  <text x="205" y="262" text-anchor="middle" class="sub">authN/authZ, rate limit, routing</text>
-
-  <line x1="205" y1="182" x2="205" y2="224" class="edge"/>
-  <text x="212" y="207" class="elbl">HTML / JSON</text>
-
-  <!-- autoscale annotation -->
-  <text x="380" y="255" class="sub" fill="#222222">⇕ stateless, horizontally autoscaled (K8s HPA)</text>
-
-  <!-- ===================== ROW 4: SERVICES ===================== -->
-  <text x="40" y="322" class="section">APPLICATION SERVICES — each its own deployable, own scaling policy</text>
-
-  <rect x="40" y="332" width="190" height="58" rx="8" class="box"/>
-  <text x="135" y="356" text-anchor="middle" class="lblb">Listing / Search</text>
-  <text x="135" y="372" text-anchor="middle" class="sub">read-heavy, cache-first</text>
-
-  <rect x="255" y="332" width="190" height="58" rx="8" class="box"/>
-  <text x="350" y="356" text-anchor="middle" class="lblb">Booking</text>
-  <text x="350" y="372" text-anchor="middle" class="sub">availability, holds, writes</text>
-
-  <rect x="470" y="332" width="190" height="58" rx="8" class="box"/>
-  <text x="565" y="356" text-anchor="middle" class="lblb">Payments</text>
-  <text x="565" y="372" text-anchor="middle" class="sub">isolated, PCI-scoped</text>
-
-  <rect x="685" y="332" width="190" height="58" rx="8" class="box"/>
-  <text x="780" y="356" text-anchor="middle" class="lblb">Messaging / Notify</text>
-  <text x="780" y="372" text-anchor="middle" class="sub">email, SMS, push workers</text>
-
-  <line x1="135" y1="276" x2="135" y2="332" class="edge"/>
-  <line x1="350" y1="276" x2="350" y2="332" class="edge"/>
-  <line x1="565" y1="276" x2="565" y2="332" class="edge"/>
-  <line x1="780" y1="276" x2="780" y2="332" class="edge"/>
-
-  <!-- payments to external gateway -->
-  <rect x="960" y="332" width="180" height="58" rx="8" class="box" stroke-dasharray="3 3"/>
-  <text x="1050" y="356" text-anchor="middle" class="lblb">Payment Gateway</text>
-  <text x="1050" y="372" text-anchor="middle" class="sub">Stripe / Razorpay (external)</text>
-  <path d="M 565 332 C 565 305, 1050 305, 1050 332" class="edge"/>
-  <text x="1050" y="318" text-anchor="middle" class="elbl">charge</text>
-
-  <!-- ===================== ROW 5: EVENT BUS (the mechanism) ===================== -->
-  <rect x="255" y="470" width="620" height="46" rx="8" class="accentfill"/>
-  <text x="565" y="498" text-anchor="middle" class="lblb" fill="#e0562f">Event Bus (Kafka)</text>
-
-  <line x1="350" y1="390" x2="400" y2="470" class="edgeAccent"/>
-  <text x="365" y="435" class="elblAccent">booking.confirmed</text>
-
-  <line x1="780" y1="390" x2="730" y2="470" class="edge"/>
-  <text x="700" y="435" class="elbl">consumes</text>
-
-  <!-- ===================== ROW 6: DATA LAYER ===================== -->
-  <text x="40" y="600" class="section">DATA LAYER</text>
-
-  <rect x="40" y="612" width="190" height="66" rx="8" class="boxfill"/>
-  <text x="135" y="636" text-anchor="middle" class="lblb">Redis Cache</text>
-  <text x="135" y="652" text-anchor="middle" class="sub">cache-aside, hot listings</text>
-  <text x="135" y="666" text-anchor="middle" class="sub">clustered, TTL-based</text>
-
-  <rect x="255" y="612" width="230" height="66" rx="8" class="box"/>
-  <text x="370" y="636" text-anchor="middle" class="lblb">Postgres (primary)</text>
-  <text x="370" y="652" text-anchor="middle" class="sub">sharded by region</text>
-  <text x="370" y="666" text-anchor="middle" class="sub">+ read replicas per shard</text>
-
-  <rect x="510" y="612" width="180" height="66" rx="8" class="box"/>
-  <text x="600" y="636" text-anchor="middle" class="lblb">Payments DB</text>
-  <text x="600" y="652" text-anchor="middle" class="sub">isolated store</text>
-  <text x="600" y="666" text-anchor="middle" class="sub">encrypted at rest</text>
-
-  <rect x="960" y="612" width="180" height="66" rx="8" class="box"/>
-  <text x="1050" y="636" text-anchor="middle" class="lblb">Object Storage</text>
-  <text x="1050" y="652" text-anchor="middle" class="sub">S3, listing photos</text>
-  <text x="1050" y="666" text-anchor="middle" class="sub">versioned, lifecycle rules</text>
-
-  <line x1="135" y1="390" x2="135" y2="612" class="edge"/>
-  <text x="143" y="500" class="elbl">reads</text>
-
-  <line x1="230" y1="645" x2="255" y2="645" class="edge"/>
-  <text x="215" y="638" class="elbl" text-anchor="end">miss</text>
-
-  <line x1="350" y1="390" x2="370" y2="612" class="edge"/>
-  <text x="378" y="500" class="elbl">writes (sharded)</text>
-
-  <line x1="565" y1="390" x2="600" y2="612" class="edge"/>
-
-  <!-- ===================== SEARCH CLUSTER — key mechanism: CDC sync ===================== -->
-  <rect x="730" y="612" width="190" height="66" rx="8" class="accentfill"/>
-  <text x="825" y="636" text-anchor="middle" class="lblb" fill="#e0562f">Elasticsearch</text>
-  <text x="825" y="652" text-anchor="middle" class="sub">geo + facet search</text>
-  <text x="825" y="666" text-anchor="middle" class="sub">scaled independently of Postgres</text>
-
-  <line x1="135" y1="358" x2="825" y2="612" class="edge" stroke-dasharray="0"/>
-  <path d="M 230 355 C 500 400, 700 500, 825 612" class="edge" fill="none"/>
-  <text x="480" y="410" class="elbl">query</text>
-
-  <path d="M 485 645 C 600 620, 680 600, 730 630" class="edgeAccent"/>
-  <text x="565" y="600" class="elblAccent" text-anchor="middle">CDC stream → reindex (async, eventually consistent)</text>
-
-  <!-- kafka to elasticsearch -->
-  <line x1="700" y1="493" x2="825" y2="612" class="edgeAccent"/>
-  <text x="740" y="560" class="elblAccent">listing.updated</text>
-
-  <!-- ===================== MEDIA PATH: direct serve, bypass app tier ===================== -->
-  <path d="M 1050 612 C 1050 400, 1050 250, 370 160" class="edgeAccent" fill="none"/>
-  <text x="900" y="300" class="elblAccent" text-anchor="middle">served directly by CDN — bypasses API/app tier</text>
-  <path d="M 780 390 C 900 420, 1000 500, 1050 612" class="edge"/>
-  <text x="900" y="470" class="elbl" text-anchor="middle">host upload</text>
-
-  <!-- ===================== ROW 7: DEPLOYMENT ===================== -->
-  <text x="40" y="750" class="section">DEPLOYMENT &amp; SCALING</text>
-  <rect x="40" y="762" width="1100" height="120" rx="8" class="box"/>
-
-  <text x="65" y="792" class="lblb">Multi-region Kubernetes</text>
-  <text x="65" y="810" class="sub">every service above runs as a Deployment</text>
-  <text x="65" y="826" class="sub">with its own HPA (CPU / queue-depth based)</text>
-
-  <text x="345" y="792" class="lblb">CI/CD</text>
-  <text x="345" y="810" class="sub">GitHub Actions → build → canary</text>
-  <text x="345" y="826" class="sub">→ progressive rollout, auto-rollback</text>
-
-  <text x="600" y="792" class="lblb">Region failover</text>
-  <text x="600" y="810" class="sub">active-active regions, Postgres</text>
-  <text x="600" y="826" class="sub">logical replication cross-region</text>
-
-  <text x="875" y="792" class="lblb">Observability</text>
-  <text x="875" y="810" class="sub">Prometheus/Grafana metrics,</text>
-  <text x="875" y="826" class="sub">OpenTelemetry tracing, ELK logs</text>
-
-  <line x1="60" y1="844" x2="1120" y2="844" stroke="#222222" stroke-width="0.75" opacity="0.3"/>
-  <text x="65" y="864" class="sub">Bottleneck this design targets: search and booking-writes scale independently of each other —</text>
-  <text x="65" y="880" class="sub">a search traffic spike never contends with booking-write capacity, and vice versa.</text>
-
-  <!-- legend -->
-  <g transform="translate(40, 920)">
-    <line x1="0" y1="0" x2="30" y2="0" class="edge"/>
-    <text x="38" y="4" class="sub">synchronous request/response</text>
-    <line x1="260" y1="0" x2="290" y2="0" class="edgeAccent"/>
-    <text x="298" y="4" class="sub" fill="#e0562f">async event / eventually-consistent path</text>
+    <rect x="520" y="96" width="220" height="56" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="630" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Partner / Host APIs</text>
+    <text x="630" y="138" text-anchor="middle" font-size="11" fill="#4338ca">Channel manager integrations</text>
   </g>
 
-  <text x="40" y="960" class="lbl" font-weight="600">Scaling strategy summary</text>
-  <text x="40" y="982" class="sub">Frontend — CDN-first: pages and images served from edge; origin only hit on cache miss.</text>
-  <text x="40" y="1000" class="sub">Backend — stateless services behind the gateway, each autoscaled and deployed independently; payments isolated for compliance.</text>
-  <text x="40" y="1018" class="sub">Storage — Postgres sharded by region with read replicas absorbing read load; Redis cache-aside in front of the hottest reads.</text>
-  <text x="40" y="1036" class="sub">Search — Elasticsearch is a separate cluster fed asynchronously via CDC + Kafka, so search load and index rebuilds never block bookings.</text>
-  <text x="40" y="1054" class="sub">Deployment — multi-region active-active Kubernetes with canary releases; blast radius of a bad deploy limited to one region/service.</text>
+  <!-- ===================== EDGE ===================== -->
+  <rect x="60" y="184" width="1480" height="70" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="90" y="212" font-size="14" font-weight="700" fill="#14532d">Global Edge Network</text>
+  <text x="90" y="232" font-size="12" fill="#166534">CDN (static assets, images) · WAF / DDoS protection · TLS termination · Bot &amp; abuse detection · Edge caching for listing pages</text>
+
+  <!-- ===================== API GATEWAY / LB ===================== -->
+  <rect x="60" y="288" width="1480" height="64" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="90" y="315" font-size="14" font-weight="700" fill="#78350f">API Gateway + Load Balancer</text>
+  <text x="90" y="335" font-size="12" fill="#92400e">Auth/JWT verification · Rate limiting · Request routing · API versioning · Regional failover (multi-region active-active)</text>
+
+  <!-- ===================== MICROSERVICES ===================== -->
+  <text x="60" y="384" font-size="14" font-weight="700" fill="#0f172a">Application Services — containerized, auto-scaled (Kubernetes / ECS), one deployable unit per domain</text>
+
+  <g font-size="12">
+    <!-- Listings -->
+    <rect x="60" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="150" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Listings Service</text>
+    <text x="150" y="442" text-anchor="middle" fill="#475569">CRUD, pricing rules,</text>
+    <text x="150" y="458" text-anchor="middle" fill="#475569">availability calendar,</text>
+    <text x="150" y="474" text-anchor="middle" fill="#475569">photo metadata</text>
+
+    <!-- Search -->
+    <rect x="260" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="350" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Search &amp; Discovery</text>
+    <text x="350" y="442" text-anchor="middle" fill="#475569">Geo + facet queries,</text>
+    <text x="350" y="458" text-anchor="middle" fill="#475569">ranking, personalization,</text>
+    <text x="350" y="474" text-anchor="middle" fill="#475569">autocomplete</text>
+
+    <!-- Booking -->
+    <rect x="460" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="550" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Booking Service</text>
+    <text x="550" y="442" text-anchor="middle" fill="#475569">Reservation state machine,</text>
+    <text x="550" y="458" text-anchor="middle" fill="#475569">inventory locking,</text>
+    <text x="550" y="474" text-anchor="middle" fill="#475569">cancellation policy</text>
+
+    <!-- Payments -->
+    <rect x="660" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="750" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Payments Service</text>
+    <text x="750" y="442" text-anchor="middle" fill="#475569">Idempotent charges,</text>
+    <text x="750" y="458" text-anchor="middle" fill="#475569">payouts, ledger,</text>
+    <text x="750" y="474" text-anchor="middle" fill="#475569">PCI-scope isolation</text>
+
+    <!-- Users/Auth -->
+    <rect x="860" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="950" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Users &amp; Auth</text>
+    <text x="950" y="442" text-anchor="middle" fill="#475569">Identity, OAuth/SSO,</text>
+    <text x="950" y="458" text-anchor="middle" fill="#475569">trust &amp; safety,</text>
+    <text x="950" y="474" text-anchor="middle" fill="#475569">host verification</text>
+
+    <!-- Reviews -->
+    <rect x="1060" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="1150" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Reviews Service</text>
+    <text x="1150" y="442" text-anchor="middle" fill="#475569">Ratings, moderation,</text>
+    <text x="1150" y="458" text-anchor="middle" fill="#475569">aggregate scoring</text>
+
+    <!-- Messaging -->
+    <rect x="1260" y="400" width="180" height="90" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="1350" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Messaging Service</text>
+    <text x="1350" y="442" text-anchor="middle" fill="#475569">Guest ↔ host chat,</text>
+    <text x="1350" y="458" text-anchor="middle" fill="#475569">push / email / SMS</text>
+    <text x="1350" y="474" text-anchor="middle" fill="#475569">notifications</text>
+  </g>
+
+  <!-- ===================== EVENT BUS ===================== -->
+  <rect x="60" y="520" width="1380" height="52" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="90" y="551" font-size="13" font-weight="700" fill="#4c1d95">Event Bus (Kafka / SQS+SNS) — booking.created, listing.updated, payment.captured, review.published …</text>
+
+  <!-- Fan out box to right: analytics -->
+  <rect x="1460" y="510" width="80" height="72" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="1500" y="535" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">Stream</text>
+  <text x="1500" y="549" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95">Processing</text>
+  <text x="1500" y="566" text-anchor="middle" font-size="9" fill="#5b21b6">(Flink)</text>
+
+  <!-- ===================== ASYNC CONSUMERS ===================== -->
+  <g font-size="11">
+    <rect x="260" y="602" width="180" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="350" y="623" text-anchor="middle" font-weight="700" fill="#0f172a">Search Indexer</text>
+    <text x="350" y="639" text-anchor="middle" fill="#475569">CDC → OpenSearch</text>
+
+    <rect x="1260" y="602" width="180" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="1350" y="623" text-anchor="middle" font-weight="700" fill="#0f172a">Notification Worker</text>
+    <text x="1350" y="639" text-anchor="middle" fill="#475569">Email / SMS / Push fan-out</text>
+
+    <rect x="760" y="602" width="180" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="850" y="623" text-anchor="middle" font-weight="700" fill="#0f172a">Fraud / Risk Worker</text>
+    <text x="850" y="639" text-anchor="middle" fill="#475569">Async payment review</text>
+  </g>
+
+  <!-- ===================== DATA LAYER ===================== -->
+  <text x="60" y="700" font-size="14" font-weight="700" fill="#0f172a">Data Layer</text>
+
+  <g font-size="12">
+    <!-- Postgres primary -->
+    <rect x="60" y="716" width="220" height="96" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="170" y="740" text-anchor="middle" font-weight="700" fill="#7f1d1d">PostgreSQL — OLTP</text>
+    <text x="170" y="758" text-anchor="middle" fill="#991b1b">Sharded by region / listing_id</text>
+    <text x="170" y="774" text-anchor="middle" fill="#991b1b">Primary + read replicas</text>
+    <text x="170" y="790" text-anchor="middle" fill="#991b1b">per-service schema ownership</text>
+
+    <!-- Redis -->
+    <rect x="300" y="716" width="180" height="96" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="390" y="740" text-anchor="middle" font-weight="700" fill="#7f1d1d">Redis Cluster</text>
+    <text x="390" y="758" text-anchor="middle" fill="#991b1b">Session &amp; auth cache</text>
+    <text x="390" y="774" text-anchor="middle" fill="#991b1b">Hot listing / pricing cache</text>
+    <text x="390" y="790" text-anchor="middle" fill="#991b1b">Rate-limit counters</text>
+
+    <!-- OpenSearch -->
+    <rect x="500" y="716" width="200" height="96" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="600" y="740" text-anchor="middle" font-weight="700" fill="#7f1d1d">OpenSearch Cluster</text>
+    <text x="600" y="758" text-anchor="middle" fill="#991b1b">Geo-spatial + text index</text>
+    <text x="600" y="774" text-anchor="middle" fill="#991b1b">Ranking / personalization</text>
+    <text x="600" y="790" text-anchor="middle" fill="#991b1b">signals</text>
+
+    <!-- S3 -->
+    <rect x="720" y="716" width="200" height="96" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="820" y="740" text-anchor="middle" font-weight="700" fill="#7f1d1d">Object Storage (S3)</text>
+    <text x="820" y="758" text-anchor="middle" fill="#991b1b">Listing photos, ID docs</text>
+    <text x="820" y="774" text-anchor="middle" fill="#991b1b">Multi-region replication</text>
+    <text x="820" y="790" text-anchor="middle" fill="#991b1b">served via CDN</text>
+
+    <!-- Data warehouse -->
+    <rect x="940" y="716" width="220" height="96" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="1050" y="740" text-anchor="middle" font-weight="700" fill="#7f1d1d">Data Warehouse</text>
+    <text x="1050" y="758" text-anchor="middle" fill="#991b1b">Snowflake / BigQuery</text>
+    <text x="1050" y="774" text-anchor="middle" fill="#991b1b">Batch ETL + streaming ingest</text>
+    <text x="1050" y="790" text-anchor="middle" fill="#991b1b">BI, pricing &amp; fraud models</text>
+  </g>
+
+  <!-- ===================== EXTERNAL ===================== -->
+  <g font-size="12">
+    <rect x="1180" y="716" width="180" height="96" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1270" y="740" text-anchor="middle" font-weight="700" fill="#1e293b">Payment Gateway</text>
+    <text x="1270" y="758" text-anchor="middle" fill="#334155">Stripe / Razorpay</text>
+    <text x="1270" y="774" text-anchor="middle" fill="#334155">(external, PCI-DSS</text>
+    <text x="1270" y="790" text-anchor="middle" fill="#334155">compliant provider)</text>
+
+    <rect x="1380" y="716" width="160" height="96" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1460" y="740" text-anchor="middle" font-weight="700" fill="#1e293b">Comms Providers</text>
+    <text x="1460" y="758" text-anchor="middle" fill="#334155">Twilio / SendGrid /</text>
+    <text x="1460" y="774" text-anchor="middle" fill="#334155">Push (FCM/APNs)</text>
+  </g>
+
+  <!-- ===================== PLATFORM FOOTER ===================== -->
+  <rect x="60" y="856" width="700" height="130" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="88" y="884" font-size="14" font-weight="700" fill="#0c4a6e">Deployment &amp; Scaling Strategy</text>
+  <text x="88" y="906" font-size="12" fill="#075985">• Multi-region active-active (US, EU, APAC) — DB writes routed to region-local shard, async cross-region replication</text>
+  <text x="88" y="926" font-size="12" fill="#075985">• Stateless services behind HPA (CPU/RPS-based autoscaling) on Kubernetes; scale-to-zero for low-traffic batch jobs</text>
+  <text x="88" y="946" font-size="12" fill="#075985">• Frontend: Next.js on edge runtime, ISR for listing pages, CDN cache-control tuned per content volatility</text>
+  <text x="88" y="966" font-size="12" fill="#075985">• Search: index sharded by geography; separate read replicas isolate discovery load from booking writes</text>
+
+  <rect x="780" y="856" width="760" height="130" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="808" y="884" font-size="14" font-weight="700" fill="#831843">Reliability, CI/CD &amp; Observability</text>
+  <text x="808" y="906" font-size="12" fill="#9d174d">• CI/CD: trunk-based dev → automated tests → canary deploy → progressive rollout → auto-rollback on error-rate SLO breach</text>
+  <text x="808" y="926" font-size="12" fill="#9d174d">• Booking writes use distributed locking + idempotency keys to prevent double-booking under concurrent requests</text>
+  <text x="808" y="946" font-size="12" fill="#9d174d">• Observability: centralized structured logs, metrics (Prometheus/Grafana), distributed tracing (OpenTelemetry)</text>
+  <text x="808" y="966" font-size="12" fill="#9d174d">• Circuit breakers + graceful degradation: search/cache outage falls back to DB reads with reduced ranking quality</text>
+
+  <!-- ===================== ARROWS ===================== -->
+  <!-- clients -> edge -->
+  <line x1="160" y1="152" x2="160" y2="184" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="152" x2="390" y2="184" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="152" x2="630" y2="184" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- edge -> gateway -->
+  <line x1="800" y1="254" x2="800" y2="288" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- gateway -> services -->
+  <line x1="150" y1="352" x2="150" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="350" y1="352" x2="350" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="550" y1="352" x2="550" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="750" y1="352" x2="750" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="950" y1="352" x2="950" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1150" y1="352" x2="1150" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1350" y1="352" x2="1350" y2="400" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- services -> event bus -->
+  <line x1="150" y1="490" x2="150" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="550" y1="490" x2="550" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="750" y1="490" x2="750" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="950" y1="490" x2="950" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1150" y1="490" x2="1150" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1350" y1="490" x2="1350" y2="520" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- event bus -> stream processing -->
+  <line x1="1440" y1="546" x2="1460" y2="546" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- event bus -> consumers -->
+  <line x1="350" y1="572" x2="350" y2="602" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="850" y1="572" x2="850" y2="602" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1350" y1="572" x2="1350" y2="602" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- services + consumers -> data layer -->
+  <line x1="150" y1="490" x2="170" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+  <line x1="350" y1="654" x2="590" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+  <line x1="550" y1="490" x2="390" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Users & Auth -> S3 (ID docs) -->
+  <line x1="950" y1="490" x2="850" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Payments -> Payment Gateway (charge) -->
+  <line x1="790" y1="490" x2="1250" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Payments -> Postgres (ledger) -->
+  <line x1="710" y1="490" x2="260" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- notification worker -> comms provider -->
+  <line x1="1350" y1="654" x2="1460" y2="716" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- legend -->
+  <g font-size="11">
+    <rect x="60" y="1012" width="16" height="16" fill="#e0e7ff" stroke="#6366f1"/>
+    <text x="84" y="1024" fill="#334155">Client surfaces</text>
+    <rect x="220" y="1012" width="16" height="16" fill="#dcfce7" stroke="#22c55e"/>
+    <text x="244" y="1024" fill="#334155">Edge / CDN</text>
+    <rect x="360" y="1012" width="16" height="16" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="384" y="1024" fill="#334155">Gateway</text>
+    <rect x="480" y="1012" width="16" height="16" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="504" y="1024" fill="#334155">Stateless services</text>
+    <rect x="640" y="1012" width="16" height="16" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="664" y="1024" fill="#334155">Async / events</text>
+    <rect x="800" y="1012" width="16" height="16" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="824" y="1024" fill="#334155">Data stores</text>
+    <rect x="940" y="1012" width="16" height="16" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="964" y="1024" fill="#334155">3rd-party / external</text>
+  </g>
+
+  <text x="800" y="1230" text-anchor="middle" font-size="11" fill="#94a3b8">
+    Prepared for the Playpower Labs Airbnb-Clone take-home assignment — illustrative production-scale design, not the take-home app's own (frontend-only) deployment.
+  </text>
 </svg>
