@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Car,
   Waves,
@@ -281,10 +281,22 @@ export function ListingDetailsBottom() {
   const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
   const [neighbourhoodExpanded, setNeighbourhoodExpanded] = useState(false);
   const [nearbyIndex, setNearbyIndex] = useState(0);
+  const nearbyTrackRef = useRef<HTMLUListElement>(null);
   const maxIndex = listing.nearbyStays.length - NEARBY_PAGE_SIZE;
   const totalPages = Math.round(maxIndex / NEARBY_STEP) + 1;
   const nearbyPage = Math.round(nearbyIndex / NEARBY_STEP) + 1;
-  const visibleStays = listing.nearbyStays.slice(nearbyIndex, nearbyIndex + NEARBY_PAGE_SIZE);
+
+  const scrollNearby = (dir: 1 | -1) => {
+    const track = nearbyTrackRef.current;
+    const card = track?.children[0] as HTMLElement | undefined;
+    if (!track || !card) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap || "0");
+    track.scrollBy({
+      left: (card.getBoundingClientRect().width + gap) * NEARBY_STEP * dir,
+      behavior: "smooth",
+    });
+    setNearbyIndex((i) => Math.min(maxIndex, Math.max(0, i + NEARBY_STEP * dir)));
+  };
 
   return (
     <div>
@@ -649,14 +661,14 @@ export function ListingDetailsBottom() {
             More stays nearby
           </h2>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground" aria-live="polite">
               {nearbyPage} / {totalPages}
             </span>
             <button
               type="button"
               aria-label="Previous stays"
               disabled={nearbyIndex === 0}
-              onClick={() => setNearbyIndex((i) => Math.max(0, i - NEARBY_STEP))}
+              onClick={() => scrollNearby(-1)}
               className="icon-button size-8 border border-border-strong disabled:opacity-40 hover:enabled:border-foreground"
             >
               <ChevronLeft className="size-4" />
@@ -665,16 +677,23 @@ export function ListingDetailsBottom() {
               type="button"
               aria-label="Next stays"
               disabled={nearbyIndex >= maxIndex}
-              onClick={() => setNearbyIndex((i) => Math.min(maxIndex, i + NEARBY_STEP))}
+              onClick={() => scrollNearby(1)}
               className="icon-button size-8 border border-border-strong disabled:opacity-40 hover:enabled:border-foreground"
             >
               <ChevronRight className="size-4" />
             </button>
           </div>
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-          {visibleStays.map((stay) => (
-            <li key={stay.title}>
+        <ul
+          ref={nearbyTrackRef}
+          className="mt-6 flex gap-6 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {listing.nearbyStays.map((stay) => (
+            <li
+              key={stay.title}
+              className="min-w-0 shrink-0 grow-0 basis-[calc((100%-96px)/5)] max-[1128px]:basis-[calc((100%-48px)/3)] max-[743px]:basis-[calc((100%-24px)/2)]"
+            >
               <img
                 src={stay.photo}
                 alt={stay.title}
