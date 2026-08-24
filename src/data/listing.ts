@@ -1,19 +1,46 @@
-import livingRoom1 from "@/assets/living-room-1.jpg";
-import livingRoom2 from "@/assets/living-room-2.jpg";
-import livingRoom3 from "@/assets/living-room-3.jpg";
-import kitchen from "@/assets/kitchen.jpg";
-import bedroom from "@/assets/bedroom.jpg";
-import bathroom from "@/assets/bathroom.jpg";
-import jacuzzi from "@/assets/jacuzzi.jpg";
-import gym from "@/assets/gym.jpg";
-import exterior from "@/assets/exterior.jpg";
-import pool from "@/assets/pool.jpg";
 import hero1 from "@/assets/ref/hero-1.jpg";
 import hero2 from "@/assets/ref/hero-2.jpg";
 import hero3 from "@/assets/ref/hero-3.jpg";
 import heroBedroom from "@/assets/ref/hero-4-bedroom.jpg";
 import hero5 from "@/assets/ref/hero-5.jpg";
 import sleepLiving from "@/assets/ref/sleep-living.jpg";
+import lr1b from "@/assets/ref/tour/lr1-2.jpg";
+import lr1c from "@/assets/ref/tour/lr1-3.jpg";
+import lr2c from "@/assets/ref/tour/lr2-4.jpg";
+import lr2e from "@/assets/ref/tour/lr2-5.jpg";
+import lr2f from "@/assets/ref/tour/lr2-6.jpg";
+import lr2g from "@/assets/ref/tour/lr2-7.jpg";
+import kta from "@/assets/ref/tour/kt-1.jpg";
+import ktb from "@/assets/ref/tour/kt-2.jpg";
+import bdb from "@/assets/ref/tour/bd-2.jpg";
+import bdc from "@/assets/ref/tour/bd-3.jpg";
+import bdd from "@/assets/ref/tour/bd-4.jpg";
+import bde from "@/assets/ref/tour/bd-5.jpg";
+import bdf from "@/assets/ref/tour/bd-6.jpg";
+import baa from "@/assets/ref/tour/ba-1.jpg";
+import gya from "@/assets/ref/tour/gy-1.jpg";
+import gyb from "@/assets/ref/tour/gy-2.jpg";
+import gyc from "@/assets/ref/tour/gy-3.jpg";
+import gyd from "@/assets/ref/tour/gy-4.jpg";
+import gye from "@/assets/ref/tour/gy-5.jpg";
+import exa from "@/assets/ref/tour/ex-2.jpg";
+import exb from "@/assets/ref/tour/ex-3.jpg";
+import exc from "@/assets/ref/tour/ex-4.jpg";
+import exd from "@/assets/ref/tour/ex-5.jpg";
+import exf from "@/assets/ref/tour/ex-6.jpg";
+import poa from "@/assets/ref/tour/po-1.jpg";
+import pob from "@/assets/ref/tour/po-2.jpg";
+import poc from "@/assets/ref/tour/po-3.jpg";
+import ad1 from "@/assets/ref/tour/ad-1.jpg";
+import ad2 from "@/assets/ref/tour/ad-2.jpg";
+import ad3 from "@/assets/ref/tour/ad-3.jpg";
+import ad4 from "@/assets/ref/tour/ad-4.jpg";
+import ad5 from "@/assets/ref/tour/ad-5.jpg";
+import ad6 from "@/assets/ref/tour/ad-6.jpg";
+import ad7 from "@/assets/ref/tour/ad-7.jpg";
+import ad8 from "@/assets/ref/tour/ad-8.jpg";
+import ad9 from "@/assets/ref/tour/ad-9.jpg";
+import ad10 from "@/assets/ref/tour/ad-10.jpg";
 import nearbyS1 from "@/assets/ref/nearby-s1.jpg";
 import nearbyS2 from "@/assets/ref/nearby-s2.jpg";
 import nearbyS3 from "@/assets/ref/nearby-s3.jpg";
@@ -53,18 +80,6 @@ const photo = (id: string, src: string, alt: string, category: string): Photo =>
 
 export const photoCategories: PhotoCategory[] = [
   {
-    id: "highlights",
-    name: "Highlights",
-    amenities: [],
-    photos: [
-      photo("hl-1", hero1, "Balcony seating area with rattan armchairs", "Highlights"),
-      photo("hl-2", hero2, "Living area detail", "Highlights"),
-      photo("hl-3", hero3, "Jacuzzi tub by the window", "Highlights"),
-      photo("hl-4", heroBedroom, "Bedroom with double bed and wooden wardrobe", "Highlights"),
-      photo("hl-5", hero5, "Aerial view of the apartment building", "Highlights"),
-    ],
-  },
-  {
     id: "living-room-1",
     name: "Living room 1",
     amenities: ["Sofa", "Air conditioning", "Ceiling fan", "TV"],
@@ -75,77 +90,129 @@ export const photoCategories: PhotoCategory[] = [
         "Living room with tan leather sofa and dining table",
         "Living room 1",
       ),
-      photo(
-        "lr1-b",
-        livingRoom3,
-        "Living area with wall-mounted TV and wooden console",
-        "Living room 1",
-      ),
-      photo("lr1-c", livingRoom2, "Balcony lounge with rattan armchairs", "Living room 1"),
+      photo("lr1-b", lr1b, "Living room seating area", "Living room 1"),
+      photo("lr1-c", lr1c, "Living room dining corner", "Living room 1"),
     ],
   },
   {
     id: "living-room-2",
     name: "Living room 2",
-    amenities: ["Outdoor seating", "Mood lighting", "Balcony"],
+    amenities: ["Ceiling fan", "Hot tub"],
     photos: [
-      photo("lr2-a", livingRoom2, "Balcony seating area lit by warm wall lights", "Living room 2"),
-      photo("lr2-b", livingRoom1, "Open plan living and dining area", "Living room 2"),
+      photo("lr2-a", hero2, "Balcony seating area with rattan armchairs", "Living room 2"),
+      photo("lr2-b", hero3, "Jacuzzi tub by the window", "Living room 2"),
+      photo("lr2-c", lr2c, "Balcony lounge detail", "Living room 2"),
+      photo("lr2-d", hero1, "Living area with wall-mounted TV and wooden console", "Living room 2"),
+      photo("lr2-e", lr2e, "Balcony seating at dusk", "Living room 2"),
+      photo("lr2-f", lr2f, "Living room balcony view", "Living room 2"),
+      photo("lr2-g", lr2g, "Living room balcony corner", "Living room 2"),
     ],
   },
   {
     id: "full-kitchen",
     name: "Full kitchen",
-    amenities: ["Refrigerator", "Microwave", "Cooking basics", "Kettle"],
+    amenities: [
+      "Freezer",
+      "Fridge",
+      "Blender",
+      "Cooker",
+      "Cooking basics",
+      "Kettle",
+      "Microwave",
+      "Toaster",
+      "Wine glasses",
+      "Coffee",
+      "Crockery and cutlery",
+    ],
     photos: [
-      photo("kt-a", kitchen, "Compact kitchen with dark wood cabinets", "Full kitchen"),
-      photo("kt-b", livingRoom1, "Kitchen open to the dining space", "Full kitchen"),
+      photo("kt-a", kta, "Compact kitchen with dark wood cabinets", "Full kitchen"),
+      photo("kt-b", ktb, "Kitchen open to the dining space", "Full kitchen"),
     ],
   },
   {
     id: "bedroom",
     name: "Bedroom",
-    amenities: ["1 queen bed", "Wardrobe", "Air conditioning", "Blackout curtains"],
+    amenities: [
+      "Double bed",
+      "Air conditioning",
+      "Bed linen",
+      "Ceiling fan",
+      "Clothes storage",
+      "Cot",
+      "Hangers",
+      "Iron",
+      "Room-darkening blinds",
+      "Cleaning available during stay",
+      "Cleaning products",
+      "Long-term stays allowed",
+      "Private entrance",
+      "Wifi",
+    ],
     photos: [
       photo("bd-a", heroBedroom, "Bedroom with double bed and wooden wardrobe", "Bedroom"),
-      photo("bd-b", bedroom, "Bedroom window with sheer curtains", "Bedroom"),
+      photo("bd-b", bdb, "Bedroom window with sheer curtains", "Bedroom"),
+      photo("bd-c", bdc, "Bedroom wardrobe corner", "Bedroom"),
+      photo("bd-d", bdd, "Bedroom seating nook", "Bedroom"),
+      photo("bd-e", bde, "Bedroom view towards the door", "Bedroom"),
+      photo("bd-f", bdf, "Bedroom detail", "Bedroom"),
     ],
   },
   {
     id: "full-bathroom",
     name: "Full bathroom",
-    amenities: ["Hot water", "Shower", "Shampoo", "Towels"],
-    photos: [
-      photo("ba-a", bathroom, "Grey microcement bathroom with round mirror", "Full bathroom"),
-      photo("ba-b", jacuzzi, "Jacuzzi tub by the window", "Full bathroom"),
-    ],
+    amenities: ["Hairdryer", "Hot water", "Shampoo", "Shower gel"],
+    photos: [photo("ba-a", baa, "Grey microcement bathroom with round mirror", "Full bathroom")],
   },
   {
     id: "gym",
     name: "Gym",
-    amenities: ["Treadmill", "Free weights", "Exercise bike"],
-    photos: [photo("gy-a", gym, "Shared gym with treadmill and dumbbells", "Gym")],
+    amenities: ["Air conditioning", "Gym", "Exercise equipment", "Ceiling fan"],
+    photos: [
+      photo("gy-a", gya, "Shared gym with treadmill and dumbbells", "Gym"),
+      photo("gy-b", gyb, "Gym exercise equipment", "Gym"),
+      photo("gy-c", gyc, "Gym weights corner", "Gym"),
+      photo("gy-d", gyd, "Gym cardio machines", "Gym"),
+      photo("gy-e", gye, "Gym floor detail", "Gym"),
+    ],
   },
   {
     id: "exterior",
     name: "Exterior",
-    amenities: ["Free parking", "Elevator", "Security"],
-    photos: [photo("ex-a", exterior, "Aerial view of the apartment building", "Exterior")],
+    amenities: [],
+    photos: [
+      photo("ex-a", exa, "Building entrance", "Exterior"),
+      photo("ex-b", exb, "Building facade", "Exterior"),
+      photo("ex-c", exc, "Building courtyard", "Exterior"),
+      photo("ex-d", exd, "Building corridor", "Exterior"),
+      photo("ex-e", hero5, "Aerial view of the apartment building", "Exterior"),
+      photo("ex-f", exf, "Building surroundings", "Exterior"),
+    ],
   },
   {
     id: "pool",
     name: "Pool",
-    amenities: ["Shared outdoor pool", "Sun loungers"],
-    photos: [photo("po-a", pool, "Shared outdoor swimming pool", "Pool")],
+    amenities: ["Pool"],
+    photos: [
+      photo("po-a", poa, "Shared outdoor swimming pool", "Pool"),
+      photo("po-b", pob, "Pool deck with sun loungers", "Pool"),
+      photo("po-c", poc, "Poolside view", "Pool"),
+    ],
   },
   {
     id: "additional-photos",
     name: "Additional photos",
     amenities: [],
     photos: [
-      photo("ad-a", livingRoom2, "Evening view of the balcony lounge", "Additional photos"),
-      photo("ad-b", jacuzzi, "Private jacuzzi with mood lighting", "Additional photos"),
-      photo("ad-c", exterior, "Building surrounded by palm trees", "Additional photos"),
+      photo("ad-a", ad1, "Additional interior photo", "Additional photos"),
+      photo("ad-b", ad2, "Additional interior photo", "Additional photos"),
+      photo("ad-c", ad3, "Additional interior photo", "Additional photos"),
+      photo("ad-d", ad4, "Additional interior photo", "Additional photos"),
+      photo("ad-e", ad5, "Additional interior photo", "Additional photos"),
+      photo("ad-f", ad6, "Additional interior photo", "Additional photos"),
+      photo("ad-g", ad7, "Additional interior photo", "Additional photos"),
+      photo("ad-h", ad8, "Additional interior photo", "Additional photos"),
+      photo("ad-i", ad9, "Additional interior photo", "Additional photos"),
+      photo("ad-j", ad10, "Additional interior photo", "Additional photos"),
     ],
   },
 ];
@@ -153,11 +220,11 @@ export const photoCategories: PhotoCategory[] = [
 export const allPhotos: Photo[] = photoCategories.flatMap((c) => c.photos);
 
 export const heroPhotos: Photo[] = [
-  allPhotos.find((p) => p.id === "hl-1")!,
-  allPhotos.find((p) => p.id === "hl-2")!,
-  allPhotos.find((p) => p.id === "hl-3")!,
-  allPhotos.find((p) => p.id === "hl-4")!,
-  allPhotos.find((p) => p.id === "hl-5")!,
+  allPhotos.find((p) => p.id === "lr2-d")!,
+  allPhotos.find((p) => p.id === "lr2-a")!,
+  allPhotos.find((p) => p.id === "lr2-b")!,
+  allPhotos.find((p) => p.id === "bd-a")!,
+  allPhotos.find((p) => p.id === "ex-e")!,
 ];
 
 export const listing = {
