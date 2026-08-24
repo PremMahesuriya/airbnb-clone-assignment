@@ -12,6 +12,7 @@ type Props = {
 export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -44,7 +45,7 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
 
   const indexOf = (id: string) => allPhotos.findIndex((p) => p.id === id);
   const scrollTo = (id: string) => {
-    document.getElementById(`tour-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(`tour-${id}`)?.scrollIntoView({ block: "start" });
   };
 
   return (
@@ -53,9 +54,9 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
       role="dialog"
       aria-modal="true"
       aria-label="Photo tour"
-      className="animate-fade-in fixed inset-0 z-50 overflow-y-auto bg-background"
+      className="animate-fade-in fixed inset-0 z-50 flex flex-col bg-background"
     >
-      <header className="sticky top-0 z-10 flex h-[88px] items-center justify-between bg-background px-6">
+      <header className="flex h-[88px] shrink-0 items-center justify-between px-6">
         <button
           ref={closeRef}
           type="button"
@@ -86,80 +87,82 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-[1024px] px-6 pb-24">
-        <nav aria-label="Photo categories">
-          <ul className="flex flex-wrap gap-4">
-            {photoCategories.map((c) => (
-              <li key={c.id}>
-                <button
-                  type="button"
-                  onClick={() => scrollTo(c.id)}
-                  className="group w-[112px] text-left"
-                >
-                  <span className="block overflow-hidden rounded-md">
-                    <img
-                      src={c.photos[0]!.src}
-                      alt=""
-                      width={1440}
-                      height={960}
-                      loading="lazy"
-                      className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105"
-                    />
-                  </span>
-                  <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground">
-                    {c.name}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="mt-16 space-y-20">
-          {photoCategories.map((c) => (
-            <section
-              key={c.id}
-              id={`tour-${c.id}`}
-              aria-labelledby={`tour-h-${c.id}`}
-              className="scroll-mt-28"
-            >
-              <div className="grid grid-cols-[1fr_1.6fr] gap-8">
-                <div>
-                  <h3
-                    id={`tour-h-${c.id}`}
-                    className="text-[1.75rem] font-medium tracking-[-0.02em]"
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto scroll-smooth">
+        <div className="mx-auto w-full max-w-[1024px] px-6 pb-24">
+          <nav aria-label="Photo categories">
+            <ul className="flex flex-wrap gap-4">
+              {photoCategories.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(c.id)}
+                    className="group w-[112px] text-left"
                   >
-                    {c.name}
-                  </h3>
-                  {c.amenities.length > 0 && (
-                    <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-                      {c.amenities.join(" · ")}
-                    </p>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  {c.photos.map((p, i) => (
-                    <button
-                      key={p.id + i}
-                      type="button"
-                      onClick={() => onOpenPhoto(indexOf(p.id))}
-                      aria-label={`Open photo: ${p.alt}`}
-                      className={`group overflow-hidden rounded-md ${i === 0 ? "col-span-2" : ""}`}
-                    >
+                    <span className="block overflow-hidden rounded-md">
                       <img
-                        src={p.src}
-                        alt={p.alt}
+                        src={c.photos[0]!.src}
+                        alt=""
                         width={1440}
                         height={960}
                         loading="lazy"
-                        className="hover-tile aspect-[3/2] w-full object-cover group-hover:brightness-90"
+                        className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105"
                       />
-                    </button>
-                  ))}
+                    </span>
+                    <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground">
+                      {c.name}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-16 space-y-20">
+            {photoCategories.map((c) => (
+              <section
+                key={c.id}
+                id={`tour-${c.id}`}
+                aria-labelledby={`tour-h-${c.id}`}
+                className="scroll-mt-28"
+              >
+                <div className="grid grid-cols-[1fr_1.6fr] gap-8">
+                  <div>
+                    <h3
+                      id={`tour-h-${c.id}`}
+                      className="text-[1.75rem] font-medium tracking-[-0.02em]"
+                    >
+                      {c.name}
+                    </h3>
+                    {c.amenities.length > 0 && (
+                      <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+                        {c.amenities.join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {c.photos.map((p, i) => (
+                      <button
+                        key={p.id + i}
+                        type="button"
+                        onClick={() => onOpenPhoto(indexOf(p.id))}
+                        aria-label={`Open photo: ${p.alt}`}
+                        className={`group overflow-hidden rounded-md ${i === 0 ? "col-span-2" : ""}`}
+                      >
+                        <img
+                          src={p.src}
+                          alt={p.alt}
+                          width={1440}
+                          height={960}
+                          loading="lazy"
+                          className="hover-tile aspect-[3/2] w-full object-cover group-hover:brightness-90"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </section>
-          ))}
+              </section>
+            ))}
+          </div>
         </div>
       </div>
     </div>
