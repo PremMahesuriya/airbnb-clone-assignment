@@ -32,11 +32,23 @@ import {
   Smartphone,
   Palette,
 } from "lucide-react";
-import { LaurelIcon, StarIcon, ChevronLeft, ChevronRight } from "./icons";
+import { StarIcon, ChevronLeft, ChevronRight } from "./icons";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { AmenitiesModal } from "./AmenitiesModal";
 import { listing } from "@/data/listing";
 import { avatarColor } from "@/lib/avatar-color";
+import laurelLeft from "@/assets/ref/laurel-left.png";
+import laurelRight from "@/assets/ref/laurel-right.png";
+import chipComfort from "@/assets/ref/chips/comfort.png";
+import chipAccuracy from "@/assets/ref/chips/accuracy.png";
+import chipHotTub from "@/assets/ref/chips/hot-tub.png";
+import chipCondition from "@/assets/ref/chips/condition.png";
+import chipHospitality from "@/assets/ref/chips/hospitality.png";
+import chipCleanliness from "@/assets/ref/chips/cleanliness.png";
+import chipAmenities from "@/assets/ref/chips/amenities.png";
+import chipDecor from "@/assets/ref/chips/decor.png";
+import chipIndoorSpaces from "@/assets/ref/chips/indoor-spaces.png";
+import chipLocation from "@/assets/ref/chips/location.png";
 
 const amenityIcons = {
   utensils: UtensilsCrossed,
@@ -68,17 +80,17 @@ const ratingIcons = {
   value: Tag,
 } as const;
 
-const tagIcons = {
-  bed: Bed,
-  check: ClipboardCheck,
-  bath: Bath,
-  shirt: Shirt,
-  briefcase: Briefcase,
-  book: BookOpen,
-  image: ImageIcon,
-  palette: Palette,
-  sofa: Sofa,
-  location: MapPinned,
+const tagChipImages = {
+  bed: chipComfort,
+  check: chipAccuracy,
+  bath: chipHotTub,
+  shirt: chipCondition,
+  briefcase: chipHospitality,
+  book: chipCleanliness,
+  image: chipAmenities,
+  palette: chipDecor,
+  sofa: chipIndoorSpaces,
+  location: chipLocation,
 } as const;
 
 const DESCRIPTION_PREVIEW_LENGTH = 180;
@@ -110,13 +122,13 @@ export function ListingDetailsTop() {
         className="mt-6 flex items-center gap-6 rounded-2xl border border-border px-6 py-5"
       >
         <div className="flex items-center gap-1">
-          <LaurelIcon className="h-10 w-6" />
+          <img src={laurelLeft} alt="" className="h-10 w-6" aria-hidden="true" />
           <span className="text-center text-[0.9375rem] font-medium leading-tight">
             Guest
             <br />
             favourite
           </span>
-          <LaurelIcon className="h-10 w-6" flip />
+          <img src={laurelRight} alt="" className="h-10 w-6" aria-hidden="true" />
         </div>
         <p className="flex-1 text-[0.9375rem] leading-snug">
           One of the most loved homes on Airbnb, according to guests
@@ -269,9 +281,9 @@ export function ListingDetailsTop() {
         className="flex flex-col items-center text-center"
       >
         <div className="flex items-center gap-2">
-          <LaurelIcon className="h-16 w-9" />
+          <img src={laurelLeft} alt="" className="h-16 w-9" aria-hidden="true" />
           <span className="text-5xl font-medium">{listing.rating}</span>
-          <LaurelIcon className="h-16 w-9" flip />
+          <img src={laurelRight} alt="" className="h-16 w-9" aria-hidden="true" />
         </div>
         <p className="mt-4 text-xl font-medium">Guest favourite</p>
         <p className="mt-2 max-w-md text-[0.9375rem] text-muted-foreground">
@@ -311,18 +323,15 @@ export function ListingDetailsTop() {
         </dl>
 
         <ul className="mt-10 flex flex-wrap justify-center gap-3">
-          {listing.ratingTags.map((t) => {
-            const Icon = tagIcons[t.icon];
-            return (
-              <li
-                key={t.label}
-                className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"
-              >
-                <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
-                {t.label} <span className="text-muted-foreground">{t.count}</span>
-              </li>
-            );
-          })}
+          {listing.ratingTags.map((t) => (
+            <li
+              key={t.label}
+              className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"
+            >
+              <img src={tagChipImages[t.icon]} alt="" width={20} height={20} className="size-5" />
+              {t.label} <span className="text-muted-foreground">{t.count}</span>
+            </li>
+          ))}
         </ul>
       </section>
 

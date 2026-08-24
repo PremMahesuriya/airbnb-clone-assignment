@@ -111,29 +111,6 @@ export function StarIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function LaurelIcon({
-  flip = false,
-  ...props
-}: SVGProps<SVGSVGElement> & { flip?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 40"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.3}
-      aria-hidden="true"
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
-      {...props}
-    >
-      <path d="M18 39C7 34 3 24 5 13 6.5 6.5 11 2 16 1" strokeLinecap="round" />
-      <path
-        d="M16 6c-3 0-5 1.5-5.5 4.5M13 12c-2.6.6-4 2.4-4 5.4M12 19c-2.4 1-3.3 3-2.8 6M13.5 26c-2 1.5-2.4 3.7-1.2 6.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function ChevronLeft(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -175,25 +152,6 @@ export function CloseIcon(props: SVGProps<SVGSVGElement>) {
       {...props}
     >
       <path d="m5 5 14 14M19 5 5 19" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function HomeIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M3 10.5 12 3l9 7.5" />
-      <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
-      <path d="M9.75 21v-6h4.5v6" />
     </svg>
   );
 }

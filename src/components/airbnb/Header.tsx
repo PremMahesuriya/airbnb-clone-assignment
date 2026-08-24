@@ -1,4 +1,5 @@
-import { AirbnbLogo, GlobeIcon, HomeIcon, MenuIcon, SearchIcon } from "./icons";
+import { AirbnbLogo, GlobeIcon, MenuIcon, SearchIcon } from "./icons";
+import searchbarHouse from "@/assets/ref/searchbar-house.png";
 
 export function Header() {
   return (
@@ -20,7 +21,7 @@ export function Header() {
             className="group flex h-16 items-center rounded-full border border-border bg-background pl-2 pr-2 shadow-pill transition-shadow duration-200 hover:shadow-pill-hover"
           >
             <span className="grid size-11 place-items-center text-rausch" aria-hidden="true">
-              <HomeIcon className="size-6" />
+              <img src={searchbarHouse} alt="" className="size-6" />
             </span>
             <button
               type="button"

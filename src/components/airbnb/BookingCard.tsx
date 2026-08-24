@@ -1,8 +1,9 @@
-import { Flag, Tag } from "lucide-react";
+import { Flag } from "lucide-react";
 import { toast } from "sonner";
 import { StarIcon } from "./icons";
 import { listing } from "@/data/listing";
 import { useBooking, formatINR } from "@/lib/booking-context";
+import discountIcon from "@/assets/ref/discount.svg";
 
 function toISODate(d: Date) {
   const y = d.getFullYear();
@@ -40,11 +41,7 @@ export function BookingCard() {
   return (
     <div className="sticky top-[112px] space-y-4">
       <div className="flex items-center gap-4 rounded-2xl border border-border p-5">
-        <Tag
-          className="size-6 shrink-0 fill-green-600 text-green-600"
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
+        <img src={discountIcon} alt="" className="size-6 shrink-0" aria-hidden="true" />
         <p className="flex-1 text-[0.9375rem]">
           Get 10% off your next stay.{" "}
           <span className="underline underline-offset-2">Terms apply.</span>
