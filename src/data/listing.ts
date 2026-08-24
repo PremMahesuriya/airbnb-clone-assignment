@@ -283,7 +283,27 @@ export const listing = {
       category: "Bathroom",
       items: ["Hairdryer", "Cleaning products", "Shampoo", "Hot water", "Shower gel"],
     },
-    { category: "Bedroom and laundry", items: ["Washing machine", "Hangers", "Bed linen"] },
+    {
+      category: "Bedroom and laundry",
+      items: [
+        "Washing machine",
+        "Hangers",
+        "Bed linen",
+        "Room-darkening blinds",
+        "Iron",
+        "Clothes storage",
+        "Cot",
+      ],
+    },
+    { category: "Entertainment", items: ["TV"] },
+    { category: "Family", items: ["Cot"] },
+    { category: "Heating and cooling", items: ["Air conditioning", "Ceiling fan"] },
+    {
+      category: "Home safety",
+      items: ["Exterior security cameras on property", "Carbon monoxide alarm", "Smoke alarm"],
+      unavailable: ["Carbon monoxide alarm", "Smoke alarm"],
+    },
+    { category: "Internet and office", items: ["Wifi", "Dedicated workspace"] },
     {
       category: "Kitchen and dining",
       items: [
@@ -296,15 +316,13 @@ export const listing = {
         "Kettle",
         "Coffee",
         "Wine glasses",
+        "Toaster",
+        "Blender",
+        "Cooker",
       ],
     },
-    { category: "Heating and cooling", items: ["Air conditioning", "Ceiling fan"] },
-    {
-      category: "Home safety",
-      items: ["Exterior security cameras on property", "Carbon monoxide alarm", "Smoke alarm"],
-      unavailable: ["Carbon monoxide alarm", "Smoke alarm"],
-    },
-    { category: "Internet and office", items: ["Wifi", "Dedicated workspace"] },
+    { category: "Location features", items: ["Private entrance"] },
+    { category: "Outdoor", items: ["Patio or balcony", "Outdoor dining area"] },
     {
       category: "Parking and facilities",
       items: ["Free parking on premises", "Pool", "Hot tub", "Gym"],
@@ -318,7 +336,6 @@ export const listing = {
         "Self check-in",
       ],
     },
-    { category: "Location features", items: ["Private entrance"] },
   ],
   overallRatingDistribution: [
     { stars: 5, pct: 92 },
