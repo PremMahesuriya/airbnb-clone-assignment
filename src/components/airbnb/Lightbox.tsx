@@ -29,7 +29,11 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
   );
 
   useEffect(() => {
+    const trigger = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
+    return () => {
+      trigger?.focus();
+    };
   }, []);
 
   useEffect(() => {

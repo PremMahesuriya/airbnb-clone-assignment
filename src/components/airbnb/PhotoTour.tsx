@@ -15,6 +15,7 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const trigger = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -40,6 +41,7 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      trigger?.focus();
     };
   }, [onClose]);
 

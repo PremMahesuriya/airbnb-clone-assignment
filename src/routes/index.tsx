@@ -37,10 +37,16 @@ function ListingPage() {
 
   return (
     <BookingProvider>
+      <a
+        href="#main"
+        className="absolute top-0 left-[-999px] z-[200] rounded-b-lg bg-background px-4 py-2.5 text-foreground focus:left-0"
+      >
+        Skip to content
+      </a>
       <Header />
       <StickySubNav />
 
-      <main className="container-ab pb-8 min-[1129px]:pb-24">
+      <main id="main" className="container-ab pb-8 min-[1129px]:pb-24">
         <PhotoGrid onOpenTour={() => setTourOpen(true)} saved={saved} onToggleSave={toggleSave} />
 
         <div className="mt-12 grid grid-cols-1 gap-x-24 min-[1129px]:grid-cols-[minmax(0,1fr)_372px]">
