@@ -1,10 +1,41 @@
-import { useState } from "react";
 import { Flag, Tag } from "lucide-react";
+import { toast } from "sonner";
 import { StarIcon } from "./icons";
 import { listing } from "@/data/listing";
+import { useBooking, formatINR } from "@/lib/booking-context";
+
+function toISODate(d: Date) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 export function BookingCard() {
-  const [guests, setGuests] = useState(2);
+  const {
+    checkIn,
+    checkOut,
+    guests,
+    nights,
+    subtotal,
+    cleaningFee,
+    serviceFee,
+    total,
+    setDates,
+    setGuests,
+  } = useBooking();
+
+  const handleCheckIn = (value: string) => {
+    if (!value) return;
+    const next = new Date(`${value}T00:00:00`);
+    if (next < checkOut) setDates(next, checkOut);
+  };
+
+  const handleCheckOut = (value: string) => {
+    if (!value) return;
+    const next = new Date(`${value}T00:00:00`);
+    if (next > checkIn) setDates(checkIn, next);
+  };
 
   return (
     <div className="sticky top-[112px] space-y-4">
@@ -26,14 +57,12 @@ export function BookingCard() {
         </button>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+      <div className="rounded-2xl border border-border-strong bg-card p-6 shadow-card">
         <div className="flex items-baseline gap-1.5">
           <span className="text-[1.375rem] font-medium underline underline-offset-4">
-            {listing.priceTotal}
+            {formatINR(total)}
           </span>
-          <span className="text-[1.0625rem] text-muted-foreground">
-            for {listing.nights} nights
-          </span>
+          <span className="text-[1.0625rem] text-muted-foreground">for {nights} nights</span>
         </div>
 
         <div className="mt-4 rounded-xl border border-border-strong">
@@ -44,7 +73,8 @@ export function BookingCard() {
               </span>
               <input
                 type="date"
-                defaultValue="2026-09-12"
+                value={toISODate(checkIn)}
+                onChange={(e) => handleCheckIn(e.target.value)}
                 className="w-full bg-transparent text-sm outline-none"
                 aria-label="Check-in date"
               />
@@ -55,7 +85,8 @@ export function BookingCard() {
               </span>
               <input
                 type="date"
-                defaultValue="2026-09-17"
+                value={toISODate(checkOut)}
+                onChange={(e) => handleCheckOut(e.target.value)}
                 className="w-full bg-transparent text-sm outline-none"
                 aria-label="Checkout date"
               />
@@ -75,7 +106,7 @@ export function BookingCard() {
                 type="button"
                 aria-label="Decrease guests"
                 disabled={guests <= 1}
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                onClick={() => setGuests(Math.max(1, guests - 1))}
                 className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
               >
                 −
@@ -83,8 +114,8 @@ export function BookingCard() {
               <button
                 type="button"
                 aria-label="Increase guests"
-                disabled={guests >= 3}
-                onClick={() => setGuests((g) => Math.min(3, g + 1))}
+                disabled={guests >= listing.pricing.maxGuests}
+                onClick={() => setGuests(Math.min(listing.pricing.maxGuests, guests + 1))}
                 className="icon-button size-7 border border-border-strong text-lg leading-none disabled:opacity-40 hover:enabled:border-foreground"
               >
                 +
@@ -99,6 +130,11 @@ export function BookingCard() {
 
         <button
           type="button"
+          onClick={() =>
+            toast.success("Request sent!", {
+              description: "This is a demo listing — no payment was taken.",
+            })
+          }
           className="mt-4 w-full rounded-full bg-[image:var(--rausch-gradient)] py-3.5 text-base font-medium text-primary-foreground transition-all duration-200 hover:brightness-95 active:scale-[0.99]"
         >
           Reserve
@@ -108,21 +144,21 @@ export function BookingCard() {
         <dl className="mt-6 space-y-3 text-[0.9375rem]">
           <div className="flex justify-between">
             <dt className="underline underline-offset-2">
-              {listing.nightly} × {listing.nights} nights
+              {formatINR(listing.pricing.nightlyRate)} × {nights} night{nights > 1 ? "s" : ""}
             </dt>
-            <dd>₹23,480</dd>
+            <dd>{formatINR(subtotal)}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="underline underline-offset-2">Cleaning fee</dt>
-            <dd>{listing.cleaningFee}</dd>
+            <dd>{formatINR(cleaningFee)}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="underline underline-offset-2">Airbnb service fee</dt>
-            <dd>{listing.serviceFee}</dd>
+            <dd>{formatINR(serviceFee)}</dd>
           </div>
           <div className="flex justify-between border-t border-border pt-4 font-medium">
             <dt>Total before taxes</dt>
-            <dd>{listing.priceTotal}</dd>
+            <dd>{formatINR(total)}</dd>
           </div>
         </dl>
       </div>

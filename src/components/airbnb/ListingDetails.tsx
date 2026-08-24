@@ -99,6 +99,7 @@ export function ListingDetailsTop() {
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
   const [amenitiesOpen, setAmenitiesOpen] = useState(false);
+  const [neighbourhoodExpanded, setNeighbourhoodExpanded] = useState(false);
 
   return (
     <div>
@@ -432,16 +433,24 @@ export function ListingDetailsTop() {
         <div>
           <h3 className="text-lg font-medium">Neighbourhood highlights</h3>
           <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-            {listing.location.neighbourhoodHighlights}
+            {neighbourhoodExpanded
+              ? listing.location.neighbourhoodHighlights
+              : `${listing.location.neighbourhoodHighlights.slice(0, NEIGHBOURHOOD_PREVIEW_LENGTH)}…`}
           </p>
-          <button type="button" className="mt-2 text-sm font-medium underline underline-offset-2">
-            Show more
+          <button
+            type="button"
+            onClick={() => setNeighbourhoodExpanded((v) => !v)}
+            className="mt-2 text-sm font-medium underline underline-offset-2"
+          >
+            {neighbourhoodExpanded ? "Show less" : "Show more"}
           </button>
         </div>
       </section>
     </div>
   );
 }
+
+const NEIGHBOURHOOD_PREVIEW_LENGTH = 140;
 
 export function ListingDetailsBottom() {
   const [nearbyIndex, setNearbyIndex] = useState(0);
@@ -551,10 +560,7 @@ export function ListingDetailsBottom() {
               </li>
               <li>Review this host's full policy for details.</li>
             </ul>
-            <button
-              type="button"
-              className="mt-3 text-sm font-medium underline underline-offset-2"
-            >
+            <button type="button" className="mt-3 text-sm font-medium underline underline-offset-2">
               Learn more
             </button>
           </div>
@@ -568,10 +574,7 @@ export function ListingDetailsBottom() {
               <li>Checkout before 11:00 am</li>
               <li>3 guests maximum</li>
             </ul>
-            <button
-              type="button"
-              className="mt-3 text-sm font-medium underline underline-offset-2"
-            >
+            <button type="button" className="mt-3 text-sm font-medium underline underline-offset-2">
               Learn more
             </button>
           </div>
@@ -585,10 +588,7 @@ export function ListingDetailsBottom() {
               <li>Smoke alarm not reported</li>
               <li>Exterior security cameras on property</li>
             </ul>
-            <button
-              type="button"
-              className="mt-3 text-sm font-medium underline underline-offset-2"
-            >
+            <button type="button" className="mt-3 text-sm font-medium underline underline-offset-2">
               Learn more
             </button>
           </div>

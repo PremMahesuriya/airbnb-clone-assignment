@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { ChevronLeft, ChevronRight, Keyboard } from "lucide-react";
 import { listing } from "@/data/listing";
+import { useBooking } from "@/lib/booking-context";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -39,14 +41,18 @@ function sameDay(a: Date, b: Date) {
   );
 }
 
+function startOfDay(d: Date) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
 type MonthGridProps = {
   year: number;
   month: number;
   checkIn: Date;
   checkOut: Date;
-  disabledDays?: number[];
-  showPrev?: boolean;
-  showNext?: boolean;
+  onSelectDay: (date: Date) => void;
+  onPrev?: () => void;
+  onNext?: () => void;
 };
 
 function MonthGrid({
@@ -54,19 +60,21 @@ function MonthGrid({
   month,
   checkIn,
   checkOut,
-  disabledDays = [],
-  showPrev,
-  showNext,
+  onSelectDay,
+  onPrev,
+  onNext,
 }: MonthGridProps) {
   const weeks = getMonthWeeks(year, month);
+  const today = startOfDay(new Date());
 
   return (
     <div>
       <div className="flex items-center justify-between">
-        {showPrev ? (
+        {onPrev ? (
           <button
             type="button"
             aria-label="Previous month"
+            onClick={onPrev}
             className="icon-button size-8 rounded-full hover:bg-secondary"
           >
             <ChevronLeft className="size-4" strokeWidth={1.5} />
@@ -77,10 +85,11 @@ function MonthGrid({
         <p className="font-medium">
           {MONTH_NAMES[month]} {year}
         </p>
-        {showNext ? (
+        {onNext ? (
           <button
             type="button"
             aria-label="Next month"
+            onClick={onNext}
             className="icon-button size-8 rounded-full hover:bg-secondary"
           >
             <ChevronRight className="size-4" strokeWidth={1.5} />
@@ -105,19 +114,28 @@ function MonthGrid({
             const isCheckIn = sameDay(current, checkIn);
             const isCheckOut = sameDay(current, checkOut);
             const inRange = current > checkIn && current < checkOut;
-            const disabled = disabledDays.includes(day);
+            const isPast = current < today;
 
             return (
               <span key={`${wi}-${di}`} className={inRange ? "bg-secondary" : ""}>
-                <span
+                <button
+                  type="button"
+                  disabled={isPast}
+                  onClick={() => onSelectDay(current)}
+                  aria-label={current.toDateString()}
+                  aria-pressed={isCheckIn || isCheckOut}
                   className={[
-                    "mx-auto flex size-9 items-center justify-center rounded-full",
-                    isCheckIn || isCheckOut ? "bg-foreground font-medium text-background" : "",
-                    disabled ? "text-muted-foreground/40" : "",
+                    "mx-auto flex size-9 items-center justify-center rounded-full transition-colors",
+                    isCheckIn || isCheckOut
+                      ? "bg-foreground font-medium text-background"
+                      : "hover:bg-secondary",
+                    isPast
+                      ? "cursor-not-allowed text-muted-foreground/40 hover:bg-transparent"
+                      : "",
                   ].join(" ")}
                 >
                   {day}
-                </span>
+                </button>
               </span>
             );
           }),
@@ -128,21 +146,68 @@ function MonthGrid({
 }
 
 export function AvailabilityCalendar() {
-  const checkIn = new Date(listing.stayDates.checkInISO);
-  const checkOut = new Date(listing.stayDates.checkOutISO);
+  const { checkIn, checkOut, nights, setDates } = useBooking();
+  const [pendingStart, setPendingStart] = useState<Date | null>(null);
+  const [viewYear, setViewYear] = useState(checkIn.getFullYear());
+  const [viewMonth, setViewMonth] = useState(checkIn.getMonth());
+
+  const displayCheckIn = pendingStart ?? checkIn;
+  const displayCheckOut = pendingStart ?? checkOut;
+
+  const handleSelectDay = (date: Date) => {
+    if (pendingStart === null) {
+      setPendingStart(date);
+      return;
+    }
+    if (date > pendingStart) {
+      setDates(pendingStart, date);
+    } else {
+      setDates(date, pendingStart);
+    }
+    setPendingStart(null);
+  };
+
+  const goPrev = () => {
+    const d = new Date(viewYear, viewMonth - 1, 1);
+    setViewYear(d.getFullYear());
+    setViewMonth(d.getMonth());
+  };
+  const goNext = () => {
+    const d = new Date(viewYear, viewMonth + 1, 1);
+    setViewYear(d.getFullYear());
+    setViewMonth(d.getMonth());
+  };
+
+  const nextMonthDate = new Date(viewYear, viewMonth + 1, 1);
 
   return (
     <section aria-labelledby="dates-heading">
       <h2 id="dates-heading" className="text-[1.375rem] font-medium">
-        {listing.nights} nights in {listing.stayDates.location}
+        {nights} night{nights > 1 ? "s" : ""} in {listing.stayDates.location}
       </h2>
       <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-        {listing.stayDates.checkIn} - {listing.stayDates.checkOut}
+        {checkIn.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} -{" "}
+        {checkOut.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+        {pendingStart && <span className="ml-2 text-foreground">Select checkout date</span>}
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-x-16">
-        <MonthGrid year={2026} month={9} checkIn={checkIn} checkOut={checkOut} showPrev />
-        <MonthGrid year={2026} month={10} checkIn={checkIn} checkOut={checkOut} showNext />
+        <MonthGrid
+          year={viewYear}
+          month={viewMonth}
+          checkIn={displayCheckIn}
+          checkOut={displayCheckOut}
+          onSelectDay={handleSelectDay}
+          onPrev={goPrev}
+        />
+        <MonthGrid
+          year={nextMonthDate.getFullYear()}
+          month={nextMonthDate.getMonth()}
+          checkIn={displayCheckIn}
+          checkOut={displayCheckOut}
+          onSelectDay={handleSelectDay}
+          onNext={goNext}
+        />
       </div>
 
       <div className="mt-6 flex items-center justify-between">
@@ -153,7 +218,17 @@ export function AvailabilityCalendar() {
         >
           <Keyboard className="size-4" strokeWidth={1.5} />
         </button>
-        <button type="button" className="text-sm font-medium underline underline-offset-2">
+        <button
+          type="button"
+          onClick={() => {
+            setPendingStart(null);
+            setDates(
+              new Date(`${listing.stayDates.checkInISO}T00:00:00`),
+              new Date(`${listing.stayDates.checkOutISO}T00:00:00`),
+            );
+          }}
+          className="text-sm font-medium underline underline-offset-2"
+        >
           Clear dates
         </button>
       </div>

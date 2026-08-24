@@ -85,7 +85,10 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
           <ChevronLeft className="size-4" />
         </button>
 
-        <figure key={photo.id + index} className="animate-zoom-in flex h-full max-h-full items-center">
+        <figure
+          key={photo.id + index}
+          className="animate-zoom-in flex h-full max-h-full items-center"
+        >
           <img
             src={photo.src}
             alt={photo.alt}

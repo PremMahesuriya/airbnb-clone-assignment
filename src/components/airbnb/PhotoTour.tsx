@@ -67,7 +67,11 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
         </button>
         <h2 className="text-base font-medium">Photo tour</h2>
         <div className="flex items-center gap-1">
-          <button type="button" aria-label="Share this listing" className="icon-button size-10 hover:bg-secondary">
+          <button
+            type="button"
+            aria-label="Share this listing"
+            className="icon-button size-10 hover:bg-secondary"
+          >
             <ShareIcon className="size-5" />
           </button>
           <button
@@ -113,14 +117,24 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
 
         <div className="mt-16 space-y-20">
           {photoCategories.map((c) => (
-            <section key={c.id} id={`tour-${c.id}`} aria-labelledby={`tour-h-${c.id}`} className="scroll-mt-28">
+            <section
+              key={c.id}
+              id={`tour-${c.id}`}
+              aria-labelledby={`tour-h-${c.id}`}
+              className="scroll-mt-28"
+            >
               <div className="grid grid-cols-[1fr_1.6fr] gap-8">
                 <div>
-                  <h3 id={`tour-h-${c.id}`} className="text-[1.75rem] font-medium tracking-[-0.02em]">
+                  <h3
+                    id={`tour-h-${c.id}`}
+                    className="text-[1.75rem] font-medium tracking-[-0.02em]"
+                  >
                     {c.name}
                   </h3>
                   {c.amenities.length > 0 && (
-                    <p className="mt-1 text-[0.9375rem] text-muted-foreground">{c.amenities.join(" · ")}</p>
+                    <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+                      {c.amenities.join(" · ")}
+                    </p>
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-3">

@@ -13,7 +13,14 @@ export function AirbnbLogo(props: SVGProps<SVGSVGElement>) {
 
 export function SearchIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth={4} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={4}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="M13 24a11 11 0 1 0 0-22 11 11 0 0 0 0 22zm8-3 9 9" strokeLinecap="round" />
     </svg>
   );
@@ -21,7 +28,14 @@ export function SearchIcon(props: SVGProps<SVGSVGElement>) {
 
 export function GlobeIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      aria-hidden="true"
+      {...props}
+    >
       <circle cx="8" cy="8" r="7" />
       <path d="M1 8h14M8 1c2 2.2 3 4.6 3 7s-1 4.8-3 7c-2-2.2-3-4.6-3-7s1-4.8 3-7z" />
     </svg>
@@ -30,7 +44,14 @@ export function GlobeIcon(props: SVGProps<SVGSVGElement>) {
 
 export function MenuIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="M2 4h12M2 8h12M2 12h12" strokeLinecap="round" />
     </svg>
   );
@@ -38,14 +59,24 @@ export function MenuIcon(props: SVGProps<SVGSVGElement>) {
 
 export function ShareIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="M12 3v13M12 3 7.5 7.5M12 3l4.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M4.5 12v7a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-7" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function HeartIcon({ filled = false, ...props }: SVGProps<SVGSVGElement> & { filled?: boolean }) {
+export function HeartIcon({
+  filled = false,
+  ...props
+}: SVGProps<SVGSVGElement> & { filled?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -64,7 +95,9 @@ export function GridIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...props}>
       {[1, 6.5, 12].map((y) =>
-        [1, 6.5, 12].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width={3} height={3} rx={0.6} />),
+        [1, 6.5, 12].map((x) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={3} height={3} rx={0.6} />
+        )),
       )}
     </svg>
   );
@@ -78,7 +111,10 @@ export function StarIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function LaurelIcon({ flip = false, ...props }: SVGProps<SVGSVGElement> & { flip?: boolean }) {
+export function LaurelIcon({
+  flip = false,
+  ...props
+}: SVGProps<SVGSVGElement> & { flip?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 40"
@@ -90,14 +126,24 @@ export function LaurelIcon({ flip = false, ...props }: SVGProps<SVGSVGElement> &
       {...props}
     >
       <path d="M18 39C7 34 3 24 5 13 6.5 6.5 11 2 16 1" strokeLinecap="round" />
-      <path d="M16 6c-3 0-5 1.5-5.5 4.5M13 12c-2.6.6-4 2.4-4 5.4M12 19c-2.4 1-3.3 3-2.8 6M13.5 26c-2 1.5-2.4 3.7-1.2 6.4" strokeLinecap="round" />
+      <path
+        d="M16 6c-3 0-5 1.5-5.5 4.5M13 12c-2.6.6-4 2.4-4 5.4M12 19c-2.4 1-3.3 3-2.8 6M13.5 26c-2 1.5-2.4 3.7-1.2 6.4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 export function ChevronLeft(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="M15 4 7 12l8 8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -105,7 +151,14 @@ export function ChevronLeft(props: SVGProps<SVGSVGElement>) {
 
 export function ChevronRight(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="m9 4 8 8-8 8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -113,7 +166,14 @@ export function ChevronRight(props: SVGProps<SVGSVGElement>) {
 
 export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      aria-hidden="true"
+      {...props}
+    >
       <path d="m5 5 14 14M19 5 5 19" strokeLinecap="round" />
     </svg>
   );

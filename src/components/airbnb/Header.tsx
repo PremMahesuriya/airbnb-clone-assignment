@@ -3,17 +3,17 @@ import { AirbnbLogo, GlobeIcon, HomeIcon, MenuIcon, SearchIcon } from "./icons";
 export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="mx-auto flex h-[88px] w-full max-w-[1760px] items-center justify-between gap-4 px-10">
+      <div className="mx-auto flex h-16 w-full max-w-[1760px] items-center justify-between gap-4 px-4 min-[1129px]:h-[88px] min-[1129px]:px-10">
         <a
           href="/"
           aria-label="Airbnb homepage"
           className="flex shrink-0 items-center gap-1.5 text-rausch"
         >
-          <AirbnbLogo className="h-8 w-8" />
+          <AirbnbLogo className="h-7 w-7 min-[1129px]:h-8 min-[1129px]:w-8" />
           <span className="hidden text-[1.55rem] font-bold tracking-tight lg:inline">airbnb</span>
         </a>
 
-        <search className="flex flex-1 justify-center">
+        <search className="hidden flex-1 justify-center min-[1129px]:flex">
           <form
             role="search"
             onSubmit={(e) => e.preventDefault()}
@@ -51,6 +51,15 @@ export function Header() {
             </button>
           </form>
         </search>
+
+        <button
+          type="button"
+          aria-label="Search"
+          className="flex max-w-52 flex-1 items-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium shadow-pill min-[1129px]:hidden"
+        >
+          <SearchIcon className="size-3.5" />
+          Anywhere
+        </button>
 
         <nav className="flex shrink-0 items-center gap-1" aria-label="User menu">
           <button

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { GridIcon, HeartIcon, ShareIcon } from "./icons";
+import { ShareModal } from "./ShareModal";
 import { allPhotos, heroPhotos, listing } from "@/data/listing";
 
 type Props = {
@@ -9,23 +11,33 @@ type Props = {
 };
 
 export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Props) {
+  const [shareOpen, setShareOpen] = useState(false);
   const indexOf = (id: string) => allPhotos.findIndex((p) => p.id === id);
+
+  const handleShare = () => {
+    if (typeof navigator !== "undefined" && navigator.share) {
+      navigator.share({ title: listing.title, url: window.location.href }).catch(() => {
+        setShareOpen(true);
+      });
+      return;
+    }
+    setShareOpen(true);
+  };
 
   return (
     <section id="photos" className="pt-6" aria-labelledby="listing-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 id="listing-title" className="text-[26px] font-medium leading-[1.875rem] tracking-normal">
+        <h1
+          id="listing-title"
+          className="text-[26px] font-medium leading-[1.875rem] tracking-normal"
+        >
           {listing.title}
         </h1>
         <div className="flex items-center gap-1">
           <button
             type="button"
             className="icon-button gap-2 px-3 py-2 text-sm hover:bg-secondary"
-            onClick={() => {
-              if (typeof navigator !== "undefined" && navigator.share) {
-                void navigator.share({ title: listing.title, url: window.location.href });
-              }
-            }}
+            onClick={handleShare}
           >
             <ShareIcon className="size-4" />
             <span className="font-medium underline underline-offset-2">Share</span>
@@ -44,7 +56,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl">
+      <div className="mt-4 hidden grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl min-[1129px]:grid">
         {heroPhotos.map((p, i) => (
           <button
             key={p.id}
@@ -68,7 +80,7 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
         ))}
       </div>
 
-      <div className="relative">
+      <div className="hidden relative min-[1129px]:block">
         <button
           type="button"
           onClick={onOpenTour}
@@ -78,6 +90,42 @@ export function PhotoGrid({ onOpenTour, onOpenPhoto, saved, onToggleSave }: Prop
           Show all photos
         </button>
       </div>
+
+      <div className="mt-4 min-[1129px]:hidden">
+        <div
+          className="-mx-6 flex snap-x snap-mandatory overflow-x-auto px-6"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {heroPhotos.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => onOpenPhoto(indexOf(p.id))}
+              aria-label={`View photo: ${p.alt}`}
+              className="aspect-4/3 w-full shrink-0 snap-center overflow-hidden rounded-xl bg-secondary"
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                width={1440}
+                height={960}
+                loading={i === 0 ? "eager" : "lazy"}
+                className="size-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={onOpenTour}
+          className="mt-3 inline-flex items-center gap-2 rounded-lg border border-foreground bg-background px-3.5 py-1.5 text-sm font-medium"
+        >
+          <GridIcon className="size-3.5" />
+          Show all photos
+        </button>
+      </div>
+
+      <ShareModal open={shareOpen} onOpenChange={setShareOpen} />
     </section>
   );
 }

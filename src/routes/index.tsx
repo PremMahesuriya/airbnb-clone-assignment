@@ -5,9 +5,11 @@ import { StickySubNav } from "@/components/airbnb/StickySubNav";
 import { PhotoGrid } from "@/components/airbnb/PhotoGrid";
 import { ListingDetailsTop, ListingDetailsBottom } from "@/components/airbnb/ListingDetails";
 import { BookingCard } from "@/components/airbnb/BookingCard";
+import { MobileReserveBar } from "@/components/airbnb/MobileReserveBar";
 import { PhotoTour } from "@/components/airbnb/PhotoTour";
 import { Lightbox } from "@/components/airbnb/Lightbox";
 import { listing } from "@/data/listing";
+import { BookingProvider } from "@/lib/booking-context";
 
 const title = `${listing.title} · Airbnb`;
 const description =
@@ -34,11 +36,11 @@ function ListingPage() {
   const toggleSave = () => setSaved((s) => !s);
 
   return (
-    <>
+    <BookingProvider>
       <Header />
       <StickySubNav />
 
-      <main className="container-ab pb-24">
+      <main className="container-ab pb-8 min-[1129px]:pb-24">
         <PhotoGrid
           onOpenTour={() => setTourOpen(true)}
           onOpenPhoto={(i) => setPhotoIndex(i)}
@@ -46,20 +48,22 @@ function ListingPage() {
           onToggleSave={toggleSave}
         />
 
-        <div className="mt-12 grid grid-cols-[minmax(0,1fr)_372px] gap-x-24">
+        <div className="mt-12 grid grid-cols-1 gap-x-24 min-[1129px]:grid-cols-[minmax(0,1fr)_372px]">
           <ListingDetailsTop />
-          <aside aria-label="Booking">
+          <aside aria-label="Booking" className="hidden min-[1129px]:block">
             <BookingCard />
           </aside>
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_372px] gap-x-24">
+        <div className="grid grid-cols-1 gap-x-24 min-[1129px]:grid-cols-[minmax(0,1fr)_372px]">
           <ListingDetailsBottom />
-          <div aria-hidden="true" />
+          <div aria-hidden="true" className="hidden min-[1129px]:block" />
         </div>
       </main>
 
-      <footer className="border-t border-border bg-surface">
+      <MobileReserveBar />
+
+      <footer className="border-t border-border bg-surface pb-20 min-[1129px]:pb-0">
         <div className="container-ab flex items-center justify-between py-8 text-sm text-muted-foreground">
           <p>© 2026 Airbnb clone · Built as a take-home exercise</p>
           <nav aria-label="Footer">
@@ -99,6 +103,6 @@ function ListingPage() {
           }}
         />
       )}
-    </>
+    </BookingProvider>
   );
 }

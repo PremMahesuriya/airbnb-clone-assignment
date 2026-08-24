@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { StarIcon } from "./icons";
 import { listing } from "@/data/listing";
+import { useBooking, formatINR } from "@/lib/booking-context";
 
 const TABS = [
   { id: "photos", label: "Photos" },
@@ -12,6 +14,7 @@ const TABS = [
 export function StickySubNav() {
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState("photos");
+  const { nights, total } = useBooking();
 
   useEffect(() => {
     const heroEl = document.getElementById("photos");
@@ -53,7 +56,7 @@ export function StickySubNav() {
 
   return (
     <div
-      className={`sticky top-[88px] z-20 border-b border-border bg-background transition-transform duration-200 ${
+      className={`sticky top-[88px] z-20 hidden border-b border-border bg-background transition-transform duration-200 min-[1129px]:block ${
         visible ? "translate-y-0" : "-translate-y-full"
       }`}
       aria-hidden={!visible}
@@ -79,8 +82,8 @@ export function StickySubNav() {
         <div className="flex items-center gap-6">
           <div className="text-right text-[0.9375rem]">
             <p className="font-medium">
-              {listing.priceTotal}{" "}
-              <span className="font-normal text-muted-foreground">for {listing.nights} nights</span>
+              {formatINR(total)}{" "}
+              <span className="font-normal text-muted-foreground">for {nights} nights</span>
             </p>
             <p className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
               <StarIcon className="size-2.5" />
@@ -89,6 +92,11 @@ export function StickySubNav() {
           </div>
           <button
             type="button"
+            onClick={() =>
+              toast.success("Request sent!", {
+                description: "This is a demo listing — no payment was taken.",
+              })
+            }
             className="rounded-full bg-[image:var(--rausch-gradient)] px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:brightness-95"
           >
             Reserve
