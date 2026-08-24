@@ -109,7 +109,7 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
           onClick={() => go(-1)}
           disabled={isFirst}
           aria-label="Previous"
-          className="icon-button absolute left-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100"
+          className="icon-button absolute left-5 top-1/2 size-10 -translate-y-1/2 border border-foreground bg-background shadow-float transition-[background,transform] duration-150 hover:bg-secondary active:scale-[.92] disabled:cursor-default disabled:border-border disabled:opacity-30"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -133,7 +133,7 @@ export function Lightbox({ index, onChangeIndex, onClose, onShowGrid }: Props) {
           onClick={() => go(1)}
           disabled={isLast}
           aria-label="Next"
-          className="icon-button absolute right-6 top-1/2 size-10 -translate-y-1/2 border border-border bg-background shadow-float transition-transform hover:scale-105 active:scale-95 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100"
+          className="icon-button absolute right-5 top-1/2 size-10 -translate-y-1/2 border border-foreground bg-background shadow-float transition-[background,transform] duration-150 hover:bg-secondary active:scale-[.92] disabled:cursor-default disabled:border-border disabled:opacity-30"
         >
           <ChevronRight className="size-4" />
         </button>
