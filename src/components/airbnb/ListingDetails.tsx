@@ -288,14 +288,28 @@ export function ListingDetailsBottom() {
 
   return (
     <div>
+      <Divider />
+
       <section
         aria-label="Guest favourite detail"
         className="flex flex-col items-center text-center"
       >
         <div className="flex items-center gap-2">
-          <img src={laurelLeft} alt="" className="h-16 w-9" aria-hidden="true" />
-          <span className="text-5xl font-medium">{listing.rating}</span>
-          <img src={laurelRight} alt="" className="h-16 w-9" aria-hidden="true" />
+          <img
+            src={laurelLeft}
+            alt=""
+            className="h-[110px] w-auto object-contain max-[743px]:h-[76px]"
+            aria-hidden="true"
+          />
+          <span className="text-[100px] leading-none font-medium tracking-[-0.03em] max-[743px]:text-[64px]">
+            {listing.rating}
+          </span>
+          <img
+            src={laurelRight}
+            alt=""
+            className="h-[110px] w-auto object-contain max-[743px]:h-[76px]"
+            aria-hidden="true"
+          />
         </div>
         <p className="mt-4 text-xl font-medium">Guest favourite</p>
         <p className="mt-2 max-w-md text-[0.9375rem] text-muted-foreground">
