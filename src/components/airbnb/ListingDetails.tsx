@@ -144,13 +144,13 @@ export function ListingDetailsTop() {
       <Divider />
 
       <section aria-label="Host" className="flex items-center gap-4">
-        <span
-          className={`grid size-12 place-items-center rounded-full text-lg font-medium text-avatar-foreground ${avatarColor(
-            listing.host.name,
-          )}`}
-        >
-          {listing.host.initial}
-        </span>
+        <img
+          src={listing.hostDetail.avatar}
+          alt={listing.host.name}
+          width={48}
+          height={48}
+          className="size-12 rounded-full object-cover"
+        />
         <div>
           <p className="font-medium">Hosted by {listing.host.name}</p>
           <p className="text-sm text-muted-foreground">{listing.host.hostingYears} years hosting</p>
@@ -358,14 +358,25 @@ export function ListingDetailsTop() {
             return (
               <li key={review.id}>
                 <div className="flex items-center gap-3">
-                  <span
-                    className={`grid size-10 place-items-center rounded-full font-medium text-avatar-foreground ${avatarColor(
-                      review.name,
-                    )}`}
-                    aria-hidden="true"
-                  >
-                    {review.name[0]}
-                  </span>
+                  {review.avatar ? (
+                    <img
+                      src={review.avatar}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-full object-cover"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <span
+                      className={`grid size-10 place-items-center rounded-full font-medium text-avatar-foreground ${avatarColor(
+                        review.name,
+                      )}`}
+                      aria-hidden="true"
+                    >
+                      {review.name[0]}
+                    </span>
+                  )}
                   <div>
                     <p className="font-medium">{review.name}</p>
                     <p className="text-sm text-muted-foreground">{review.joinedOn}</p>
@@ -471,13 +482,13 @@ export function ListingDetailsBottom() {
             Meet your host
           </h2>
           <div className="mt-4 rounded-2xl border border-border p-6">
-            <span
-              className={`grid size-16 place-items-center rounded-full text-xl font-medium text-avatar-foreground ${avatarColor(
-                listing.host.name,
-              )}`}
-            >
-              {listing.host.initial}
-            </span>
+            <img
+              src={listing.hostDetail.avatar}
+              alt={listing.hostDetail.companyName}
+              width={64}
+              height={64}
+              className="size-16 rounded-full object-cover"
+            />
             <p className="mt-4 text-lg font-medium">{listing.hostDetail.companyName}</p>
             <p className="text-sm text-muted-foreground">Host</p>
             <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
@@ -507,17 +518,28 @@ export function ListingDetailsBottom() {
         <div>
           <p className="font-medium">Co-Hosts</p>
           <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {listing.hostDetail.coHosts.map((name) => (
-              <li key={name} className="flex items-center gap-3">
-                <span
-                  className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-avatar-foreground ${avatarColor(
-                    name,
-                  )}`}
-                  aria-hidden="true"
-                >
-                  {name[0]}
-                </span>
-                <span className="text-sm">{name}</span>
+            {listing.hostDetail.coHosts.map((coHost) => (
+              <li key={coHost.name} className="flex items-center gap-3">
+                {coHost.avatar ? (
+                  <img
+                    src={coHost.avatar}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="size-9 shrink-0 rounded-full object-cover"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span
+                    className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-avatar-foreground ${avatarColor(
+                      coHost.name,
+                    )}`}
+                    aria-hidden="true"
+                  >
+                    {coHost.name[0]}
+                  </span>
+                )}
+                <span className="text-sm">{coHost.name}</span>
               </li>
             ))}
           </ul>
@@ -630,7 +652,15 @@ export function ListingDetailsBottom() {
         <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {visibleStays.map((stay) => (
             <li key={stay.title}>
-              <p className="text-[0.9375rem] font-medium leading-snug">{stay.title}</p>
+              <img
+                src={stay.photo}
+                alt={stay.title}
+                width={320}
+                height={240}
+                loading="lazy"
+                className="aspect-4/3 w-full rounded-xl object-cover"
+              />
+              <p className="mt-3 text-[0.9375rem] font-medium leading-snug">{stay.title}</p>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
                 {stay.price}
                 <span aria-hidden="true">·</span>

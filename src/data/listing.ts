@@ -8,6 +8,27 @@ import jacuzzi from "@/assets/jacuzzi.jpg";
 import gym from "@/assets/gym.jpg";
 import exterior from "@/assets/exterior.jpg";
 import pool from "@/assets/pool.jpg";
+import hero1 from "@/assets/ref/hero-1.jpg";
+import hero2 from "@/assets/ref/hero-2.jpg";
+import hero3 from "@/assets/ref/hero-3.jpg";
+import heroBedroom from "@/assets/ref/hero-4-bedroom.jpg";
+import hero5 from "@/assets/ref/hero-5.jpg";
+import sleepLiving from "@/assets/ref/sleep-living.jpg";
+import nearbyS1 from "@/assets/ref/nearby-s1.jpg";
+import nearbyS2 from "@/assets/ref/nearby-s2.jpg";
+import nearbyS3 from "@/assets/ref/nearby-s3.jpg";
+import nearbyS4 from "@/assets/ref/nearby-s4.jpg";
+import nearbyS5 from "@/assets/ref/nearby-s5.jpg";
+import nearbyS6 from "@/assets/ref/nearby-s6.jpg";
+import avatarHost from "@/assets/ref/avatar-host.jpg";
+import avatarRev1 from "@/assets/ref/avatar-rev1.jpg";
+import avatarRev2 from "@/assets/ref/avatar-rev2.jpg";
+import avatarRev3 from "@/assets/ref/avatar-rev3.jpg";
+import avatarRev4 from "@/assets/ref/avatar-rev4.jpg";
+import avatarRev5 from "@/assets/ref/avatar-rev5.jpg";
+import avatarCo1 from "@/assets/ref/avatar-co1.jpg";
+import avatarCo2 from "@/assets/ref/avatar-co2.jpg";
+import avatarCo3 from "@/assets/ref/avatar-co3.jpg";
 
 export type Photo = {
   id: string;
@@ -32,13 +53,25 @@ const photo = (id: string, src: string, alt: string, category: string): Photo =>
 
 export const photoCategories: PhotoCategory[] = [
   {
+    id: "highlights",
+    name: "Highlights",
+    amenities: [],
+    photos: [
+      photo("hl-1", hero1, "Balcony seating area with rattan armchairs", "Highlights"),
+      photo("hl-2", hero2, "Living area detail", "Highlights"),
+      photo("hl-3", hero3, "Jacuzzi tub by the window", "Highlights"),
+      photo("hl-4", heroBedroom, "Bedroom with double bed and wooden wardrobe", "Highlights"),
+      photo("hl-5", hero5, "Aerial view of the apartment building", "Highlights"),
+    ],
+  },
+  {
     id: "living-room-1",
     name: "Living room 1",
     amenities: ["Sofa", "Air conditioning", "Ceiling fan", "TV"],
     photos: [
       photo(
         "lr1-a",
-        livingRoom1,
+        sleepLiving,
         "Living room with tan leather sofa and dining table",
         "Living room 1",
       ),
@@ -74,7 +107,7 @@ export const photoCategories: PhotoCategory[] = [
     name: "Bedroom",
     amenities: ["1 queen bed", "Wardrobe", "Air conditioning", "Blackout curtains"],
     photos: [
-      photo("bd-a", bedroom, "Bedroom with queen bed and wooden wardrobe", "Bedroom"),
+      photo("bd-a", heroBedroom, "Bedroom with double bed and wooden wardrobe", "Bedroom"),
       photo("bd-b", bedroom, "Bedroom window with sheer curtains", "Bedroom"),
     ],
   },
@@ -120,11 +153,11 @@ export const photoCategories: PhotoCategory[] = [
 export const allPhotos: Photo[] = photoCategories.flatMap((c) => c.photos);
 
 export const heroPhotos: Photo[] = [
-  allPhotos.find((p) => p.id === "lr2-a")!,
-  allPhotos.find((p) => p.id === "lr1-a")!,
-  allPhotos.find((p) => p.id === "ba-b")!,
-  allPhotos.find((p) => p.id === "bd-a")!,
-  allPhotos.find((p) => p.id === "ex-a")!,
+  allPhotos.find((p) => p.id === "hl-1")!,
+  allPhotos.find((p) => p.id === "hl-2")!,
+  allPhotos.find((p) => p.id === "hl-3")!,
+  allPhotos.find((p) => p.id === "hl-4")!,
+  allPhotos.find((p) => p.id === "hl-5")!,
 ];
 
 export const listing = {
@@ -255,6 +288,7 @@ export const listing = {
       joinedOn: "3 years on Airbnb",
       rating: 5,
       date: "2 weeks ago",
+      avatar: avatarRev1,
       body: "We had a wonderful stay. The apartment was clean, comfortable, and exactly as shown in the photos. The host was very responsive and helpful throughout our stay. We would definitely recommend this place and would love to stay here again.",
     },
     {
@@ -263,6 +297,7 @@ export const listing = {
       joinedOn: "8 months on Airbnb",
       rating: 5,
       date: "May 2026",
+      avatar: avatarRev2,
       body: "the host nitish was really great help",
     },
     {
@@ -279,6 +314,7 @@ export const listing = {
       joinedOn: "3 years on Airbnb",
       rating: 5,
       date: "May 2026",
+      avatar: avatarRev3,
       body: "Great great experience living out there , can't expect more , will always look for it in the future and will recommend my friends too.",
     },
     {
@@ -287,6 +323,7 @@ export const listing = {
       joinedOn: "5 years on Airbnb",
       rating: 5,
       date: "May 2026",
+      avatar: avatarRev4,
       body: "Great place. Exactly as described in the listing.",
     },
   ],
@@ -300,13 +337,13 @@ export const listing = {
     {
       room: "Bedroom",
       detail: "1 double bed",
-      photo: bedroom,
+      photo: heroBedroom,
       alt: "Bedroom with double bed and wooden wardrobe",
     },
     {
       room: "Living room",
       detail: "1 sofa",
-      photo: livingRoom1,
+      photo: sleepLiving,
       alt: "Living room with tan leather sofa and dining table",
     },
   ],
@@ -331,6 +368,7 @@ export const listing = {
   ],
   hostDetail: {
     companyName: "Mirashya Homes",
+    avatar: avatarHost,
     reviewCount: 1463,
     rating: 4.68,
     hostingYears: 2,
@@ -339,24 +377,59 @@ export const listing = {
     responseRate: "100%",
     responseTime: "within an hour",
     coHosts: [
-      "Sharath",
-      "Aman Dev Pahwa",
-      "Maria Karen Priyanka",
-      "Simran",
-      "Pallavi",
-      "Sanyukta",
-      "Shruti",
-      "Amisha",
+      { name: "Sharath", avatar: avatarCo1 },
+      { name: "Aman Dev Pahwa", avatar: avatarCo2 },
+      { name: "Maria Karen Priyanka", avatar: avatarCo3 },
+      { name: "Simran", avatar: avatarRev5 },
+      { name: "Pallavi", avatar: avatarRev1 },
+      { name: "Sanyukta", avatar: avatarRev2 },
+      { name: "Shruti" },
+      { name: "Amisha" },
     ],
   },
   nearbyStays: [
-    { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: 4.91 },
-    { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: 4.95 },
-    { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: 4.94 },
-    { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: 4.96 },
-    { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: 4.95 },
-    { title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool", price: "₹45,648", rating: 5.0 },
-    { title: "Luxury Apt | Private Pool | 6 Mins from Beach", price: "₹48,786", rating: 4.93 },
-    { title: "Serendipity Cottage - Calm Stay in Calangute-Baga.", price: "₹22,824", rating: 4.92 },
+    {
+      title: "Beautiful Studio with a view to die for",
+      price: "₹23,600",
+      rating: 4.91,
+      photo: nearbyS1,
+    },
+    { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: 4.95, photo: nearbyS2 },
+    {
+      title: "Greentique Luxury Flat with plunge pool, Calangute",
+      price: "₹44,506",
+      rating: 4.94,
+      photo: nearbyS3,
+    },
+    {
+      title: "The Tropical Studio | 5 mins to Beach",
+      price: "₹22,824",
+      rating: 4.96,
+      photo: nearbyS4,
+    },
+    {
+      title: "Luxury Casa Bella 1BHK with plunge pool, Calangute",
+      price: "₹39,942",
+      rating: 4.95,
+      photo: nearbyS5,
+    },
+    {
+      title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool",
+      price: "₹45,648",
+      rating: 5.0,
+      photo: nearbyS6,
+    },
+    {
+      title: "Luxury Apt | Private Pool | 6 Mins from Beach",
+      price: "₹48,786",
+      rating: 4.93,
+      photo: nearbyS2,
+    },
+    {
+      title: "Serendipity Cottage - Calm Stay in Calangute-Baga.",
+      price: "₹22,824",
+      rating: 4.92,
+      photo: nearbyS4,
+    },
   ],
 };
