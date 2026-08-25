@@ -13,6 +13,76 @@ submission packaging.
 
 ## Prompt Sequence & Execution Steps
 
+### Step -1: Original build prompt (Lovable)
+
+The project started in [Lovable](https://lovable.dev) with this prompt,
+verbatim:
+
+> Build a pixel-accurate, fully responsive clone of this listing page:
+> https://airbnb-clone-umber-two.vercel.app/
+>
+> Use the reference URL as the visual and behavioral source of truth. Recreate the exact Airbnb-style property-detail experience, including spacing, typography, colors, border radii, shadows, icon sizing, sticky elements, and responsive breakpoints. Do not use an iframe or embed the reference site.
+>
+> Page content:
+>
+> * Listing title: "Romantic Jacuzzi 1BHK Candolim | Mirashya UG10"
+> * Location/type: "Entire serviced apartment in Candolim, India"
+> * Meta: "3 guests · 1 bedroom · 1 bed · 1 bathroom"
+> * Rating: 4.95, 19 reviews
+> * Price: ₹28,499 for 5 nights
+> * Host: Mirashya Homes, 2 years hosting
+> * Dates: 18 Oct 2026 – 23 Oct 2026
+> * Include all visible sections: photo gallery, guest-favourite rating badge, host row, three feature highlights, description, sleeping arrangements, amenities, calendar/reservation card, reviews, location, host profile, policies, and nearby-stays carousel.
+>
+> Desktop layout:
+>
+> * White sticky header with Airbnb-style logo at left, centered pill search bar ("Anywhere / Anytime / Add guests"), and host/language/menu controls at right.
+> * Centered content max-width around 1120px.
+> * Listing title above a five-image collage: one large image on the left, four smaller images in a 2×2 grid on the right, with rounded outer corners and a "Show all photos" button overlay.
+> * Share and Save controls aligned beside the title.
+> * Main content below uses a two-column layout: wide article column on the left and a sticky booking card on the right.
+> * Include the sticky section-navigation bar that appears on scroll with Photos, Amenities, Reviews, Location, price/rating, and Reserve button.
+> * Booking card has a thin dark border, rounded corners, date and guest fields, pink/red Reserve button, cancellation note, and "You won't be charged yet" note.
+>
+> Design system:
+>
+> * Font: Airbnb Cereal if available; otherwise use a close system sans-serif such as Inter.
+> * Main text #222; muted text #717171; dividers #dddddd; Airbnb accent #ff385c.
+> * Use generous white space, 16px section dividers, 24–32px headings, 16px body copy, subtle hover states.
+> * Use polished inline SVG or Lucide icons for search, globe, menu, share, heart, star, amenities, arrows, and calendar controls.
+> * Use realistic property/interior images with a warm Goa holiday-apartment feel, ideally matching the reference image composition.
+>
+> Interactions:
+>
+> * "Show all photos" opens a full-screen/lightbox gallery with navigation.
+> * Share opens a small modal or browser share fallback.
+> * Save toggles a filled heart.
+> * "Show more" expands description/reviews/location text.
+> * Amenities opens a modal with the full amenities list.
+> * Date fields open an interactive two-month calendar; update night count and price when dates change.
+> * Guest selector updates guest count.
+> * Reserve button shows a non-payment confirmation modal/toast only.
+> * Sticky navigation smoothly scrolls to its matching section.
+> * Nearby listings carousel supports next/previous controls.
+>
+> Responsive behavior:
+>
+> * On tablet/mobile, transform the hero collage into a swipeable image carousel.
+> * Hide/simplify desktop search and navigation controls.
+> * Stack content into one column.
+> * Replace the desktop sticky booking card with a fixed bottom reservation bar showing price, rating, and Reserve.
+> * Keep all layouts clean and faithful at 375px, 768px, and 1440px widths.
+>
+> Implementation requirements:
+>
+> * Use React/Next.js with clean reusable components and local mock data.
+> * Include accessible labels, keyboard support for modals, visible focus states, semantic headings, and good image alt text.
+> * Avoid placeholder boxes, generic lorem ipsum, or incomplete sections.
+> * Ensure the final page visually matches the reference as closely as possible and has no console errors.
+
+Lovable scaffolded the project as a Vite + TanStack Start app rather than
+Next.js, and everything from Step 0 onward continued in Claude Code.
+
 ### Step 0: Verification methodology
 
 - **Problem:** The coding sandbox's browser pane could not reliably composite
