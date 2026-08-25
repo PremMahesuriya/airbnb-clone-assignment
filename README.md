@@ -26,6 +26,8 @@ npm run dev
   be architected as a production, multi-region marketplace.
 - [`docs/architecture-diagram.svg`](./docs/architecture-diagram.svg) — the
   accompanying diagram.
+- [`PROMPTS.md`](./PROMPTS.md) — the actual prompt sequence used to build and
+  refine this clone with Claude Code.
 
 ## Built with
 
