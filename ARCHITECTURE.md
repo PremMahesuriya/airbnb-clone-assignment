@@ -4,6 +4,12 @@ This document describes how the listing experience built in this repo would be
 architected as a production, multi-region marketplace (millions of listings,
 tens of millions of daily photo views).
 
+> The submission's diagram file is [`docs/architecture-diagram.svg`](./docs/architecture-diagram.svg).
+> The ASCII sketch below is a quick-reference summary of the same system; the
+> SVG additionally shows a Users/Auth service (mentioned but not tabled in
+> [§3](#3-backend-services) below), plus a Fraud/Risk async worker and a data
+> warehouse for BI/analytics, both omitted from this write-up for brevity.
+
 ## 1. High-level diagram
 
 ```text
