@@ -12,4 +12,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // The shared Lovable config defaults Nitro's build target to Cloudflare.
+  // Override to Vercel's Build Output API format for deployment on Vercel.
+  nitro: { preset: "vercel" },
 });
