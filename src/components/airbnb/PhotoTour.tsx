@@ -100,13 +100,13 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto scroll-smooth">
         <div className="mx-auto w-full max-w-[1024px] px-6 pb-24">
           <nav aria-label="Photo categories">
-            <ul className="flex flex-wrap gap-4">
+            <ul className="flex flex-wrap gap-4 max-[743px]:grid max-[743px]:grid-cols-2 max-[743px]:gap-x-4 max-[743px]:gap-y-8">
               {photoCategories.map((c) => (
                 <li key={c.id}>
                   <button
                     type="button"
                     onClick={() => scrollTo(c.id)}
-                    className="group w-[112px] text-left"
+                    className="group w-[112px] text-left max-[743px]:w-full"
                   >
                     <span className="block overflow-hidden rounded-md">
                       <img
@@ -115,10 +115,10 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
                         width={1440}
                         height={960}
                         loading="lazy"
-                        className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105"
+                        className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105 max-[743px]:aspect-[3/2]"
                       />
                     </span>
-                    <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground">
+                    <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground max-[743px]:mt-2 max-[743px]:text-base max-[743px]:text-foreground">
                       {c.name}
                     </span>
                   </button>
