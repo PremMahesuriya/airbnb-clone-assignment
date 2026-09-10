@@ -100,7 +100,7 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto scroll-smooth">
         <div className="mx-auto w-full max-w-[1024px] px-6 pb-24">
           <nav aria-label="Photo categories">
-            <ul className="flex flex-wrap gap-4 max-[743px]:grid max-[743px]:grid-cols-2 max-[743px]:gap-x-4 max-[743px]:gap-y-8">
+            <ul className="flex flex-wrap gap-4 max-[743px]:grid max-[743px]:grid-cols-2 max-[743px]:gap-x-8 max-[743px]:gap-y-10">
               {photoCategories.map((c) => (
                 <li key={c.id}>
                   <button
