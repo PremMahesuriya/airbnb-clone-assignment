@@ -115,7 +115,7 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
                         width={1440}
                         height={960}
                         loading="lazy"
-                        className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105 max-[743px]:aspect-[3/2]"
+                        className="hover-tile aspect-[112/78] w-full object-cover group-hover:scale-105 max-[743px]:aspect-square"
                       />
                     </span>
                     <span className="mt-1.5 block text-sm leading-tight text-muted-foreground transition-colors group-hover:text-foreground max-[743px]:mt-2 max-[743px]:text-base max-[743px]:text-foreground">
