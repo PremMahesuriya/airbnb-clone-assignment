@@ -9,6 +9,14 @@ type Props = {
   onToggleSave: () => void;
 };
 
+function chunk<T>(items: T[], size: number): T[][] {
+  const groups: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    groups.push(items.slice(i, i + size));
+  }
+  return groups;
+}
+
 export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -141,24 +149,33 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
                       </p>
                     )}
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {c.photos.map((p, i) => (
-                      <button
-                        key={p.id + i}
-                        type="button"
-                        onClick={() => onOpenPhoto(indexOf(p.id))}
-                        aria-label={`Open photo: ${p.alt}`}
-                        className={`group overflow-hidden rounded-md ${i === 0 ? "col-span-2" : ""}`}
-                      >
-                        <img
-                          src={p.src}
-                          alt={p.alt}
-                          width={1440}
-                          height={960}
-                          loading="lazy"
-                          className="hover-tile aspect-[3/2] w-full object-cover group-hover:brightness-90"
-                        />
-                      </button>
+                  <div className="space-y-3">
+                    {chunk(c.photos, 3).map((group, gi) => (
+                      <div key={gi} className="grid grid-cols-2 gap-3 max-[743px]:grid-cols-1">
+                        {group.map((p, i) => {
+                          const isFullWidth = group.length !== 2;
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => onOpenPhoto(indexOf(p.id))}
+                              aria-label={`Open photo: ${p.alt}`}
+                              className={`group overflow-hidden rounded-md ${
+                                isFullWidth && i === 0 ? "col-span-2" : ""
+                              } max-[743px]:col-span-1`}
+                            >
+                              <img
+                                src={p.src}
+                                alt={p.alt}
+                                width={1440}
+                                height={960}
+                                loading="lazy"
+                                className="hover-tile aspect-[3/2] w-full object-cover group-hover:brightness-90"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
                     ))}
                   </div>
                 </div>
