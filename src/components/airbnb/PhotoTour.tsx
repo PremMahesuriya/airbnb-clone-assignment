@@ -127,8 +127,8 @@ export function PhotoTour({ onClose, onOpenPhoto, saved, onToggleSave }: Props) 
                 aria-labelledby={`tour-h-${c.id}`}
                 className="scroll-mt-28"
               >
-                <div className="grid grid-cols-2 items-start gap-x-15 gap-y-5">
-                  <div className="sticky top-5">
+                <div className="grid grid-cols-2 items-start gap-x-15 gap-y-5 max-[743px]:grid-cols-1 max-[743px]:gap-y-4">
+                  <div className="sticky top-5 max-[743px]:static">
                     <h3
                       id={`tour-h-${c.id}`}
                       className="text-[1.75rem] font-medium tracking-[-0.02em]"
